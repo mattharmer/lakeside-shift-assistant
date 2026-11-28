@@ -5,97 +5,301 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lakeside Hotel – On Shift</title>
 <style>
-:root{--bg:#f2f7f7;--cd:#fff;--tx:#10262b;--mu:#46606a;--ac:#0f766e;--ax:#fff;--bd:#c5d5d8;--ok:#14532d;--okb:#dcfce7;--dm:#78350f;--dmb:#fef3c7;--sos:#7f1d1d;--sosb:#fee2e2}
-[data-theme=dark]{--bg:#0b1517;--cd:#13262a;--tx:#e9f3f4;--mu:#a6bdc1;--ac:#2dd4bf;--ax:#042f2e;--bd:#2b4348;--ok:#86efac;--okb:#12301d;--dm:#fcd34d;--dmb:#3b2a08;--sos:#fca5a5;--sosb:#471313}
+:root{
+  --bg:#f4f7f6;--cd:#fff;--sf2:#eef3f2;--tx:#0f1f22;--mu:#51666b;--bd:#d7e2e1;--ac:#0f766e;--ax:#fff;
+  --ok:#166534;--okb:#dcfce7;--dm:#92400e;--dmb:#fef3c7;--sos:#991b1b;--sosb:#fee2e2;--ai:#5b4bd6;--aib:#eeebff;
+  --rail:#d7e2e1;
+  --sh:0 1px 2px rgba(16,38,43,.06),0 4px 12px rgba(16,38,43,.06);
+  --t-kpi:32px
+}
+[data-theme=dark]{
+  --bg:#0a1214;--cd:#111d20;--sf2:#172629;--tx:#e8f1f1;--mu:#9bb1b4;--bd:#233639;--ac:#2dd4bf;--ax:#042f2e;
+  --ok:#86efac;--okb:#12301d;--dm:#fcd34d;--dmb:#3b2a08;--sos:#fca5a5;--sosb:#471313;--ai:#a5b4fc;--aib:#1e1b4b;
+  --rail:#233639;--sh:none
+}
+html[data-theme=dark]{color-scheme:dark}
+html[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:88px}
-.skip{position:absolute;left:12px;top:8px;z-index:20;transform:translateY(-160%);background:var(--ac);color:var(--ax);padding:8px 16px;border-radius:12px;font-weight:700;text-decoration:none}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+body.has-dock{padding-bottom:calc(168px + env(safe-area-inset-bottom))}
+.skip{position:absolute;left:16px;top:8px;z-index:20;transform:translateY(-160%);background:var(--ac);color:var(--ax);padding:8px 16px;border-radius:12px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-width:44px;min-height:44px}
 .skip:focus{transform:none}
 .top{position:sticky;top:0;z-index:5}
-main{max-width:640px;margin:0 auto;padding:12px 14px}
-header{background:var(--cd);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:6px 14px}
-.disc{font-size:13px;line-height:1.35;padding:8px 14px;text-align:center;background:var(--dmb);color:var(--dm);border-bottom:1px solid var(--bd)}
-.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;word-break:break-word}
-.scroll table{width:100%;min-width:0}
-.w{font-size:20px;font-weight:700;color:var(--ac);text-decoration:none;display:flex;gap:8px;align-items:center;min-height:48px}.w small{font-weight:400;color:var(--mu);font-size:16px}
-h1{font-size:22px;margin:8px 0 12px}h2{font-size:18px;margin:16px 0 8px}
-.c{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:0 0 12px;box-shadow:0 2px 8px rgba(0,0,0,.14)}
-button,.b{min-height:48px;padding:0 16px;border-radius:12px;border:2px solid var(--ac);background:var(--ac);color:var(--ax);font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;transition:background .15s}
-.g{background:transparent;color:var(--ac)}.full{width:100%}
-a{color:var(--ac)}:focus-visible{outline:3px solid var(--dm);outline-offset:2px}
-input,select,textarea{width:100%;min-height:48px;font:inherit;padding:8px 10px;border-radius:10px;border:2px solid var(--bd);background:var(--bg);color:var(--tx)}textarea{min-height:96px}
-label.f{display:block;margin:10px 0 4px;font-weight:600}
-.chip{display:inline-flex;gap:4px;align-items:center;border-radius:99px;padding:2px 10px;font-size:14px;font-weight:700;margin:0 4px 2px 0;border:1px solid var(--bd)}
-.chip.ok{background:var(--okb);color:var(--ok)}.chip.dm{background:var(--dmb);color:var(--dm)}.chip.sos{background:var(--sosb);color:var(--sos)}
-.ban{border-radius:14px;padding:12px;margin:0 0 12px;font-weight:600;border-left:8px solid}.ban.sos{background:var(--sosb);color:var(--sos);border-color:var(--sos)}.ban.dm{background:var(--dmb);color:var(--dm);border-color:var(--dm)}
-.row{display:flex;gap:12px;align-items:center;min-height:56px;padding:8px 4px;border-bottom:1px solid var(--bd);cursor:pointer}.row input{width:28px;min-height:28px;height:28px;flex:none;accent-color:var(--ac)}.done span{text-decoration:line-through;color:var(--mu)}
-.bar{height:12px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);transition:width .3s}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.t{min-height:76px;flex-direction:column;background:var(--cd);color:var(--tx);border-color:var(--bd);box-shadow:0 2px 8px rgba(0,0,0,.14)}.t span{font-size:26px}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:6;display:flex;background:var(--cd);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom)}
-nav a{flex:1;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;text-decoration:none;color:var(--mu);gap:2px}nav a span{font-size:22px}nav a[aria-current]{color:var(--ac);font-weight:700;box-shadow:inset 0 3px 0 var(--ac)}
-table{width:100%;border-collapse:collapse;font-size:15px}td,th{border-bottom:1px solid var(--bd);padding:6px 4px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+header{background:var(--cd);border-bottom:1px solid var(--bd)}
+.frame{max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px;min-height:64px}
+.disc .frame{min-height:0;display:block;text-align:center}
+.w{font-size:20px;font-weight:700;color:var(--ac);text-decoration:none;display:flex;gap:8px;align-items:center;min-height:48px}
+.w small{font-weight:400;color:var(--mu);font-size:16px}
+.hdr-acts{display:flex;gap:4px;align-items:center}
+.disc,.offline{font-size:14px;line-height:1.45;text-align:center}
+.offline{padding:8px 16px}
+.disc{background:var(--sf2);color:var(--mu)}
+.offline{background:var(--dmb);color:var(--dm);display:flex;align-items:center;justify-content:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:99px;background:currentColor;flex:none}
+main{max-width:640px;margin:0 auto;padding:16px 16px 24px}
+main:focus{outline:none}
+h1{font-size:26px;line-height:1.2;font-weight:700;margin:0 0 16px}
+h1 .h1date{display:block;margin-top:4px;font-size:16px;line-height:1.5;font-weight:400;color:var(--mu)}
+h2{font-size:20px;line-height:1.3;font-weight:700;margin:24px 0 12px}
+h3{font-size:16px;line-height:1.4;font-weight:600;margin:0}
+p{margin:0 0 12px}
+small,.sub{color:var(--mu);font-size:14px;line-height:1.45}
+.eyebrow{font-size:12px;line-height:1.3;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.num{font-variant-numeric:tabular-nums}
+.c{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:16px;margin:0 0 16px;box-shadow:var(--sh)}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
+.ph{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.ph h1{margin:0}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+.kpi{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:96px;background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:16px;box-shadow:var(--sh);text-decoration:none;color:inherit}
+.kpi b{font-size:var(--t-kpi);line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;gap:4px;align-items:center;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:700;margin:0 4px 4px 0;border:1px solid var(--bd);background:var(--cd);color:var(--tx);white-space:nowrap}
+.chip.ok{background:var(--okb);color:var(--ok);border-color:transparent}
+.chip.dm{background:var(--dmb);color:var(--dm);border-color:transparent}
+.chip.sos{background:var(--sosb);color:var(--sos);border-color:transparent}
+.chip.ai{background:var(--aib);color:var(--ai);border-color:transparent}
+.ex{display:inline-flex;align-items:center;background:transparent;border:1px dashed var(--mu);color:var(--mu);border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;flex:none}
+.ex-strip{background:var(--sf2);color:var(--mu);border-radius:12px;padding:12px 16px;font-size:14px;line-height:1.45;margin:12px 0 16px}
+button,.b{min-height:48px;padding:0 16px;border-radius:12px;border:2px solid var(--ac);background:var(--ac);color:var(--ax);font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button.g,.b.g,a.g{background:transparent;color:var(--ac)}
+button.q,.b.q,a.q{background:transparent;border-color:transparent;color:var(--mu)}
+button.danger{background:var(--sos);border-color:var(--sos);color:#fff}
+[data-theme=dark] button.danger{color:#2a0a0a}
+button:disabled{opacity:.55;cursor:not-allowed}
+.full{width:100%}
+.grow{flex:1}
+.ib{width:48px;min-width:48px;padding:0}
+a{color:var(--ac)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+input,select,textarea{width:100%;min-height:48px;font:inherit;font-variant-numeric:tabular-nums;padding:8px 12px;border-radius:8px;border:2px solid var(--bd);background:var(--bg);color:var(--tx)}
+textarea{min-height:96px}
+label.f{display:block;margin:12px 0 4px;font-weight:600}
+.ban{border-radius:16px;padding:12px 16px;margin:0 0 16px;font-weight:600}
+.ban.sos{background:var(--sosb);color:var(--sos)}
+.ban.dm{background:var(--dmb);color:var(--dm)}
+.row{display:flex;gap:12px;align-items:center;min-height:56px;padding:8px 0;border-bottom:1px solid var(--bd);cursor:pointer}
+.row input{width:44px;min-height:44px;height:44px;flex:none;accent-color:var(--ac)}
+a.tap{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+.cardtitle{font-size:16px;line-height:1.4;font-weight:600;margin:0}
+.disc-full{display:none}
+.disc .frame{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.done span{text-decoration:line-through;color:var(--mu)}
+.bar{height:12px;background:var(--bd);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac);width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:6;display:flex;background:var(--cd);border-top:1px solid var(--bd);height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
+nav a{position:relative;flex:1;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;line-height:1.2;text-decoration:none;color:var(--mu);gap:2px;font-weight:600}
+nav a[aria-current=page]{color:var(--ac);box-shadow:inset 0 3px 0 var(--ac)}
+.nb{position:absolute;top:4px;left:50%;margin-left:6px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--sos);color:var(--ax);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.ic{display:block;flex:none}
+.waitban{display:flex;align-items:center;gap:12px;background:var(--sf2);border-radius:16px;padding:16px;text-decoration:none;color:var(--tx);min-height:72px;margin:0 0 16px}
+.countpill{min-width:36px;height:36px;padding:0 8px;border-radius:999px;background:var(--cd);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-weight:700;font-variant-numeric:tabular-nums}
+.waitban span.txt{flex:1;font-weight:700}
+.ap{background:var(--cd);border:1px solid var(--bd);border-left:4px solid var(--rail);border-radius:16px;padding:16px;margin:0 0 16px;box-shadow:var(--sh)}
+.ap.now{border-left-color:var(--sos)}
+.ap.today{border-left-color:var(--dm)}
+.ap.later{border-left-color:var(--rail)}
+.ap-meta{display:flex;justify-content:space-between;gap:8px;color:var(--mu);font-size:14px;line-height:1.45;margin:0 0 4px}
+.ap-meta span{display:inline-flex;align-items:center;gap:6px}
+.ap h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-sum{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.45;margin:8px 0}
+.acts{display:flex;gap:8px;align-items:center;margin-top:12px}
+.ap.undo{min-height:48px;display:flex;align-items:center;gap:8px;padding-top:8px;padding-bottom:8px}
+.moremenu{position:relative}
+.pop{position:absolute;right:0;top:52px;background:var(--cd);border:1px solid var(--bd);border-radius:12px;z-index:3;min-width:160px;box-shadow:var(--sh);padding:4px}
+.flagline{font-size:14px;line-height:1.45;margin:8px 0}
+.li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--bd)}
+.li .grow{min-width:0}
+.diff{display:flex;gap:12px;align-items:flex-start;background:var(--cd);border:1px solid var(--bd);border-left:4px solid var(--dm);border-radius:12px;padding:12px;margin:8px 0}
+.diff.missing{border-left-color:var(--sos)}
+.diff .chip{margin:0;flex:none}
+.why summary{color:var(--ac);min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.why summary .chev{display:inline-flex}
+.note{background:var(--sf2);color:var(--mu);border-radius:12px;padding:12px 16px;font-size:14px;line-height:1.45;margin:0 0 16px}
+button.mrow{width:100%;min-height:56px;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;background:transparent;border:0;border-bottom:1px solid var(--bd);border-radius:0;color:var(--tx);font-weight:600;text-align:left;padding:8px 0;justify-content:stretch}
+button.mrow .chip{margin:0}
+button.mrow .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.medit{padding:4px 0 16px}
+button.chipbtn{width:auto;min-height:44px;border-radius:999px;background:var(--sf2);color:var(--tx);border:1px solid var(--bd);padding:0 14px;margin:0 0 16px}
+button.chipbtn.on{background:var(--sosb);color:var(--sos);border-color:transparent}
+button.emergency{background:transparent;color:var(--sos);border-color:var(--sos);padding:0 10px;white-space:nowrap;min-width:44px;min-height:48px}
+.emask{position:fixed;inset:0;z-index:30;background:rgba(4,16,18,.62);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.emask .c{width:min(480px,100%);margin:0}
+.ask-sug{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.ask-sug button{width:auto;background:var(--sf2);color:var(--tx);border-color:transparent;border-radius:999px;min-height:44px;padding:8px 12px;font-size:14px}
+.home-grid{display:grid;grid-template-columns:1fr;align-items:start}
+.home-col{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+.kpi .eyebrow{white-space:nowrap}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+.qty{flex:none;width:104px}
+.qty input{text-align:right;font-variant-numeric:tabular-nums}
+nav.stepper{position:static;height:auto;background:transparent;border:0;padding:0;display:flex;gap:8px;margin:0 0 16px;opacity:1}
+nav.stepper a{flex:1;min-height:48px;border-radius:999px;border:1px solid transparent;display:flex;flex-direction:row;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:700;line-height:1.2;text-decoration:none;color:var(--mu);padding:4px 8px;background:var(--sf2);box-shadow:none;gap:4px;opacity:1;transition:none}
+nav.stepper a.on{background:var(--ac);color:var(--ax);border-color:var(--ac);opacity:1}
+nav.stepper a.done{background:transparent;color:var(--ac);border-color:var(--ac);opacity:1}
+details.prices summary{justify-content:space-between;gap:8px}
+details.prices summary .chev{display:inline-flex;margin-left:auto}
+details.prices[open] summary .chev{transform:rotate(90deg)}
+.dock{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:5;background:var(--cd);border-top:1px solid var(--bd);padding:8px 16px}
+.linkrow{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0;border-bottom:1px solid var(--bd);text-decoration:none;color:inherit;font-weight:600}
+.linkrow .ic{color:var(--mu)}
+.linkrow .lab{flex:1}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd)}
+.timeline time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mu)}
+.gpnum{font-size:var(--t-kpi);line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;margin:8px 0}
+.gpnum.ok{color:var(--ok)}
+.gpnum.dm{color:var(--dm)}
+.gpnum.sos{color:var(--sos)}
+.gpbar{position:relative;height:12px;background:var(--bd);border-radius:999px;margin:8px 0 16px}
+.gpbar i{display:block;height:100%;border-radius:999px}
+.gpbar i.ok{background:var(--ok)}
+.gpbar i.dm{background:var(--dm)}
+.gpbar i.sos{background:var(--sos)}
+.gpbar b{position:absolute;top:-4px;width:2px;height:20px;background:var(--tx)}
+.formula{font-size:14px;line-height:1.45;color:var(--mu);margin:0 0 8px}
+.empty{text-align:center;padding:24px 16px}
+.empty-ico{width:48px;height:48px;border-radius:999px;background:var(--sf2);color:var(--mu);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.sk{height:14px;border-radius:8px;background:var(--sf2);margin:8px 0}
+.sk.short{width:60%}
+.back a{display:inline-flex;align-items:center;gap:4px;min-height:48px;font-weight:600;text-decoration:none}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{border-bottom:1px solid var(--bd);padding:8px 4px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 details summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+.pre{white-space:pre-wrap}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .pv{position:relative;overflow:hidden;max-width:100%}
 .pv table{table-layout:fixed}
 .pv th{width:62%}
 .pv td{width:38%;overflow-wrap:break-word}
-.wm{display:none;position:absolute;left:0;right:0;top:62%;bottom:2%;overflow:hidden;place-items:center;pointer-events:none;font-size:clamp(16px,6vw,32px);font-weight:800;color:rgba(180,40,40,.16);text-align:center;background:transparent}
+.wm{display:none;position:absolute;left:0;right:0;top:62%;bottom:2%;overflow:hidden;place-items:center;pointer-events:none;font-size:clamp(16px,6vw,32px);font-weight:800;color:rgba(180,40,40,.16);text-align:center}
 .wm span{display:block;transform:rotate(-30deg);max-width:90%;padding:12px}
 .pv .wm{display:grid}
-small{color:var(--mu)}
-@media print{
-header,nav,.np,.skip,.top{display:none!important}
-html,body{background:#fff;color:#000;padding:0;margin:0;width:100%;overflow-x:hidden}
-body{padding-bottom:0}
-main{max-width:none;margin:0;padding:10mm;overflow:visible}
-.top{position:static}
-.disc{position:static;background:#fff;color:#000;border:0;padding:0 0 8px}
-.pv{overflow:hidden;width:100%;max-width:100%}
-.pv table{width:100%;max-width:100%;table-layout:fixed}
-.pv th,.pv td{overflow-wrap:anywhere;word-break:break-word}
-.pv .wm{color:rgba(160,0,0,.18)!important;background:transparent!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-/* Ask screen */
-.ask-note{font-size:13px;line-height:1.4;margin:0 0 12px;color:var(--mu)}
-.ask-sug{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
-.ask-thread{display:flex;flex-direction:column;gap:10px;margin-bottom:12px;min-height:8px}
-.ask-bubble{border-radius:16px;padding:12px 14px;max-width:92%;overflow-wrap:anywhere}
+.ask-note{font-size:14px;line-height:1.45;margin:0 0 12px;color:var(--mu)}
+.ask-sug{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.ask-thread{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.ask-bubble{border-radius:16px;padding:12px 16px;max-width:92%;overflow-wrap:anywhere}
 .ask-bubble.user{align-self:flex-end;background:var(--ac);color:var(--ax)}
 .ask-bubble.assistant{align-self:flex-start;background:var(--cd);border:1px solid var(--bd)}
 .ask-srcs{margin-top:8px}
-.ask-wait{color:var(--mu);font-style:italic;margin:0}
+.split{display:block}
+@media(min-width:720px){
+  .kpis{grid-template-columns:repeat(4,1fr)}
+}
+@media(min-width:900px){
+  main,.frame{max-width:960px}
+  .split{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+  .home-grid{grid-template-columns:1.15fr .85fr;column-gap:24px;align-items:start}
+  .emask{align-items:center}
+}
+@media(max-width:420px){
+  .w small{display:none}
+  button.emergency span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+}
+@media print{
+  header,nav,.dock,.skip,.top,.np{display:none!important}
+  html,body{background:#fff;color:#000;padding:0;margin:0}
+  main{max-width:none;padding:10mm}
+  .disc{background:#fff;color:#000}
+  .disc-short{display:none}
+  .disc-full{display:inline;white-space:normal}
+  .pv .wm{color:rgba(160,0,0,.18)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (prefers-reduced-motion: no-preference){
+  .bar i,button,a,.ap,.why summary .chev,details.prices summary .chev{transition:background .15s ease-out,color .15s ease-out,border-color .15s ease-out,transform .15s ease-out}
+  nav.stepper,nav.stepper a{transition:none}
+  .why[open] summary .chev{transform:rotate(90deg)}
+  .sk{background:linear-gradient(90deg,var(--sf2) 25%,var(--bd) 50%,var(--sf2) 75%);background-size:200% 100%;animation:shimmer 1.2s ease-out infinite}
+}
+@keyframes shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
+@media (prefers-reduced-motion: reduce){
+  .sk{animation:none}
+  .why[open] summary .chev{transform:rotate(90deg)}
+}
 </style>
 </head>
 <body>
+<!--
+  Icon sprite: Lucide v0.460.0 (https://lucide.dev), ISC licence.
+  Portions of Lucide come from Feather (MIT), copyright Cole Bemis 2013-2022.
+  Other copyright Lucide Contributors 2022.
+  Permission to use, copy, modify, and/or distribute this software for any purpose
+  with or without fee is granted, provided this notice appears in all copies.
+  The software is provided "AS IS", without warranty.
+-->
+<svg class="sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-percent" viewBox="0 0 24 24"><line x1="19" x2="5" y1="5" y2="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="6.5" cy="6.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="17.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-ellipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="19" cy="12" r="1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="5" cy="12" r="1" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m15 5 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9v4M12 17h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4M16 2v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect width="18" height="18" x="3" y="4" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect width="5" height="5" x="16" y="3" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect width="5" height="5" x="3" y="16" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M21 16h-3a2 2 0 0 0-2 2v3M21 21v.01M12 7v3a2 2 0 0 1-2 2H7M3 12h.01M12 3h.01M12 16v.01M16 12h1M21 12v.01M12 21v-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0zM20 3v4M22 5h-4M4 17v2M5 18H3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-checks" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-wine" viewBox="0 0 24 24"><path d="M8 22h8M7 10h10M12 15v7M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 22V12M3.3 7l7.703 4.734a2 2 0 0 0 1.994 0L20.7 7M7.5 4.27l9 5.15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-banknote" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 12h.01M18 12h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
 <div id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
 <script type="text/babel">
-const {useState,useEffect}=React;
+const {useState,useEffect,useRef}=React;
 /* Paste the workers.dev URL here (no trailing slash). Leave empty if the Worker is not deployed. */
 const ASK_URL="https://lakeside-ask-assistant.mattharmer.workers.dev";
 const useLS=(k,d)=>{const[v,s]=useState(()=>{try{const x=localStorage.getItem(k);return x?JSON.parse(x):d}catch(e){return d}});useEffect(()=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},[v]);return[v,s]};
 const csv=(n,rows)=>{const t=rows.map(r=>r.map(c=>'"'+String(c==null?'':c).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download=n;a.click()};
-const ICON={ok:'✔',dm:'⚠️',sos:'🚨'};
-const S=({k,children})=><span className={'chip '+k}><span aria-hidden="true">{ICON[k]}</span> {children}</span>;
-const Step=({t})=>{const k=t[0]=='!'?'dm':t[0]=='#'?'sos':null;return <>{k&&<S k={k}>{k=='dm'?'Duty Manager':'Call 000'}</S>} {k?t.slice(1).trim():t}</>};
-const Bar=({k,n})=>{const p=n?Math.round(k/n*100):0;return <div><div className="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow={p}><i style={{width:p+'%'}}/></div><small>{k} of {n} done</small> {k==n&&n>0&&<S k="ok">Complete</S>}</div>};
-const Src=({t})=><p><small>Source: {t}</small></p>;
+function Icon({n,size=24}){return <svg className="ic" width={size} height={size} aria-hidden="true" focusable="false"><use href={'#'+n} xlinkHref={'#'+n}/></svg>;}
+function S({k,children}){return <span className={'chip '+k}><Icon n={k==='ok'?'i-check':'i-alert'} size={16}/> {children}</span>;}
+function Step({t}){const k=t[0]=='!'?'dm':t[0]=='#'?'sos':null;return <>{k&&<S k={k}>{k=='dm'?'Duty Manager':'Call 000'}</S>} {k?t.slice(1).trim():t}</>;}
+function Bar({k,n}){const p=n?Math.round(k/n*100):0;return <div><div className="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow={p}><i style={{width:p+'%'}}/></div><small>{k} of {n} done</small> {k==n&&n>0&&<S k="ok">Complete</S>}</div>;}
+function Src({t}){return <p><small>Source: {t}</small></p>;}
+function Empty({icon,title,text,href,action}){return <div className="c empty"><div className="empty-ico"><Icon n={icon}/></div><p className="cardtitle">{title}</p><p className="sub">{text}</p>{href&&<p><a className="b g tap" href={href}>{action}</a></p>}</div>;}
+function SosBan(){return <div className="ban sos"><S k="sos">Call 000</S> Danger, injury or violence: call 000 first, then the Duty Manager (ext. 201).</div>}
+function Skel(){return <div className="sk-stack" aria-hidden="true"><div className="sk"/><div className="sk"/><div className="sk short"/></div>;}
+function ExPage({title,children}){return <><div className="ph"><h1>{title}</h1><span className="ex">Example</span></div><p className="ex-strip">Example screen. Sample data, not connected to real systems.</p>{children}</>;}
 class ScreenError extends React.Component{
  constructor(p){super(p);this.state={e:false}}
  static getDerivedStateFromError(){return{e:true}}
  componentDidUpdate(p){if(this.props.resetKey!==p.resetKey&&this.state.e)this.setState({e:false})}
- render(){return this.state.e?<div className="c"><p>Something went wrong. Go home</p><p><a className="b full" href="#home" onClick={e=>{if((location.hash.slice(1)||'home')==='home'){e.preventDefault();this.setState({e:false})}}}>Go home</a></p></div>:this.props.children}
+ render(){return this.state.e?<div className="c"><p>Something went wrong. Go home</p><p><a className="b full" href="#home">Go home</a></p></div>:this.props.children}
 }
 const Q0={di:null,qi:0,ans:[],pk:null,nm:'',ini:'',sv:false};
 const SYD='Australia/Sydney';
 const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:SYD});
 const todayLong=()=>new Date().toLocaleDateString('en-AU',{timeZone:SYD,weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const hourSyd=()=>Number(new Intl.DateTimeFormat('en-GB',{timeZone:SYD,hour:'numeric',hourCycle:'h23'}).formatToParts(new Date()).find(p=>p.type==='hour').value);
+const greet=()=>{const h=hourSyd();return h<12?'Good morning':h<17?'Good afternoon':'Good evening'};
+function cents(n){const v=Number(n);if(!Number.isFinite(v))return 0;return Math.round((v+Number.EPSILON)*100)/100}
+function aud(n){const v=cents(n);const sign=v<0?'−':'';return sign+'$'+Math.abs(v).toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function num(v){const n=Number(v);return Number.isFinite(n)?n:0}
+function validNum(v){return v===''||/^\d*\.?\d{0,2}$/.test(v)}
+function stamp(){return new Date().toLocaleString('en-AU',{timeZone:SYD,day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
+function logEntry(action,title,detail){return{id:'L'+Date.now()+'-'+Math.random().toString(16).slice(2,6),at:stamp(),action,title,detail}}
+const ASK_OFFLINE="The live assistant is offline. Try the Claude Project demo.";
+const DISC_SHORT="Demo app · fictional venue · no affiliation";
+const DISC_FULL="Fictional venue. Any resemblance to a real business of the same name is coincidental. No affiliation or endorsement.";
 
-/* ---- DATA (from Documents 01–07) ---- */
 const CL=[
 ["opening-dm","Open: Duty Manager",["! Disarm alarm. If it will not disarm or has triggered, stay outside and call the security contractor","Walk the whole venue: damage, leaks, unsecured doors","Fire exits clear, exit lights on","First-aid kit and spill kit in place","Open safe, set till floats from the float sheet","Power on POS, printers, EFTPOS; confirm online","Check bookings, function sheet, last close notes","Brief team: 86'd items, banned or caution patrons","Unlock public doors at advertised time, not before"]],
 ["opening-bar","Open: Bar",["Wash hands, clean uniform, name badge","Check levels and restock","! Tell Duty Manager if a line or product is out","Run beer lines if due; check first pours","Garnishes, ice wells, glassware set up","Glasswasher salt, rinse aid, clean cycle","Wipe bar, tables, beer garden","RSA signage up; incident register in office","Count float (second person if possible), sign float sheet","Test POS and EFTPOS","! Tell Duty Manager the bar is ready"]],
@@ -137,11 +341,847 @@ const INC=[["People and basics",[["date","Date"],["time","Time (start and end)"]
 ["Police, security and CCTV",[["k000","000 called","y"],["pol","Police called or attended","y"],["sec","Security rostered or called","y"],["amb","Ambulance attended","y"],["cctv","CCTV reference (camera, time range)"],["inj","Injuries or first aid"],["dmg","Property damage"],["out","Outcome"],["next","Next shift must know (e.g. not to re-admit within 24 hours)","a"]]]];
 const HO=[["Handover",[["date","Date"],["shift","Shift (open / mid / close)"],["dm","Duty Manager"],["hrs","Trading hours used"],["trade","Trade (quiet / average / busy)"],["on","Who's on (names, areas, start and finish)","a"],["new","Who's new, and buddy (new starters need a buddy)","a"],["gaps","Gaps (role or time) and cover","a"],["inc","Incidents and open items (with register entry numbers)","a"],["fault","Equipment faults and what was tried (Document 04 section)","a"],["stock","Stock run-outs and 86'd items","a"],["vip","Bookings, functions, VIP and allergen notes","a"],["act","Actions for next shift (3 to 5)","a"]]]];
 
-/* ---- SCREENS ---- */
-function CLs(){const[c,setC]=useLS('lk_c',{});return <><h1>Checklists</h1>{CL.map(([id,t,s])=>{const k=Object.values(c[id]||{}).filter(Boolean).length;return <a key={id} href={'#'+id} className="c" style={{display:'block',color:'inherit',textDecoration:'none'}}><b>{t}</b><Bar k={k} n={s.length}/></a>})}<button className="g full" onClick={()=>confirm('Reset all checklists for the next shift?')&&setC({})}>Reset for next shift</button><Src t="Document 01, sections 5 to 14"/></>}
-function CList({id}){const[c,setC]=useLS('lk_c',{});const l=CL.find(x=>x[0]==id),d=c[id]||{},k=Object.values(d).filter(Boolean).length;return <><p><a href="#checklists">‹ All checklists</a></p><h1>{l[1]}</h1><Bar k={k} n={l[2].length}/><div className="c">{l[2].map((t,i)=><label key={i} className={'row'+(d[i]?' done':'')}><input type="checkbox" checked={!!d[i]} onChange={()=>setC({...c,[id]:{...d,[i]:!d[i]}})}/><span><Step t={t}/></span></label>)}</div><button className="g full" onClick={()=>confirm('Reset this checklist?')&&setC({...c,[id]:{}})}>Reset this list</button><Src t="Document 01"/></>}
-function Fixes(){return <><h1>Fix It</h1>{Object.entries(FX).map(([id,f])=><a key={id} href={'#'+id} className="b g full" style={{marginBottom:10,justifyContent:'flex-start'}}>{f[0]}</a>)}<Src t="Document 04"/></>}
-function FixD({id}){const f=FX[id];return <><p><a href="#fixit">‹ Fix It</a></p><h1>{f[0]}</h1><div className="c"><ol style={{paddingLeft:22,margin:0}}>{f[1].map((t,i)=><li key={i} style={{margin:'8px 0'}}><Step t={t}/></li>)}</ol></div><div className="ban dm"><S k="dm">Duty Manager</S> Get the Duty Manager (ext. 201) now if: {f[2]}.</div><Src t="Document 04"/></>}
+const SUPPLIERS={hunter:'Hunter Wholesale Liquor',cellars:'Lake Mac Cellars',coast:'Coastline Fresh',dry:'Newcastle Dry Goods',kitchen:'Kitchen prep'};
+const PRODUCTS=[
+{id:'vodka',name:'House vodka 700 ml',supplier:'hunter',area:'Bar',unit:'bottle',par:8,on:3,cost:38,ml:700},
+{id:'coffee',name:'Coffee liqueur 700 ml',supplier:'hunter',area:'Bar',unit:'bottle',par:4,on:1,cost:55,ml:700},
+{id:'tequila',name:'Blanco tequila 700 ml',supplier:'hunter',area:'Bar',unit:'bottle',par:4,on:4,cost:42,ml:700},
+{id:'triple',name:'Triple sec 700 ml',supplier:'hunter',area:'Bar',unit:'bottle',par:3,on:3,cost:28,ml:700},
+{id:'bitters',name:'Angostura bitters 200 ml',supplier:'hunter',area:'Bar',unit:'bottle',par:2,on:0,cost:18.5,ml:200},
+{id:'lime',name:'Lime juice 1 L',supplier:'hunter',area:'Bar',unit:'bottle',par:6,on:2,cost:7.4,ml:1000},
+{id:'lemon',name:'Lemon juice 1 L',supplier:'hunter',area:'Bar',unit:'bottle',par:4,on:4,cost:7.4,ml:1000},
+{id:'gin',name:'Gin 700 ml',supplier:'hunter',area:'Bar',unit:'bottle',par:4,on:4,cost:46,ml:700},
+{id:'campari',name:'Campari 700 ml',supplier:'hunter',area:'Bar',unit:'bottle',par:3,on:3,cost:48,ml:700},
+{id:'vermouth',name:'Sweet vermouth 750 ml',supplier:'hunter',area:'Bar',unit:'bottle',par:3,on:3,cost:26,ml:750},
+{id:'rum',name:'White rum 700 ml',supplier:'hunter',area:'Bar',unit:'bottle',par:4,on:4,cost:34,ml:700},
+{id:'bourbon',name:'Bourbon 700 ml',supplier:'hunter',area:'Bar',unit:'bottle',par:3,on:3,cost:52,ml:700},
+{id:'aperol',name:'Aperol 700 ml',supplier:'hunter',area:'Bar',unit:'bottle',par:3,on:3,cost:36,ml:700},
+{id:'pale',name:'Pale ale keg 50 L',supplier:'cellars',area:'Cellar',unit:'keg',par:4,on:4,cost:286},
+{id:'lager',name:'Lager keg 50 L',supplier:'cellars',area:'Cellar',unit:'keg',par:4,on:4,cost:248},
+{id:'red',name:'House shiraz (case of 12)',supplier:'cellars',area:'Cellar',unit:'case',par:2,on:2,cost:155.82},
+{id:'sav',name:'House sav blanc (case of 12)',supplier:'cellars',area:'Cellar',unit:'case',par:2,on:2,cost:168},
+{id:'prosecco',name:'Prosecco 750 ml',supplier:'cellars',area:'Cellar',unit:'bottle',par:12,on:8,cost:16.5,ml:750},
+{id:'citrus',name:'Fresh citrus',supplier:'coast',area:'Kitchen',unit:'kg',par:4,on:1.5,cost:6.5},
+{id:'mint',name:'Mint',supplier:'coast',area:'Bar',unit:'bunch',par:6,on:2,cost:2.8},
+{id:'lettuce',name:'Iceberg lettuce',supplier:'coast',area:'Kitchen',unit:'each',par:8,on:8,cost:2.4},
+{id:'oil',name:'Cooking oil 20 L',supplier:'dry',area:'Dry store',unit:'tin',par:2,on:2,cost:48},
+{id:'napkins',name:'Paper napkins',supplier:'dry',area:'Dry store',unit:'carton',par:3,on:1,cost:22},
+{id:'syrup',name:'Sugar syrup 1 L',supplier:'dry',area:'Bar',unit:'bottle',par:4,on:4,cost:6,ml:1000},
+{id:'cran',name:'Cranberry juice 1 L',supplier:'dry',area:'Bar',unit:'bottle',par:6,on:6,cost:4.2,ml:1000},
+{id:'pine',name:'Pineapple juice 1 L',supplier:'dry',area:'Bar',unit:'bottle',par:6,on:6,cost:4.8,ml:1000},
+{id:'coconut',name:'Coconut cream 400 ml',supplier:'dry',area:'Bar',unit:'tin',par:8,on:8,cost:3.6,ml:400},
+{id:'shot',name:'Espresso double shot',supplier:'kitchen',area:null,unit:'each',par:null,on:0,cost:0.93},
+{id:'mintsprig',name:'Mint sprig',supplier:'kitchen',area:null,unit:'each',par:null,on:0,cost:0.35},
+{id:'soda',name:'Soda top',supplier:'kitchen',area:null,unit:'each',par:null,on:0,cost:0.05},
+{id:'egg',name:'Egg white',supplier:'kitchen',area:null,unit:'each',par:null,on:0,cost:0.25},
+{id:'fish',name:'Battered fish portion',supplier:'kitchen',area:null,unit:'each',par:null,on:0,cost:4.8},
+{id:'chips',name:'Chip portion',supplier:'kitchen',area:null,unit:'each',par:null,on:0,cost:1.1},
+{id:'tartare',name:'Tartare portion',supplier:'kitchen',area:null,unit:'each',par:null,on:0,cost:0.4},
+{id:'beef',name:'Beef patty 150 g',supplier:'kitchen',area:null,unit:'each',par:null,on:0,cost:2.6},
+{id:'bun',name:'Burger bun',supplier:'kitchen',area:null,unit:'each',par:null,on:0,cost:0.7},
+{id:'cheese',name:'Cheese slice',supplier:'kitchen',area:null,unit:'each',par:null,on:0,cost:0.4},
+{id:'sauce',name:'House sauce',supplier:'kitchen',area:null,unit:'serve',par:null,on:0,cost:0.35},
+{id:'chicken',name:'Chicken breast',supplier:'kitchen',area:null,unit:'each',par:null,on:0,cost:3.4},
+{id:'crumb',name:'Parmi crumb and topping',supplier:'kitchen',area:null,unit:'serve',par:null,on:0,cost:0.9},
+{id:'ham',name:'Ham',supplier:'kitchen',area:null,unit:'serve',par:null,on:0,cost:0.7},
+{id:'napoli',name:'Napoli',supplier:'kitchen',area:null,unit:'serve',par:null,on:0,cost:0.55},
+{id:'salad',name:'Salad mix',supplier:'kitchen',area:null,unit:'serve',par:null,on:0,cost:2.4},
+{id:'dressing',name:'Dressing',supplier:'kitchen',area:null,unit:'serve',par:null,on:0,cost:0.5}
+];
+const PRODUCT={};PRODUCTS.forEach(p=>{PRODUCT[p.id]=p});
+const MENU=[
+{id:'espresso',name:'Espresso Martini',kind:'Cocktail',sell:16,target:70,recipe:[['vodka',50,'ml'],['coffee',25,'ml'],['shot',1,'each'],['syrup',10,'ml']]},
+{id:'aperol',name:'Aperol Spritz',kind:'Cocktail',sell:18,target:72,recipe:[['prosecco',90,'ml'],['aperol',60,'ml'],['soda',1,'each']]},
+{id:'margarita',name:'Margarita',kind:'Cocktail',sell:22,target:75,recipe:[['tequila',50,'ml'],['triple',25,'ml'],['lime',25,'ml']]},
+{id:'negroni',name:'Negroni',kind:'Cocktail',sell:22,target:70,recipe:[['gin',30,'ml'],['campari',30,'ml'],['vermouth',30,'ml']]},
+{id:'mojito',name:'Mojito',kind:'Cocktail',sell:20,target:72,recipe:[['rum',50,'ml'],['lime',25,'ml'],['syrup',15,'ml'],['mintsprig',1,'each']]},
+{id:'oldf',name:'Old Fashioned',kind:'Cocktail',sell:22,target:75,recipe:[['bourbon',60,'ml'],['syrup',10,'ml'],['bitters',2,'ml']]},
+{id:'cosmo',name:'Cosmopolitan',kind:'Cocktail',sell:22,target:75,recipe:[['vodka',45,'ml'],['triple',15,'ml'],['cran',30,'ml'],['lime',15,'ml']]},
+{id:'daiquiri',name:'Daiquiri',kind:'Cocktail',sell:20,target:75,recipe:[['rum',60,'ml'],['lime',25,'ml'],['syrup',15,'ml']]},
+{id:'sour',name:'Whisky Sour',kind:'Cocktail',sell:22,target:74,recipe:[['bourbon',50,'ml'],['lemon',25,'ml'],['syrup',15,'ml'],['egg',1,'each']]},
+{id:'pina',name:'Piña Colada',kind:'Cocktail',sell:20,target:72,recipe:[['rum',50,'ml'],['pine',75,'ml'],['coconut',50,'ml'],['lime',10,'ml']]},
+{id:'fish',name:'Fish and chips',kind:'Food',sell:28,target:68,recipe:[['fish',1,'each'],['chips',1,'each'],['tartare',1,'each']]},
+{id:'burger',name:'Beef burger',kind:'Food',sell:24,target:68,recipe:[['beef',1,'each'],['bun',1,'each'],['cheese',1,'each'],['sauce',1,'each']]},
+{id:'parmi',name:'Chicken parmi',kind:'Food',sell:29,target:68,recipe:[['chicken',1,'each'],['crumb',1,'each'],['ham',1,'each'],['napoli',1,'each']]},
+{id:'salad',name:'Garden salad',kind:'Food',sell:18,target:70,recipe:[['salad',1,'each'],['dressing',1,'each']]}
+];
+const REVIEW_TEXT='Food took about 40 minutes and the steak was overcooked. Drinks were great and the lake view is lovely. Not sure we will rush back.';
+const REVIEW_REPLY="Thanks for taking the time to tell us about your visit. We're glad the drinks and the lake view landed well, and we're sorry the meal wasn't up to the standard we want. We're passing your feedback to the team. If you'd like to talk it through, please contact the manager at manager@lakeside.example.\nThe Lakeside Hotel team";
+const ROTA_PLAN='Sam stays to close on the bar. Priya moves from the floor to the bar from 18:00. Jordan and Min stay on the floor. Alex still finishes at 18:00.';
+const SAMPLE_INVOICE={number:'INV-1842',supplier:'hunter',from:'Hunter Wholesale Liquor',date:new Date().toLocaleDateString('en-AU',{timeZone:SYD,day:'numeric',month:'short',year:'numeric'}),lines:[
+{productId:'vodka',name:'House vodka 700 ml',qty:4,price:38},
+{productId:'coffee',name:'Coffee liqueur 700 ml',qty:3,price:62},
+{substitutes:'bitters',name:'House aromatic bitters 200 ml',qty:2,price:14}
+]};
+const DIFF_LABEL={short:'Short quantity',price:'Price change',substitution:'Substitution',missing:'Missing item'};
+const TYPE_META={order:{label:'Supplier order',icon:'i-truck'},review:{label:'Review reply',icon:'i-star'},rota:{label:'Roster swap',icon:'i-users'},margin:{label:'Margin alert',icon:'i-percent'}};
+const AREAS=['Bar','Cellar','Kitchen','Dry store'];
+const BRIEF={booked:92,bookedPrev:98,forecast:8150,forecastPrev:7640,staff:11,lastCovers:148,prevCovers:159,lastTakings:7420,prevTakings:7800};
+
+function totals(lines){const ex=cents(lines.reduce((s,l)=>s+num(l.qty)*num(l.price),0));const inc=cents(ex*1.1);return{ex,inc,gst:cents(inc-ex)}}
+function shortOf(p,counts){
+  const raw=counts?counts[p.id]:'';
+  if(raw===''||raw==null)return{state:'missing',order:0};
+  const on=Number(raw);
+  if(!Number.isFinite(on))return{state:'missing',order:0};
+  const gap=Number(p.par)-on;
+  if(gap<=0.0001)return{state:'ok',order:0,on};
+  return{state:'low',order:Math.ceil(gap-1e-9),on};
+}
+function moneyOf(menu,prices,sellRaw,targetRaw){
+  const lines=menu.recipe.map(([id,qty,measure])=>{
+    const p=PRODUCT[id];
+    const unit=num(prices[id]);
+    const line=measure==='ml'?unit*(qty/p.ml):unit*qty;
+    return{id,name:p.name,qty,measure,line};
+  });
+  const cost=lines.reduce((s,l)=>s+l.line,0);
+  const sell=num(sellRaw);
+  const ex=sell/1.1;
+  const gp=ex>0?((ex-cost)/ex)*100:null;
+  const target=num(targetRaw);
+  let band='ok';
+  if(gp==null||gp<target-5)band='sos';
+  else if(gp<target)band='dm';
+  let suggest=null;
+  if(target>=0&&target<100)suggest=cents((cost/(1-target/100))*1.1);
+  const below=gp==null||gp<target;
+  return{lines,cost,sell,ex,gp,target,band,suggest,below};
+}
+function marginRows(ops){return MENU.map(m=>({menu:m,...moneyOf(m,ops.prices,ops.sells[m.id],ops.targets[m.id])}))}
+function marginQueueItem(row){
+  const gp=row.gp==null?null:Math.round(row.gp);
+  const band=row.band;
+  return{
+    id:'margin-'+row.menu.id,type:'margin',origin:'margin',menuId:row.menu.id,
+    title:row.menu.name+' is under its target GP',
+    source:'Margin checker',
+    due:band==='sos'?'Due now':'Today',
+    urgency:band==='sos'?'now':'today',
+    summary:gp==null?'Set a sell price before service.':('GP is '+gp+'% against a '+row.target+'% target. '+aud(row.suggest)+' incl. GST would land on the target.'),
+    why:row.lines.map(l=>l.name+' '+l.qty+(l.measure==='ml'?' ml':'')+' = '+aud(l.line)+' ex GST').join('. '),
+    gp,target:row.target,sig:gp==null?'na':String(gp),status:'pending'
+  };
+}
+function isMarginHidden(ops,item){
+  const d=ops.decisions&&ops.decisions[item.id];
+  if(!d)return false;
+  if(d.sig!==item.sig)return false;
+  return d.status==='approved'||d.status==='dismissed';
+}
+function presentRota(item){
+  if(item.type!=='rota')return item;
+  const late=hourSyd()>=18;
+  return{...item,due:late?'Due now':'Today 18:00',urgency:late?'now':'today'};
+}
+function countRows(ops){return PRODUCTS.filter(p=>p.par!=null).map(p=>({...p,...shortOf(p,ops.counts)}))}
+function buildDraftItems(ops){
+  const out=[];
+  ['hunter','cellars','coast','dry'].forEach(sid=>{
+    const lines=[];
+    PRODUCTS.forEach(p=>{
+      if(p.supplier!==sid||p.par==null)return;
+      const s=shortOf(p,ops.counts);
+      if(s.state!=='low')return;
+      lines.push({id:p.id,name:p.name,qty:s.order,unit:p.unit,price:num(ops.prices[p.id]),on:ops.counts[p.id],par:p.par});
+    });
+    if(!lines.length)return;
+    const tot=totals(lines);
+    out.push({
+      id:'draft-'+sid,type:'order',origin:'count',
+      title:SUPPLIERS[sid]+' — from the count',
+      source:SUPPLIERS[sid],
+      due:'Today',
+      urgency:'today',
+      summary:lines.length+' line'+(lines.length===1?'':'s')+' from the stock count. It stays in Waits until you decide.',
+      why:'On hand against par. Prices are the sample supplier list, ex GST. Nothing is sent to the supplier.',
+      lines,...tot,status:'pending'
+    });
+  });
+  return out;
+}
+function draftSignature(ops){return PRODUCTS.filter(p=>p.par!=null).map(p=>p.id+':'+ops.counts[p.id]+':'+ops.prices[p.id]).join('|')}
+function applyDrafts(ops){
+  const drafts=buildDraftItems(ops);
+  const ids=new Set(drafts.map(d=>d.id));
+  let queue=ops.queue.filter(q=>!(q.origin==='count'&&String(q.id).indexOf('draft-')===0&&!ids.has(q.id)));
+  drafts.forEach(d=>{
+    const i=queue.findIndex(q=>q.id===d.id);
+    if(i>=0)queue=queue.map((q,j)=>j===i?d:q);
+    else queue=[d,...queue];
+  });
+  const detail=drafts.length?('Drafted '+drafts.length+' supplier order'+(drafts.length===1?'':'s')+'. Nothing was sent.'):'Nothing was short, so no order was drafted.';
+  const log=[logEntry('drafted',drafts.length?drafts.map(d=>d.source).join(', '):'No order',detail),...ops.log];
+  return{...ops,queue,log,draftSig:draftSignature(ops)};
+}
+function invoiceDiffs(order){
+  if(!order)return[];
+  const diffs=[];
+  order.lines.forEach(ol=>{
+    const sub=SAMPLE_INVOICE.lines.find(l=>l.substitutes===ol.id);
+    const hit=SAMPLE_INVOICE.lines.find(l=>l.productId===ol.id);
+    if(sub){
+      diffs.push({kind:'substitution',name:ol.name,note:'Invoice lists '+sub.name+' instead of '+ol.name});
+    }else if(!hit){
+      diffs.push({kind:'missing',name:ol.name,note:ol.name+' is on the order and missing from the invoice'});
+    }else{
+      if(hit.qty!==ol.qty)diffs.push({kind:'short',name:ol.name,note:'Invoice '+hit.qty+' × '+aud(hit.price)+' vs ordered '+ol.qty});
+      if(Math.abs(hit.price-ol.price)>0.009)diffs.push({kind:'price',name:ol.name,note:'Invoice '+aud(hit.price)+' vs ordered '+aud(ol.price)});
+    }
+  });
+  return diffs;
+}
+function seedQueue(){
+  const lines=[
+    {id:'pale',name:'Pale ale keg 50 L',qty:1,unit:'keg',price:286},
+    {id:'red',name:'House shiraz (case of 12)',qty:1,unit:'case',price:155.82}
+  ];
+  const tot=totals(lines);
+  return[
+    {id:'seed-cellars',type:'order',origin:'seed',title:'Lake Mac Cellars — weekend top-up',source:'Lake Mac Cellars',due:'Today 14:00',urgency:'today',summary:'A pale ale keg and a case of house shiraz for the weekend. It waits for you.',why:'Prepared from the weekend forecast, separate from the stock count. Sample prices, ex GST. Nothing has been sent to the supplier.',lines,...tot,status:'pending'},
+    {id:'seed-review',type:'review',origin:'seed',title:'Reply to a 2-star Google review',source:'Google review',due:'Today',urgency:'today',summary:'Sorry about the meal, glad the drinks and the view landed, no comp in public, and a way to reach the manager.',why:'Review, posted yesterday: "'+REVIEW_TEXT+'" — A. Guest. Document 10: the manager approves every reply before it is posted.',reply:REVIEW_REPLY,status:'pending'},
+    {id:'seed-rota',type:'rota',origin:'seed',title:'Close bar has no supervisor',source:'Sample roster',due:'Today 18:00',urgency:'today',summary:'170 covers expected. From 18:00 the bar has two staff and no supervisor.',why:'Sample roster only, not a live roster system. Alex finishes at 18:00. Sam is on the bar until close. Priya is on the floor.',plan:ROTA_PLAN,status:'pending'}
+  ];
+}
+function defaultOps(){
+  const counts={},prices={},sells={},targets={};
+  PRODUCTS.forEach(p=>{counts[p.id]=String(p.on);prices[p.id]=String(p.cost)});
+  MENU.forEach(m=>{sells[m.id]=String(m.sell);targets[m.id]=String(m.target)});
+  return{v:1,threshold:'250',counts,prices,sells,targets,queue:seedQueue(),log:[],decisions:{},draftSig:''};
+}
+function normalize(raw){
+  const base=defaultOps();
+  if(!raw||typeof raw!=='object')return base;
+  return{
+    v:1,
+    threshold:raw.threshold==null?base.threshold:String(raw.threshold),
+    counts:{...base.counts,...(raw.counts||{})},
+    prices:{...base.prices,...(raw.prices||{})},
+    sells:{...base.sells,...(raw.sells||{})},
+    targets:{...base.targets,...(raw.targets||{})},
+    queue:Array.isArray(raw.queue)?raw.queue:base.queue,
+    log:Array.isArray(raw.log)?raw.log:[],
+    decisions:raw.decisions&&typeof raw.decisions==='object'?raw.decisions:{},
+    draftSig:raw.draftSig||''
+  };
+}
+function marginItems(ops){return marginRows(ops).filter(r=>r.below).map(marginQueueItem).filter(item=>!isMarginHidden(ops,item))}
+function pendingItems(ops){return[...ops.queue.filter(q=>q.status==='pending').map(presentRota),...marginItems(ops)]}
+function thingsLabel(n){if(n===0)return'Nothing is waiting';if(n===1)return'1 thing waits for you';return n+' things wait for you'}
+function waitCount(ops){return pendingItems(ops).length}
+function flagged(item,threshold){return item.type==='order'&&num(item.inc)>num(threshold)}
+function removeLatest(log,action,title){const i=log.findIndex(e=>e.action===action&&e.title===title);if(i<0)return log;return log.filter((_,j)=>j!==i)}
+
+function useOps(){
+  const[raw,setRaw]=useLS('lk_ops',null);
+  const ops=normalize(raw);
+  useEffect(()=>{if(!raw||raw.v!==1)setRaw(ops)},[]);
+  const setOps=(next)=>setRaw(prev=>{const base=normalize(prev);const value=typeof next==='function'?next(base):next;return normalize(value)});
+  return[ops,setOps];
+}
+
+function ApprovalCard({item,threshold,undoing,onApprove,onUndo,onDismiss,onSave}){
+  const[edit,setEdit]=useState(false);
+  const[menu,setMenu]=useState(false);
+  const[draft,setDraft]=useState(null);
+  const meta=TYPE_META[item.type]||TYPE_META.order;
+  const over=flagged(item,threshold);
+  const statusChip=item.type==='order'?(over?'Over '+aud(num(threshold)):'')
+    :item.type==='review'?'Needs a reply'
+    :item.type==='rota'?(item.urgency==='now'?'Due now':'Needs cover')
+    :(item.urgency==='now'?'Below target':'Within 5 points');
+  const statusKind=item.type==='margin'&&item.urgency==='now'?'sos':item.type==='rota'&&item.urgency==='now'?'sos':'dm';
+  useEffect(()=>{setEdit(false);setMenu(false)},[item.id]);
+  if(undoing)return <div className="ap undo" data-testid="undo-row" role="status" aria-live="polite"><Icon n="i-check" size={18}/> <span>Approved · </span><button type="button" className="q" onClick={onUndo}>Undo</button></div>;
+  function startEdit(){
+    if(item.type==='order')setDraft({lines:item.lines.map(l=>({...l,qty:String(l.qty)}))});
+    else if(item.type==='review')setDraft({reply:item.reply||''});
+    else if(item.type==='rota')setDraft({plan:item.plan||''});
+    else setDraft({sell:''});
+    setEdit(true);setMenu(false);
+  }
+  return <article className={'ap '+item.urgency} data-testid="ap-card" aria-label={item.title}>
+    <p className="ap-meta"><span><Icon n={meta.icon} size={16}/> {meta.label}</span><span className="num">{item.due}</span></p>
+    <p className="cardtitle">{item.title}</p>
+    <p className="ai-sum">{item.summary}</p>
+    <p><span className="chip ai">Sample draft</span>{statusChip&&<span className={'chip '+statusKind}>{statusChip}</span>}</p>
+    {over&&<p className="flagline">This order is {aud(item.inc)} incl. GST, over the {aud(num(threshold))} flag.</p>}
+    <details className="why"><summary><span>Why this?</span><span className="chev"><Icon n="i-chevron" size={18}/></span></summary><p className="sub">{item.why}</p>
+      {item.type==='order'&&item.lines&&item.lines.map(l=><div className="li" key={l.id}><div><div>{l.name}</div><div className="sub">{l.on!=null?('On hand '+l.on+' · par '+l.par+' · '):''}{l.qty} {l.unit} · {aud(l.price)} ex GST</div></div><b className="num">{aud(l.qty*l.price)}</b></div>)}
+      {item.type==='order'&&<p className="sub">Total {aud(item.inc)} incl. GST ({aud(item.ex)} ex GST, GST {aud(item.gst)}).</p>}
+      {item.type==='review'&&<p className="pre">{item.reply}</p>}
+      {item.type==='rota'&&<p className="pre">{item.plan}</p>}
+    </details>
+    {edit&&item.type==='order'&&<div>{draft.lines.map((l,i)=><div key={l.id}><label className="f" htmlFor={'eq'+item.id+l.id}>{l.name} ({l.unit})</label><input id={'eq'+item.id+l.id} inputMode="decimal" value={l.qty} onChange={e=>{if(!validNum(e.target.value))return;const lines=draft.lines.slice();lines[i]={...l,qty:e.target.value};setDraft({lines})}}/></div>)}
+      <div className="acts"><button type="button" className="grow" onClick={()=>onSave(item,draft)}>Save edit</button><button type="button" className="g" onClick={()=>setEdit(false)}>Cancel</button></div></div>}
+    {edit&&item.type==='review'&&<div><label className="f" htmlFor={'er'+item.id}>Reply</label><textarea id={'er'+item.id} value={draft.reply} onChange={e=>setDraft({reply:e.target.value})}/>
+      <div className="acts"><button type="button" className="grow" onClick={()=>onSave(item,draft)}>Save edit</button><button type="button" className="g" onClick={()=>setEdit(false)}>Cancel</button></div></div>}
+    {edit&&item.type==='rota'&&<div><label className="f" htmlFor={'ep'+item.id}>Cover plan</label><textarea id={'ep'+item.id} value={draft.plan} onChange={e=>setDraft({plan:e.target.value})}/>
+      <div className="acts"><button type="button" className="grow" onClick={()=>onSave(item,draft)}>Save edit</button><button type="button" className="g" onClick={()=>setEdit(false)}>Cancel</button></div></div>}
+    {edit&&item.type==='margin'&&<div><label className="f" htmlFor={'es'+item.id}>Sell price incl. GST</label><input id={'es'+item.id} inputMode="decimal" value={draft.sell} placeholder="New sell price" onChange={e=>{if(validNum(e.target.value))setDraft({sell:e.target.value})}}/>
+      <div className="acts"><button type="button" className="grow" onClick={()=>onSave(item,draft)}>Save edit</button><button type="button" className="g" onClick={()=>setEdit(false)}>Cancel</button></div>
+      <p><a href={'#margins'}>Edit supplier prices</a></p></div>}
+    {!edit&&<div className="acts">
+      <button type="button" className="grow" onClick={()=>onApprove(item)}>Approve</button>
+      <button type="button" className="g" onClick={startEdit}>Edit</button>
+      <div className="moremenu">
+        <button type="button" className="q ib" aria-label={'More actions for '+item.title} aria-expanded={menu?'true':'false'} onClick={()=>setMenu(v=>!v)}><Icon n="i-ellipsis"/></button>
+        {menu&&<div className="pop"><button type="button" className="q full" onClick={()=>onDismiss(item)}>Dismiss</button></div>}
+      </div>
+    </div>}
+  </article>;
+}
+
+function Morning({ops,nWait}){
+  const rows=countRows(ops);
+  const low=rows.filter(r=>r.state==='low');
+  const uncounted=rows.filter(r=>r.state==='missing');
+  const stockN=low.length+uncounted.length;
+  const alerts=marginItems(ops);
+  const rota=ops.queue.find(q=>q.id==='seed-rota');
+  const rotaOpen=rota&&rota.status==='pending';
+  const late=hourSyd()>=18;
+  const n=nWait;
+  return <>
+    <h1>{greet()}<span className="h1date">{todayLong()}</span></h1>
+    <div className="home-grid">
+      <div className="home-col">
+      <a className="waitban" href="#waits" data-testid="morning-waits">
+        <span className="countpill" data-testid="wait-count" data-count={n}>{n}</span>
+        <span className="txt">{thingsLabel(n)}</span>
+        <Icon n="i-chevron"/>
+      </a>
+      <div className="kpis">
+        <div className="kpi"><span className="eyebrow">Covers</span><b>{BRIEF.booked}</b><span className="chip dm">▼ {BRIEF.bookedPrev-BRIEF.booked} vs Sat</span></div>
+        <div className="kpi"><span className="eyebrow">Forecast</span><b className="num">{aud(BRIEF.forecast)}</b><span className="chip ok">▲ ${Math.round(BRIEF.forecast-BRIEF.forecastPrev)} vs Sat</span></div>
+        <a className="kpi" href="#rota-gap"><span className="eyebrow">Staff on</span><b>{BRIEF.staff}</b>{rotaOpen?<span className="chip dm">▼ 1 gap</span>:<span className="chip ok">▲ Covered</span>}</a>
+        <a className="kpi" href="#stock" data-testid="kpi-stock"><span className="eyebrow">Stock alerts</span><b>{stockN}</b>{stockN?<span className="chip sos">▼ {stockN} short</span>:<span className="chip ok">▲ At par</span>}</a>
+      </div>
+      <div>
+        <h2>Today</h2>
+        <ol className="timeline">
+          <li><time>08:30</time><div><b>Delivery window</b><div className="sub">Hunter Wholesale usually drops before lunch. The sample invoice is ready after you draft the count.</div></div></li>
+          <li><time>10:00</time><div><b>Count sign-off</b><div className="sub">Duty Manager checks the stock count before any order is kept.</div></div></li>
+          <li><time>11:30</time><div><b>Beer garden set</b><div className="sub">Mitchell birthday, 24 guests, from 18:30. Example run sheet only.</div></div></li>
+          <li><time>16:00</time><div><b>Pre-service brief</b><div className="sub">86 list, the allergen sheet in this app, and who is new.</div></div></li>
+          <li><time>18:00</time><div><b>Bar supervisor</b><div className="sub">{rotaOpen?(late?'The supervisor gap is due now.':'The sample roster still has no bar supervisor from 18:00.'):'The supervisor gap is marked done in Waits.'}</div></div></li>
+          <li><time>21:30</time><div><b>Kitchen last orders</b><div className="sub">Pass confirms with the Duty Manager.</div></div></li>
+        </ol>
+      </div>
+      </div>
+      <div className="home-col">
+        <h2>Last night</h2>
+        <div className="pair">
+          <div className="kpi" data-testid="last-covers"><span className="eyebrow">Covers</span><b>{BRIEF.lastCovers}</b><span className="chip dm">▼ {BRIEF.prevCovers-BRIEF.lastCovers} vs Fri</span></div>
+          <div className="kpi" data-testid="last-takings"><span className="eyebrow">Takings</span><b className="num">{aud(BRIEF.lastTakings)}</b><span className="chip dm">▼ ${Math.round(BRIEF.prevTakings-BRIEF.lastTakings)}</span></div>
+        </div>
+        <p className="sub">Sample figures. Not a live POS feed. Card and cash are on the Stripe example.</p>
+        <h2 id="stock-list">Low stock</h2>
+        <div className="c" data-testid="morning-stock">
+          {stockN===0&&<p>Nothing is short on the latest count.</p>}
+          {low.slice(0,6).map(r=><div className="li" key={r.id}><div><div>{r.name}</div><div className="sub">On hand {r.on} · par {r.par} · order {r.order} {r.unit}</div></div></div>)}
+          {uncounted.slice(0,3).map(r=><div className="li" key={r.id}><div><div>{r.name}</div><div className="sub">Not counted</div></div><span className="chip dm">Not counted</span></div>)}
+          <p><a className="tap" href="#stock">Open the count</a></p>
+        </div>
+      </div>
+    </div>
+    <p className="sub">Bookings, forecast and staff numbers are sample figures. Stock and margin counts follow what you change in this app.</p>
+    <h2>Margin alerts</h2>
+    <div className="c" data-testid="morning-margins">
+      {alerts.length===0&&<p><S k="ok">On target</S> Every listed item is on its target GP.</p>}
+      {alerts.map(a=><div className="li" key={a.id}><div><div>{a.title.replace(' is under its target GP','')}</div><div className="sub">{a.gp==null?'No sell price':a.gp+'% GP · target '+a.target+'%'}</div></div><span className={'chip '+(a.urgency==='now'?'sos':'dm')}>{a.urgency==='now'?'Below target':'Within 5 points'}</span></div>)}
+      <p><a className="tap" href="#margins">Open margins</a></p>
+    </div>
+    <h2 id="rota-gap">Rota gap</h2>
+    <div className="c" data-testid="morning-rota">
+      {rotaOpen?<>
+        <p>Close bar has no supervisor from 18:00. Expected covers on the sample roster: 170.</p>
+        <p className="sub">{rota.plan}</p>
+        <p><a className="b g" href="#waits">Review the cover in Waits</a></p>
+      </>:<>
+        <p><S k="ok">Covered</S> The supervisor gap is no longer waiting.</p>
+      </>}
+    </div>
+    <h2>Examples</h2>
+    <a className="c" href="#example-events" style={{display:'block',textDecoration:'none',color:'inherit'}}>
+      <div className="ch"><p className="cardtitle">Mitchell birthday</p><span className="ex">Example</span></div>
+      <p>24 guests · 18:30 · beer garden. Quote {aud(2160)} incl. GST.</p>
+    </a>
+    <div className="c">
+      <div className="ch"><p className="cardtitle">Lake weather</p><span className="ex">Example</span></div>
+      <p>27°C, light north-easterly, a shower possible later. Beer garden still the plan.</p>
+      <p className="sub">Sample conditions for the demo, not a live forecast.</p>
+    </div>
+  </>;
+}
+
+function Waits({ops,setOps}){
+  const[undoId,setUndoId]=useState(null);
+  const undoRef=useRef(null);
+  useEffect(()=>{
+    if(!undoId)return;
+    const t=setTimeout(()=>setUndoId(cur=>cur===undoId?null:cur),5000);
+    return()=>clearTimeout(t);
+  },[undoId]);
+  const stored=ops.queue.filter(q=>q.status==='pending'||q.id===undoId).map(presentRota);
+  let margins=marginItems(ops);
+  if(undoId&&String(undoId).indexOf('margin-')===0&&!margins.some(m=>m.id===undoId)){
+    const again=marginRows(ops).map(marginQueueItem).find(m=>m.id===undoId);
+    if(again)margins=[again,...margins];
+  }
+  const items=[];
+  const seen=new Set();
+  [...stored,...margins].forEach(it=>{if(seen.has(it.id))return;seen.add(it.id);items.push(it)});
+  const rank={now:0,today:1,later:2};
+  items.sort((a,b)=>(rank[a.urgency]??9)-(rank[b.urgency]??9)||a.title.localeCompare(b.title));
+  function approve(item){
+    setOps(o=>{
+      if(item.type==='margin'){
+        const decisions={...o.decisions,[item.id]:{status:'approved',sig:item.sig}};
+        return{...o,decisions,log:[logEntry('approved',item.title,'Approved on this device. Nothing was sent.'),...o.log]};
+      }
+      return{...o,queue:o.queue.map(q=>q.id===item.id?{...q,status:'approved'}:q),log:[logEntry('approved',item.title,'Approved on this device. Nothing was sent.'),...o.log]};
+    });
+    setUndoId(item.id);
+    undoRef.current=item;
+  }
+  function undo(){
+    const item=undoRef.current;
+    if(!item)return;
+    setOps(o=>{
+      const decisions={...o.decisions};
+      delete decisions[item.id];
+      return{...o,decisions,queue:o.queue.map(q=>q.id===item.id?{...q,status:'pending'}:q),log:removeLatest(o.log,'approved',item.title)};
+    });
+    setUndoId(null);
+  }
+  function dismiss(item){
+    setOps(o=>{
+      if(item.type==='margin'){
+        const decisions={...o.decisions,[item.id]:{status:'dismissed',sig:item.sig}};
+        return{...o,decisions,log:[logEntry('dismissed',item.title,'Dismissed on this device. Nothing was sent.'),...o.log]};
+      }
+      return{...o,queue:o.queue.map(q=>q.id===item.id?{...q,status:'dismissed'}:q),log:[logEntry('dismissed',item.title,'Dismissed on this device. Nothing was sent.'),...o.log]};
+    });
+  }
+  function save(item,draft){
+    setOps(o=>{
+      if(item.type==='margin'){
+        const sells={...o.sells,[item.menuId]:draft.sell};
+        return{...o,sells,log:[logEntry('edited',item.title,'Edited the sell price on this device. Nothing was sent.'),...o.log]};
+      }
+      const queue=o.queue.map(q=>{
+        if(q.id!==item.id)return q;
+        if(q.type==='order'){
+          const lines=draft.lines.map(l=>({...l,qty:num(l.qty)})).filter(l=>l.qty>0);
+          return{...q,lines,...totals(lines)};
+        }
+        if(q.type==='review')return{...q,reply:draft.reply};
+        if(q.type==='rota')return{...q,plan:draft.plan};
+        return q;
+      });
+      return{...o,queue,log:[logEntry('edited',item.title,'Edited on this device. Nothing was sent.'),...o.log]};
+    });
+  }
+  return <>
+    <h1>Waits</h1>
+    <p className="ex-strip">Sample figures for this demo. Nothing is sent from this screen.</p>
+    <p className="sub">Assistant drafts for this demo. Approving only logs your decision on this device.</p>
+    {items.length===0&&<Empty icon="i-inbox" title="Nothing waiting" text="New drafts appear here when the assistant finds something." href="#stock" action="Count stock"/>}
+    {items.map(item=><ApprovalCard key={item.id} item={item} threshold={ops.threshold} undoing={undoId===item.id} onApprove={approve} onUndo={undo} onDismiss={dismiss} onSave={save}/>)}
+    <p className="sub">Nothing is ever sent. Approving only logs a decision on this device.</p>
+    <h2>Decision log</h2>
+    <div data-testid="decision-log">
+      {ops.log.length===0&&<p className="sub">No decisions yet. Approve, edit or dismiss a draft and it is recorded here.</p>}
+      {ops.log.map(e=><div className="li" key={e.id}><div><div>{e.action[0].toUpperCase()+e.action.slice(1)} · {e.title}</div><div className="sub">{e.at} · {e.detail}</div></div></div>)}
+    </div>
+    <details className="c">
+      <summary>Queue settings</summary>
+      <label className="f" htmlFor="order-threshold">Flag orders over (AUD, incl. GST)</label>
+      <input id="order-threshold" inputMode="decimal" value={ops.threshold} onChange={e=>{if(!validNum(e.target.value))return;setOps(o=>({...o,threshold:e.target.value}))}}/>
+    </details>
+  </>;
+}
+
+function Stepper({step}){
+  const steps=[['stock','Count'],['stock-order','Draft order'],['stock-invoice','Check invoice']];
+  return <nav className="stepper" aria-label="Stock steps">{steps.map(([hash,label],i)=>{
+    const cls=i===step?'on':i<step?'done':'';
+    return <a key={hash} href={'#'+hash} className={cls} aria-current={i===step?'step':undefined}>{i<step?<Icon n="i-check" size={16}/>:(i+1)} {label}</a>;
+  })}</nav>;
+}
+function StockFlow({route,ops,setOps}){
+  const step=route==='stock-invoice'?2:route==='stock-order'?1:0;
+  const preview=buildDraftItems(ops);
+  const sig=draftSignature(ops);
+  const fresh=!!ops.draftSig&&ops.draftSig===sig;
+  const rows=countRows(ops);
+  const hunter=ops.queue.find(q=>q.id==='draft-hunter');
+  const diffs=hunter?invoiceDiffs(hunter):[];
+  function setCount(id,value){setOps(o=>({...o,counts:{...o.counts,[id]:value}}))}
+  function draft(nextHash){setOps(o=>applyDrafts(o));if(nextHash)window.location.hash=nextHash}
+  let dockLabel='Draft order from count';
+  let dockAct=()=>draft('stock-order');
+  if(step===1){
+    if(fresh){dockLabel='Check sample invoice';dockAct=()=>{window.location.hash='stock-invoice'}}
+    else{dockLabel='Draft order from count';dockAct=()=>draft('stock-order')}
+  }
+  if(step===2){dockLabel='Review drafts in Waits';dockAct=()=>{window.location.hash='waits'}}
+  return <>
+    <h1>Stock</h1>
+    <Stepper step={step}/>
+    {step===0&&<>
+      <p className="ex-strip">Sample figures for this demo. Nothing is sent from this screen.</p>
+      <p className="sub">Enter what's on the shelf. We'll draft orders per supplier.</p>
+      {AREAS.map(area=>{
+        const list=rows.filter(r=>r.area===area);
+        if(!list.length)return null;
+        return <section key={area}><h2>{area}</h2><div className="c">{list.map(r=>{
+          const note=r.state==='missing'?'Not counted':r.state==='low'?('Short '+r.order+' '+r.unit):'At par';
+          return <div className="li" key={r.id}><div className="grow"><div>{r.name}</div><div className="sub">{SUPPLIERS[r.supplier]} · par {r.par} {r.unit} · {note}</div></div>
+            <div className="qty"><label className="sr" htmlFor={'count-'+r.id}>On hand {r.name}</label><input id={'count-'+r.id} inputMode="decimal" value={ops.counts[r.id]??''} onChange={e=>{if(validNum(e.target.value))setCount(r.id,e.target.value)}}/></div></div>;
+        })}</div></section>;
+      })}
+      <Src t="Document 12"/>
+    </>}
+    {step===1&&<>
+      <p className="ex-strip">Sample figures for this demo. Nothing is sent from this screen.</p>
+      <p className="sub">{fresh?'These drafts are in Waits. Nothing has been sent.':'Not in Waits yet. Draft the order to log it.'}{ops.draftSig&&!fresh?' Counts or prices changed since the last draft.':''}</p>
+      {preview.length===0&&<Empty icon="i-clipboard" title="Nothing to order" text="Everything you counted is at or above par." href="#stock" action="Edit the count"/>}
+      {preview.map(order=>{
+        const over=flagged(order,ops.threshold);
+        return <article className="c" key={order.id}><div className="ch"><p className="cardtitle">{order.source}</p>{over&&<span className="chip dm">Over {aud(num(ops.threshold))}</span>}</div>
+          {order.lines.map(l=><div className="li" key={l.id}><div><div>{l.name}</div><div className="sub">On hand {l.on} · par {l.par} · {l.qty} {l.unit} × {aud(l.price)}</div></div><b className="num">{aud(l.qty*l.price)}</b></div>)}
+          <p>Total <b className="num">{aud(order.inc)}</b> incl. GST <span className="sub">({aud(order.ex)} ex GST)</span></p>
+          {over&&<p className="flagline">Over the {aud(num(ops.threshold))} flag. It will sit in Waits until you decide.</p>}
+        </article>;
+      })}
+      <Src t="Document 12"/>
+    </>}
+    {step===2&&<>
+      <p className="ex-strip">Sample figures for this demo. Nothing is sent from this screen.</p>
+      <p className="sub">Sample invoice {SAMPLE_INVOICE.number} from {SAMPLE_INVOICE.from}, dated {SAMPLE_INVOICE.date}. It is not from a live supplier feed. Differences are against the Hunter Wholesale draft in Waits.</p>
+      {!hunter&&<Empty icon="i-receipt" title="No drafted order yet" text="Count stock, then draft an order. The sample invoice checks against the Hunter Wholesale draft." href="#stock" action="Back to count"/>}
+      {hunter&&<>
+        <h2>Drafted order</h2>
+        <div className="c">{hunter.lines.map(l=><div className="li" key={l.id}><div><div>{l.name}</div><div className="sub">{l.qty} {l.unit} × {aud(l.price)} ex GST</div></div><b className="num">{aud(l.qty*l.price)}</b></div>)}
+          <p>Order total <b className="num">{aud(hunter.inc)}</b> incl. GST</p></div>
+        <h2>Sample invoice</h2>
+        <div className="c">{SAMPLE_INVOICE.lines.map((l,i)=><div className="li" key={i}><div><div>{l.name}</div><div className="sub">{l.qty} × {aud(l.price)} ex GST{l.substitutes?' · billed in place of '+PRODUCT[l.substitutes].name:''}</div></div><b className="num">{aud(l.qty*l.price)}</b></div>)}</div>
+        <h2>Differences</h2>
+        <div data-testid="invoice-diffs">
+          {diffs.length===0&&<p><S k="ok">No differences</S> The invoice matches the drafted lines.</p>}
+          {diffs.map((d,i)=><div className={'diff'+(d.kind==='missing'?' missing':'')} key={i} data-diff={d.kind}><span className={'chip '+(d.kind==='missing'?'sos':'dm')}>{{short:'Short',price:'Price',substitution:'Substitution',missing:'Missing'}[d.kind]}</span><div><div>{d.name}</div><div className="sub">{d.note}</div></div></div>)}
+        </div>
+      </>}
+    </>}
+    <div className="dock"><button type="button" className="full" onClick={dockAct}>{dockLabel}</button></div>
+  </>;
+}
+
+function Margins({ops,setOps}){
+  const rows=marginRows(ops);
+  const groups=['hunter','cellars','coast','dry','kitchen'];
+  const belowN=rows.filter(r=>r.below).length;
+  const[only,setOnly]=useState(false);
+  const[open,setOpen]=useState(null);
+  function setPrice(id,value){setOps(o=>({...o,prices:{...o.prices,[id]:value}}))}
+  function setSell(id,value){setOps(o=>({...o,sells:{...o.sells,[id]:value}}))}
+  function setTarget(id,value){setOps(o=>({...o,targets:{...o.targets,[id]:value}}))}
+  const sorted=rows.slice().sort((a,b)=>(a.below===b.below?0:(a.below?-1:1))||a.menu.name.localeCompare(b.menu.name));
+  const shown=only?sorted.filter(r=>r.below):sorted;
+  return <>
+    <h1>Margins</h1>
+    <p className="ex-strip">Sample figures for this demo. Nothing is sent from this screen.</p>
+    <p className="sub">Sample supplier prices, ex GST, plus house specs. Not a live invoice feed. Change a price and every GP recalculates. Anything under its target also waits in Waits and on Today.</p>
+    <button type="button" className={'chipbtn'+(only?' on':'')} aria-pressed={only?'true':'false'} onClick={()=>setOnly(v=>!v)}>Below target ({belowN})</button>
+    <div className="c">
+    {shown.map(r=>{
+      const pct=r.gp==null?0:Math.max(0,Math.min(100,r.gp));
+      const tick=Math.max(0,Math.min(100,r.target));
+      const on=open===r.menu.id;
+      const band=r.band==='ok'?'ok':r.band==='dm'?'dm':'sos';
+      return <div key={r.menu.id} id={'item-'+r.menu.id}>
+        <button type="button" className="mrow" aria-expanded={on?'true':'false'} onClick={()=>setOpen(on?null:r.menu.id)}>
+          <span className="lab">{r.menu.name}</span>
+          <span className={'chip '+band} data-testid={'gp-'+r.menu.id}>{r.gp==null?'—':Math.round(r.gp)+'%'}</span>
+          <span className="num sub">{aud(r.cost)}</span>
+          <span className="num">{aud(r.sell)}</span>
+        </button>
+        {on&&<div className="medit">
+          <div className="grid">
+            <div><span className="eyebrow">Cost per serve</span><p className="num"><b>{aud(r.cost)}</b> <span className="sub">ex GST</span></p></div>
+            <div><label className="f" htmlFor={'sell-'+r.menu.id}>Sell price incl. GST</label><input id={'sell-'+r.menu.id} inputMode="decimal" value={ops.sells[r.menu.id]} onChange={e=>{if(validNum(e.target.value))setSell(r.menu.id,e.target.value)}}/></div>
+          </div>
+          <label className="f" htmlFor={'tgt-'+r.menu.id}>Target GP%</label>
+          <input id={'tgt-'+r.menu.id} inputMode="decimal" value={ops.targets[r.menu.id]} onChange={e=>{if(validNum(e.target.value))setTarget(r.menu.id,e.target.value)}}/>
+          <p className={'gpnum '+r.band}>{r.gp==null?'—':Math.round(r.gp)+'%'}</p>
+          <div className="gpbar" role="img" aria-label={'GP '+(r.gp==null?'unknown':Math.round(r.gp)+' percent')+', target '+r.target+' percent'}><i className={r.band} style={{width:pct+'%'}}/><b style={{left:tick+'%'}}/></div>
+          <p className="formula">(Sell ex GST − cost) ÷ sell ex GST · ({aud(r.ex)} − {aud(r.cost)}) ÷ {aud(r.ex)}</p>
+          {r.suggest!=null&&<p><span className="chip ai">✦ {aud(r.suggest)} hits {r.target}%</span>{r.below&&<span className={'chip '+band}>{r.band==='sos'?'Below target':'Within 5 points'}</span>}</p>}
+          <h2>Cost build</h2>
+          {r.lines.map(l=><div className="li" key={l.id}><div><div>{l.name}</div><div className="sub">{l.qty}{l.measure==='ml'?' ml':' ×'}</div></div><span className="num">{aud(l.line)}</span></div>)}
+        </div>}
+      </div>;
+    })}
+    </div>
+    <details className="c prices">
+      <summary>Supplier prices · {PRODUCTS.length} items <span className="chev" aria-hidden="true">▸</span></summary>
+      <p className="sub">Ex GST per pack or each. Editing these changes cost per serve straight away.</p>
+      {groups.map(sid=><section key={sid}><h2>{SUPPLIERS[sid]}</h2>{PRODUCTS.filter(p=>p.supplier===sid).map(p=><div className="li" key={p.id}><div className="grow"><div>{p.name}</div><div className="sub">{p.unit} · ex GST</div></div><div className="qty"><label className="sr" htmlFor={'price-'+p.id}>{p.name} price ex GST</label><input id={'price-'+p.id} inputMode="decimal" value={ops.prices[p.id]} onChange={e=>{if(validNum(e.target.value))setPrice(p.id,e.target.value)}}/></div></div>)}</section>)}
+    </details>
+    <Src t="Cocktail specs from Document 03. Prices are sample data for this demo, not a supplier file."/>
+  </>;
+}
+
+function More({ops,setOps,th,setTh}){
+  const floor=[['checklists','i-checks','Checklists'],['fixit','i-wrench','Fix It'],['incident','i-file','Incident'],['cocktails','i-wine','Cocktails'],['quiz','i-help','Quiz'],['handover','i-file','Handover'],['gaps','i-help','Gap log'],['promos','i-sparkles','Screen promos'],['qr','i-qr','Quick access'],['help','i-help','Help and language']];
+  const examples=[['example-events','i-calendar','Events quote'],['example-rota','i-users','Rota builder'],['example-reviews','i-star','Review replies'],['example-bookings','i-calendar','Bookings'],['example-deliveries','i-truck','Deliveries'],['example-xero','i-receipt','Xero'],['example-stripe','i-banknote','Stripe']];
+  return <>
+    <h1>More</h1>
+    <h2>Floor tools</h2>
+    <div className="c">{floor.map(([id,icon,label])=><a key={id} className="linkrow" href={'#'+id}><Icon n={icon}/><span className="lab">{label}</span><Icon n="i-chevron" size={18}/></a>)}</div>
+    <h2>Examples</h2>
+    <p className="sub">Sample screens. They are not connected to a live system.</p>
+    <div className="c">{examples.map(([id,icon,label])=><a key={id} className="linkrow" href={'#'+id}><Icon n={icon}/><span className="lab">{label}</span><span className="ex">Example</span><Icon n="i-chevron" size={18}/></a>)}</div>
+    <h2>Settings</h2>
+    <div className="c">
+      <button type="button" className="g full" onClick={()=>setTh(th==='dark'?'light':'dark')}>Switch to {th==='dark'?'light':'dark'} mode</button>
+      <label className="f" htmlFor="settings-threshold">Flag orders over (AUD, incl. GST)</label>
+      <input id="settings-threshold" inputMode="decimal" value={ops.threshold} onChange={e=>{if(!validNum(e.target.value))return;setOps(o=>({...o,threshold:e.target.value}))}}/>
+      <p><button type="button" className="q" onClick={()=>{if(confirm('Reset sample counts, prices, and the decision log on this device?'))setOps(defaultOps())}}>Reset sample data</button></p>
+    </div>
+  </>;
+}
+
+function EventsEx(){
+  return <ExPage title="Events quote">
+    <div className="c">
+      <div className="ch"><p className="cardtitle">Mitchell 40th</p><span className="sub">Beer garden</span></div>
+      <p>24 guests · Saturday from 18:30 · they bring the cake. No confetti. Music stays under the house cap. RSA still applies.</p>
+      <div className="li"><div><div>Set menu</div><div className="sub">$62.00 incl. GST × 24</div></div><b className="num">{aud(62*24)}</b></div>
+      <div className="li"><div><div>Drinks package</div><div className="sub">Beer, wine and soft drink. $28.00 incl. GST × 24. No spirits.</div></div><b className="num">{aud(28*24)}</b></div>
+      <p>Quote <b className="num">{aud(2160)}</b> incl. GST. Sample deposit 30% is {aud(648)}. This is not an invoice and it has not been sent.</p>
+    </div>
+    <h2>Run sheet</h2>
+    <ol className="timeline">
+      <li><time>16:00</time><div><b>Set the garden</b><div className="sub">Tables for 24, cake table, one spare for coats. Duty Manager walks it.</div></div></li>
+      <li><time>17:30</time><div><b>Arrival drinks</b><div className="sub">Package pours only. Jigger still used.</div></div></li>
+      <li><time>18:30</time><div><b>Seated</b><div className="sub">Allergies to the pass before the first plate. The allergen sheet is in this app.</div></div></li>
+      <li><time>19:00</time><div><b>Mains away</b><div className="sub">Kitchen ext. 202 confirms the pass is clear.</div></div></li>
+      <li><time>20:30</time><div><b>Cake</b><div className="sub">Their cake. We plate. No sparkler unless the Duty Manager has already said yes.</div></div></li>
+      <li><time>21:30</time><div><b>Bar tab</b><div className="sub">Package ends. Anything extra is a normal tab.</div></div></li>
+    </ol>
+    <p className="sub">The Duty Manager signs a real run sheet. This one is a sample.</p>
+  </ExPage>;
+}
+function RotaEx(){
+  const[covers,setCovers]=useState('170');
+  const n=Math.max(0,Math.round(num(covers)));
+  const bar=Math.max(2,Math.ceil(n/50));
+  const floor=Math.max(2,Math.ceil(n/60));
+  const kitchen=Math.max(3,Math.ceil(n/40));
+  const suggested=bar+floor+kitchen+2;
+  return <ExPage title="Rota builder">
+    <div className="c">
+      <label className="f" htmlFor="covers-in">Expected covers</label>
+      <input id="covers-in" inputMode="numeric" value={covers} onChange={e=>{if(validNum(e.target.value))setCovers(e.target.value)}}/>
+      <p className="sub">A sample rule of thumb for this demo: about one bartender per 50 covers, one floor person per 60, one kitchen person per 40, plus a Duty Manager and one gaming closer. Not a live roster.</p>
+      <div className="kpis">
+        <div className="kpi"><span className="eyebrow">Bar</span><b>{bar}</b></div>
+        <div className="kpi"><span className="eyebrow">Floor</span><b>{floor}</b></div>
+        <div className="kpi"><span className="eyebrow">Kitchen</span><b>{kitchen}</b></div>
+        <div className="kpi"><span className="eyebrow">All up</span><b>{suggested}</b><span className="sub">includes DM and gaming</span></div>
+      </div>
+    </div>
+    <h2>Sample roster against that</h2>
+    <div className="c">
+      <div className="li"><div><div>Duty Manager · Alex</div><div className="sub">12:00–close</div></div></div>
+      <div className="li"><div><div>Bar · Sam, Min</div><div className="sub">Min 12:00–18:00 · Sam 16:00–close</div></div><span className="chip dm">No supervisor after 18:00</span></div>
+      <div className="li"><div><div>Floor · Priya, Jordan</div><div className="sub">Priya can move to the bar at 18:00</div></div></div>
+      <div className="li"><div><div>Kitchen · four on the pass</div><div className="sub">Head Chef ext. 202 owns the section</div></div></div>
+      <div className="li"><div><div>Gaming · one closer</div><div className="sub">Under the Duty Manager</div></div></div>
+      <p>The builder wants {bar} on the bar for {n} covers. The sample roster has two after 18:00, and no supervisor. The cover draft is in Waits.</p>
+      <p><a className="b g" href="#waits">Open the cover draft</a></p>
+    </div>
+  </ExPage>;
+}
+const REVIEW_SAMPLES=[
+{name:'5 stars · J. Nguyen',text:'Best session on the lake. The spritz and the chips were exactly what we wanted.',reply:"Thanks so much for the lovely review. We're really glad you enjoyed the spritz, the chips and the lake. We hope to see you back at The Lakeside Hotel soon.\nThe Lakeside Hotel team"},
+{name:'2 stars · A. Guest',text:REVIEW_TEXT,reply:REVIEW_REPLY},
+{name:'1 star · M. Brown',text:'Waited a long time and nobody checked the table. Disappointed.',reply:"Thanks for letting us know, and we're sorry your visit wasn't what it should have been. We'd like to understand what happened. Please contact the manager at manager@lakeside.example so we can look into it properly.\nThe Lakeside Hotel team",flag:true}
+];
+function pullAnswerField(text){
+  const key=text.indexOf('"answer"');
+  if(key<0)return'';
+  let i=text.indexOf('"',key+8);
+  if(i<0)return'';
+  i+=1;
+  let out='';
+  for(;i<text.length;i++){
+    const c=text[i];
+    if(c==='\\'){
+      const n=text[i+1]||'';
+      if(n==='n')out+='\n';
+      else if(n==='t')out+='\t';
+      else out+=n;
+      i+=1;
+      continue;
+    }
+    if(c==='"')break;
+    out+=c;
+  }
+  return out.trim();
+}
+function plainAnswer(text){
+  let answer=String(text||'').trim();
+  let sources=null;
+  for(let i=0;i<3;i++){
+    const stripped=answer.replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'').trim();
+    if(!stripped.startsWith('{'))break;
+    try{
+      const parsed=JSON.parse(stripped);
+      if(parsed&&typeof parsed.answer==='string'&&parsed.answer.trim()){
+        answer=parsed.answer.trim();
+        if(Array.isArray(parsed.sources)&&parsed.sources.length)sources=parsed.sources.map(s=>String(s));
+        continue;
+      }
+    }catch(e){}
+    const pulled=pullAnswerField(stripped);
+    if(!pulled)break;
+    answer=pulled;
+  }
+  return{answer,sources};
+}
+async function askLive(question,history){
+  if(!ASK_URL)return{ok:false,offline:true,error:ASK_OFFLINE};
+  const ctrl=typeof AbortController==='function'?new AbortController():null;
+  const timer=ctrl?setTimeout(()=>ctrl.abort(),22000):0;
+  try{
+    const r=await fetch(String(ASK_URL).replace(/\/$/,'')+'/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({question:String(question).slice(0,500),history:history||[]}),signal:ctrl?ctrl.signal:undefined});
+    const data=await r.json().catch(()=>({}));
+    if(!r.ok){
+      const error=data.error||ASK_OFFLINE;
+      return{ok:false,offline:r.status>=500||!data.error,error,status:r.status};
+    }
+    const cleaned=plainAnswer(data.answer);
+    if(!cleaned.answer)return{ok:false,offline:true,error:ASK_OFFLINE,status:502};
+    const sources=(data.sources&&data.sources.length)?data.sources:(cleaned.sources||[]);
+    return{ok:true,answer:cleaned.answer,sources};
+  }catch(e){return{ok:false,offline:true,error:ASK_OFFLINE}}
+  finally{if(timer)clearTimeout(timer)}
+}
+function reviewQuestion(text){
+  return 'Write only the public Google review reply, as the answer text. Follow Document 10. No comp, refund or voucher. No staff names. No template notes. Sign off as The Lakeside Hotel team. Review: "'+text+'"';
+}
+const REVIEW_KEY='lk_review_session';
+function loadReviewCache(){try{const x=JSON.parse(sessionStorage.getItem(REVIEW_KEY)||'null');if(x&&Array.isArray(x.live)&&x.live.length===REVIEW_SAMPLES.length)return x}catch(e){}return null}
+function saveReviewCache(live){try{sessionStorage.setItem(REVIEW_KEY,JSON.stringify({live}))}catch(e){}}
+function usableReply(text){
+  const t=String(text||'').trim();
+  if(!t||t.startsWith('{'))return'';
+  if(!/The Lakeside Hotel team/.test(t))return'';
+  if(/\b(comp|comps|complimentary|refund|refunds|voucher|vouchers|discount)\b|\bon the house\b|\bfree drinks?\b/i.test(t))return'';
+  return t;
+}
+function ReviewsEx(){
+  const cached=loadReviewCache();
+  const[live,setLive]=useState(()=>cached?cached.live:REVIEW_SAMPLES.map(()=>null));
+  const[tried,setTried]=useState(!!cached);
+  const[busy,setBusy]=useState(false);
+  const any=live.some(Boolean);
+  const all=live.every(Boolean);
+  const phase=busy?'loading':any?'live':'example';
+  const note=!tried?'Showing example replies.':all?'':any?'The assistant could not draft every reply just now.':'The assistant could not draft a reply just now.';
+  const tone=!tried||all?'neutral':'err';
+  async function draft(){
+    if(busy||tried)return;
+    setBusy(true);
+    const next=REVIEW_SAMPLES.map(()=>null);
+    if(ASK_URL){
+      for(let i=0;i<REVIEW_SAMPLES.length;i++){
+        const res=await askLive(reviewQuestion(REVIEW_SAMPLES[i].text));
+        next[i]=res.ok?usableReply(res.answer):'';
+        setLive(next.slice());
+      }
+    }
+    saveReviewCache(next);
+    setLive(next.slice());
+    setTried(true);
+    setBusy(false);
+  }
+  return <ExPage title="Review replies">
+    <div data-testid="review-ready" data-mode={phase}/>
+    <p className="sub">Sample reviews, not a live Google feed. Replies use the venue voice in Document 10. The manager still approves every reply. Nothing here is posted.</p>
+    {note&&<div className={tone==='err'?'ban dm':'note'} role="status" data-testid="review-note">{note}</div>}
+    {REVIEW_SAMPLES.map((rv,i)=><article className="c" key={rv.name}>
+      <div className="ch"><p className="cardtitle">{rv.name}</p>{rv.flag&&<span className="chip dm">Flag for the manager</span>}</div>
+      <p>{rv.text}</p>
+      <p className="sub">Draft reply</p>
+      {busy&&!live[i]?<Skel/>:<p className="pre" data-testid="review-reply" data-source={live[i]?'live':'example'}>{live[i]||rv.reply}</p>}
+      {live[i]?<p><span className="chip ai">✦ Drafted</span></p>:<p className="sub">Example reply</p>}
+    </article>)}
+    <button type="button" className="full" onClick={draft} disabled={busy||tried}>{busy?'Drafting…':tried?'Drafted this session':'Draft with assistant'}</button>
+  </ExPage>;
+}
+function BookingsEx(){
+  const rows=[
+    ['12:00','Walk-in hold','18','Bistro'],
+    ['12:30','Brown','8','Deck'],
+    ['13:00','Lakeside walking group','22','Bistro'],
+    ['13:15','Kim','8','Window'],
+    ['18:00','Nguyen','4','Dining'],
+    ['18:30','Mitchell 40th','24','Beer garden'],
+    ['19:15','Patel','2','Window'],
+    ['20:00','Okonkwo','6','Deck']
+  ];
+  const total=rows.reduce((s,r)=>s+Number(r[2]),0);
+  return <ExPage title="Bookings">
+    <div className="c"><div className="ch"><p className="cardtitle">Sample book</p><span className="num">{total} covers</span></div>
+      <p className="sub">Same 92 covers as Today. Not connected to a booking system.</p>
+      {rows.map(r=><div className="li" key={r[0]+r[1]}><div><div>{r[1]}</div><div className="sub">{r[0]} · {r[3]}</div></div><b className="num">{r[2]}</b></div>)}
+    </div>
+  </ExPage>;
+}
+function DeliveriesEx(){
+  const rows=[
+    ['Hunter Wholesale Liquor','Today 08:30–11:00','Invoice INV-1842 is the sample to check after the count.','To check'],
+    ['Coastline Fresh','Tomorrow 07:00','Citrus and mint.','Expected'],
+    ['Newcastle Dry Goods','Thursday','Napkins.','Booked'],
+    ['Lake Mac Cellars','No drop today','Weekend kegs are a separate draft in Waits.','None today']
+  ];
+  return <ExPage title="Deliveries">
+    <div className="c">{rows.map(r=><div className="li" key={r[0]}><div><div>{r[0]}</div><div className="sub">{r[1]} · {r[2]}</div></div><span className="chip">{r[3]}</span></div>)}</div>
+    <p className="sub">Not a courier feed. Tick a real delivery off on paper or in the count.</p>
+  </ExPage>;
+}
+function XeroEx(){
+  const rows=[['Food sales',18940],['Beverage sales',27110],['Other',2210],['Takings',48260],['Wages',14390],['Supplier bills due',6420],['GST in the takings (sample)',4387]];
+  return <ExPage title="Xero">
+    <div className="c">
+      <div className="ch"><p className="cardtitle">Week snapshot</p><span className="sub">Sample export</span></div>
+      {rows.map(([n,v])=><div className="li" key={n}><div>{n}</div><b className="num">{aud(v)}</b></div>)}
+      <p className="sub">Wages are about 29.8% of takings in this sample. Not connected to Xero. Do not treat the figures as filed accounts.</p>
+    </div>
+  </ExPage>;
+}
+function StripeEx(){
+  return <ExPage title="Stripe">
+    <div className="c">
+      <div className="ch"><p className="cardtitle">Friday tenders</p><span className="sub">Matches last night</span></div>
+      <div className="li"><div>Card</div><b className="num">{aud(6140)}</b></div>
+      <div className="li"><div>Cash</div><b className="num">{aud(980)}</b></div>
+      <div className="li"><div>Other</div><b className="num">{aud(300)}</b></div>
+      <p>Total <b className="num">{aud(7420)}</b>. Same as the Friday takings on Today.</p>
+      <p className="sub">Fees are not imported. Not connected to Stripe. No payout has been made from this screen.</p>
+    </div>
+  </ExPage>;
+}
+
+function CLs(){const[c,setC]=useLS('lk_c',{});return <><h1>Checklists</h1><SosBan/>{CL.map(([id,t,s])=>{const k=Object.values(c[id]||{}).filter(Boolean).length;return <a key={id} href={'#'+id} className="c" style={{display:'block',color:'inherit',textDecoration:'none'}}><div className="ch"><p className="cardtitle">{t}</p><Icon n="i-chevron" size={18}/></div><Bar k={k} n={s.length}/></a>})}<button type="button" className="g full" onClick={()=>confirm('Reset all checklists for the next shift?')&&setC({})}>Reset for next shift</button><Src t="Document 01, sections 5 to 14"/></>}
+function CList({id}){const[c,setC]=useLS('lk_c',{});const l=CL.find(x=>x[0]==id);if(!l)return <h1>Checklist</h1>;const d=c[id]||{},k=Object.values(d).filter(Boolean).length;return <><p className="back"><a className="tap" href="#checklists"><Icon n="i-chevron-left" size={18}/> All checklists</a></p><h1>{l[1]}</h1><SosBan/><Bar k={k} n={l[2].length}/><div className="c">{l[2].map((t,i)=><label key={i} className={'row'+(d[i]?' done':'')}><input type="checkbox" checked={!!d[i]} onChange={()=>setC({...c,[id]:{...d,[i]:!d[i]}})}/><span><Step t={t}/></span></label>)}</div><button type="button" className="g full" onClick={()=>confirm('Reset this checklist?')&&setC({...c,[id]:{}})}>Reset this list</button><Src t="Document 01"/></>}
+function Fixes(){return <><h1>Fix It</h1>{Object.entries(FX).map(([id,f])=><a key={id} href={'#'+id} className="linkrow"><Icon n="i-wrench"/><span className="lab">{f[0]}</span><Icon n="i-chevron" size={18}/></a>)}<Src t="Document 04"/></>}
+function FixD({id}){const f=FX[id];if(!f)return <h1>Fix It</h1>;return <><p className="back"><a href="#fixit"><Icon n="i-chevron-left" size={18}/> Fix It</a></p><h1>{f[0]}</h1><div className="c"><ol style={{paddingLeft:22,margin:0}}>{f[1].map((t,i)=><li key={i} style={{margin:'8px 0'}}><Step t={t}/></li>)}</ol></div><div className="ban dm"><S k="dm">Duty Manager</S> Get the Duty Manager (ext. 201) now if: {f[2]}.</div><Src t="Document 04"/></>}
 function Cocktails(){return <><h1>Cocktails</h1><div className="ban dm"><S k="dm">RSA</S> Measure every pour with a jigger. Do not serve anyone you believe is intoxicated or without acceptable ID. Get the Duty Manager (Document 02).</div>{CO.map(c=><details className="c" key={c[0]}><summary>{c[0]}</summary><p><b>Glass:</b> {c[1]}<br/><b>Ice:</b> {c[2]}</p><p><b>Method:</b></p><ol style={{paddingLeft:22,margin:'0 0 8px'}}>{c[3].map((s,i)=><li key={i}>{s}</li>)}</ol><p><b>Specs:</b> {c[4]}<br/><b>Garnish:</b> {c[5]}</p></details>)}<Src t="Document 03"/></>}
 function Doc({id,title,groups,sos,sum}){
  const[d,setD]=useLS('lk_'+id,{}),[lg,setLg]=useLS('lk_'+id+'_log',[]),[st,setSt]=useState(0),[pv,setPv]=useState(false);
@@ -150,50 +1190,41 @@ function Doc({id,title,groups,sos,sum}){
  const save=()=>{setLg([{at:new Date().toLocaleString('en-AU'),s:sum(d),ok:false},...lg]);setD({});setSt(0);setPv(false)};
  const restart=()=>{setSt(0);setPv(false)};
  if(!g)return <><h1>{title}</h1><div className="c"><p>Something went wrong. Go home</p><p><a className="b full" href="#home">Go home</a></p></div></>;
- if(pv)return <div className="pv"><div className="wm" aria-hidden="true"><span>Draft – Duty Manager to sign</span></div><p className="disc">Demonstration app for a fictional venue. The Lakeside Hotel is not a real hotel.</p><h1>{title}</h1><p><b>Draft – Duty Manager to review and sign before this is filed.</b></p><table><tbody>{F.map(f=><tr key={f[0]}><th>{f[1]}</th><td>{f[2]=='y'&&d[f[0]]?d[f[0]]:v(f[0])}</td></tr>)}</tbody></table><p>Duty Manager: ______________ Signature: ______________ Date/time: ________</p><div className="np"><button onClick={()=>window.print()}>Print</button> <button className="g" onClick={()=>setPv(false)}>Edit</button> <button className="g" onClick={save}>Save to log</button></div></div>;
+ if(pv)return <div className="pv"><div className="wm" aria-hidden="true"><span>Draft – Duty Manager to sign</span></div><p className="disc">{DISC_FULL}</p><h1>{title}</h1><p><b>Draft – Duty Manager to review and sign before this is filed.</b></p><table><tbody>{F.map(f=><tr key={f[0]}><th>{f[1]}</th><td>{f[2]=='y'&&d[f[0]]?d[f[0]]:v(f[0])}</td></tr>)}</tbody></table><p>Duty Manager: ______________ Signature: ______________ Date/time: ________</p><div className="np"><button type="button" onClick={()=>window.print()}>Print</button> <button type="button" className="g" onClick={()=>setPv(false)}>Edit</button> <button type="button" className="g" onClick={save}>Save to log</button></div></div>;
  return <><h1>{title}</h1>{sos&&<div className="ban sos"><S k="sos">Call 000</S> If anyone is hurt or in danger, call 000 first, then get the Duty Manager (ext. 201). Do the report later.</div>}
  {groups.length>1&&<p>Step {stSafe+1} of {n}: <b>{g[0]}</b></p>}
  <div className="c">{g[1].map(([k,l,t])=><div key={k}><label className="f" htmlFor={id+k}>{l}</label>{t=='a'?<textarea id={id+k} placeholder="not provided" value={d[k]||''} onChange={e=>setD({...d,[k]:e.target.value})}/>:t=='y'?<select id={id+k} value={d[k]||''} onChange={e=>setD({...d,[k]:e.target.value})}><option value="">not provided</option><option>Yes</option><option>No</option></select>:<input id={id+k} placeholder="not provided" value={d[k]||''} onChange={e=>setD({...d,[k]:e.target.value})}/>}</div>)}</div>
- <div className="grid">{stSafe>0?<button className="g" onClick={()=>setSt(stSafe-1)}>Back</button>:<span/>}<button onClick={()=>last?setPv(true):setSt(stSafe+1)}>{last?'Preview and print':'Next'}</button></div>
- <button className="g full" onClick={()=>confirm('Clear this draft?')&&(setD({}),restart())}>Clear draft</button>
- {lg.length>0&&<h2>Saved drafts</h2>}{lg.map((e,i)=><div className="c" key={i}><b>{e.s}</b><br/><small>{e.at}</small><br/><S k={e.ok?'ok':'dm'}>{e.ok?'Reviewed':'Needs Duty Manager review'}</S><div className="grid"><button className="g" onClick={()=>setLg(lg.map((x,j)=>j==i?{...x,ok:!x.ok}:x))}>{e.ok?'Reopen':'Duty Manager reviewed'}</button><button className="g" onClick={()=>confirm('Delete this draft?')&&setLg(lg.filter((_,j)=>j!=i))}>Delete</button></div></div>)}
+ <div className="grid">{stSafe>0?<button type="button" className="g" onClick={()=>setSt(stSafe-1)}>Back</button>:<span/>}<button type="button" onClick={()=>last?setPv(true):setSt(stSafe+1)}>{last?'Preview and print':'Next'}</button></div>
+ <button type="button" className="g full" onClick={()=>confirm('Clear this draft?')&&(setD({}),restart())}>Clear draft</button>
+ {lg.length>0&&<h2>Saved drafts</h2>}{lg.map((e,i)=><div className="c" key={i}><b>{e.s}</b><br/><small>{e.at}</small><br/><S k={e.ok?'ok':'dm'}>{e.ok?'Reviewed':'Needs Duty Manager review'}</S><div className="grid"><button type="button" className="g" onClick={()=>setLg(lg.map((x,j)=>j==i?{...x,ok:!x.ok}:x))}>{e.ok?'Reopen':'Duty Manager reviewed'}</button><button type="button" className="g" onClick={()=>confirm('Delete this draft?')&&setLg(lg.filter((_,j)=>j!=i))}>Delete</button></div></div>)}
  <Src t={id=='inc'?'Document 09 (draft only; Duty Manager decides the register)':'Document 11'}/></>}
-function Quiz({sess,setSess}){
+function Quiz({sess,setSess,back}){
  const[so,setSo]=useLS('lk_so',[]);
  const{di,qi,ans,pk,nm,ini,sv}=sess,set=p=>setSess(s=>({...s,...p})),reset=()=>setSess(Q0);
  const qs=di!=null&&QZ[di]?QZ[di][1]:[],cur=qs[qi],fin=di!=null&&qs.length>0&&qi>=qs.length,sc=qs.reduce((n,q,i)=>n+(ans[i]==q[2]?1:0),0),pass=sc>=4;
  useEffect(()=>{if(di!=null&&!QZ[di])reset()},[di]);
  const save=()=>{setSo([...so,{n:nm,d:today(),doc:QZ[di][0],sc,r:pass?'Pass':'Retake',i:ini}]);set({sv:true})};
- return <><h1>Quiz</h1>
- {di==null&&<>{QZ.map((q,i)=><button key={i} className="g full" style={{marginBottom:10,justifyContent:'flex-start'}} onClick={()=>setSess({...Q0,di:i})}>{q[0]}</button>)}<small>Pass mark 4 out of 5 (80%).</small></>}
- {di!=null&&!fin&&cur&&<div className="c"><p><b>{QZ[di][0]}</b> · Question {qi+1} of {qs.length}</p><p>{cur[0]}</p>{cur[1].map((o,i)=><button key={i} className="g full" style={{marginBottom:8,justifyContent:'flex-start',textAlign:'left'}} disabled={pk!=null} onClick={()=>set({pk:i})}>{'ABCD'[i]}. {o}</button>)}
- {pk!=null&&<><p>{pk==cur[2]?<S k="ok">Right</S>:<S k="sos">Wrong</S>} Answer: {cur[1][cur[2]]}</p><button className="full" onClick={()=>set({ans:[...ans,pk],pk:null,qi:qi+1})}>{qi==qs.length-1?'See score':'Next question'}</button></>}</div>}
- {di!=null&&!fin&&!cur&&<div className="c"><p>This quiz could not be shown.</p><button className="full" onClick={reset}>Start again</button></div>}
+ return <><p className="back"><a href={'#'+(back||'more')} data-testid="quiz-return">Return</a></p><h1>Quiz</h1>
+ {di==null&&<>{QZ.map((q,i)=><button type="button" key={i} className="g full" style={{marginBottom:10,justifyContent:'flex-start'}} onClick={()=>setSess({...Q0,di:i})}>{q[0]}</button>)}<small>Pass mark 4 out of 5 (80%).</small></>}
+ {di!=null&&!fin&&cur&&<div className="c"><p><b>{QZ[di][0]}</b> · Question {qi+1} of {qs.length}</p><p>{cur[0]}</p>{cur[1].map((o,i)=><button type="button" key={i} className="g full" style={{marginBottom:8,justifyContent:'flex-start',textAlign:'left'}} disabled={pk!=null} onClick={()=>set({pk:i})}>{'ABCD'[i]}. {o}</button>)}
+ {pk!=null&&<><p>{pk==cur[2]?<S k="ok">Right</S>:<S k="sos">Wrong</S>} Answer: {cur[1][cur[2]]}</p><button type="button" className="full" onClick={()=>set({ans:[...ans,pk],pk:null,qi:qi+1})}>{qi==qs.length-1?'See score':'Next question'}</button></>}</div>}
+ {di!=null&&!fin&&!cur&&<div className="c"><p>This quiz could not be shown.</p><button type="button" className="full" onClick={reset}>Start again</button></div>}
  {fin&&<><div className="c"><h2>Result: {sc} out of 5 ({sc*20}%)</h2>{pass?<S k="ok">Pass</S>:<S k="dm">Retake with the Duty Manager (ext. 201)</S>}{!pass&&<p>Re-read the sections you missed in {QZ[di][0]} first.</p>}
  <table><tbody>{qs.map((q,i)=><tr key={i}><td>{i+1}. {q[0]}</td><td>{ans[i]==q[2]?<S k="ok">Right</S>:<S k="sos">Wrong</S>}</td></tr>)}</tbody></table></div>
- <div className="c"><b>Sign-off record</b> (Duty Manager initials every pass)<label className="f" htmlFor="qn">Staff name</label><input id="qn" value={nm} onChange={e=>set({nm:e.target.value})}/><label className="f" htmlFor="qi">Duty Manager initials</label><input id="qi" value={ini} onChange={e=>set({ini:e.target.value})}/><p><button className="full" disabled={!nm||sv} onClick={save}>{sv?'Saved':'Save sign-off'}</button></p></div>
- <button className="g full" onClick={()=>setSess({...Q0,di})}>Start again</button>
- <button className="g full" onClick={reset}>Back to quiz list</button></>}
- {so.length>0&&<><h2>Sign-off table</h2><div style={{overflowX:'auto'}}><table><thead><tr><th>Name</th><th>Date</th><th>Document</th><th>Score</th><th>Result</th><th>Initials</th></tr></thead><tbody>{so.map((r,i)=><tr key={i}><td>{r.n}</td><td>{r.d}</td><td>{r.doc.slice(0,11)}</td><td>{r.sc}/5</td><td>{r.r}</td><td>{r.i||'not provided'}</td></tr>)}</tbody></table></div><p><button onClick={()=>csv('quiz-signoff.csv',[['Staff name','Date','Document','Score (out of 5)','Pass / Retake','Duty Manager initials'],...so.map(r=>[r.n,r.d,r.doc,r.sc,r.r,r.i])])}>Export CSV</button></p></>}
+ <div className="c"><b>Sign-off record</b> (Duty Manager initials every pass)<label className="f" htmlFor="qn">Staff name</label><input id="qn" value={nm} onChange={e=>set({nm:e.target.value})}/><label className="f" htmlFor="qi2">Duty Manager initials</label><input id="qi2" value={ini} onChange={e=>set({ini:e.target.value})}/><p><button type="button" className="full" disabled={!nm||sv} onClick={save}>{sv?'Saved':'Save sign-off'}</button></p></div>
+ <button type="button" className="g full" onClick={()=>setSess({...Q0,di})}>Start again</button>
+ <button type="button" className="g full" onClick={reset}>Back to quiz list</button></>}
+ {so.length>0&&<><h2>Sign-off table</h2><div className="scroll"><table><thead><tr><th>Name</th><th>Date</th><th>Document</th><th>Score</th><th>Result</th><th>Initials</th></tr></thead><tbody>{so.map((r,i)=><tr key={i}><td>{r.n}</td><td>{r.d}</td><td>{r.doc.slice(0,11)}</td><td>{r.sc}/5</td><td>{r.r}</td><td>{r.i||'not provided'}</td></tr>)}</tbody></table></div><p><button type="button" onClick={()=>csv('quiz-signoff.csv',[['Staff name','Date','Document','Score (out of 5)','Pass / Retake','Duty Manager initials'],...so.map(r=>[r.n,r.d,r.doc,r.sc,r.r,r.i])])}>Export CSV</button></p></>}
  <Src t="Document 07"/></>}
 function Gaps(){const[g,setG]=useLS('lk_gap',[]),[f,setF]=useState({date:today(),q:'',who:'',area:'other',fix:'',owner:'',st:'Open'}),[fl,setFl]=useState('All');const ST=['Open','In progress','Fixed','Not needed'],set=k=>e=>setF({...f,[k]:e.target.value});
- return <><h1>Gap log</h1><p>Log a question the assistant could not answer. No passwords, codes or guest details.</p><div className="c"><label className="f" htmlFor="gd">Date</label><input id="gd" type="date" value={f.date} onChange={set('date')}/><label className="f" htmlFor="gq">Question</label><textarea id="gq" value={f.q} onChange={set('q')}/><label className="f" htmlFor="gw">Who asked (role, not name)</label><input id="gw" value={f.who} onChange={set('who')}/><label className="f" htmlFor="ga">Area</label><select id="ga" value={f.area} onChange={set('area')}>{['bar','gaming','kitchen','tech','RSA','other'].map(a=><option key={a}>{a}</option>)}</select><label className="f" htmlFor="gf">Suggested fix (document to write or update)</label><input id="gf" value={f.fix} onChange={set('fix')}/><label className="f" htmlFor="go">Owner</label><input id="go" value={f.owner} onChange={set('owner')}/><label className="f" htmlFor="gs">Status</label><select id="gs" value={f.st} onChange={set('st')}>{ST.map(a=><option key={a}>{a}</option>)}</select><p><button className="full" disabled={!f.q} onClick={()=>{setG([f,...g]);setF({...f,q:'',fix:''})}}>Add to log</button></p></div>
+ return <><h1>Gap log</h1><p>Log a question the assistant could not answer. No passwords, codes or guest details.</p><div className="c"><label className="f" htmlFor="gd">Date</label><input id="gd" type="date" value={f.date} onChange={set('date')}/><label className="f" htmlFor="gq">Question</label><textarea id="gq" value={f.q} onChange={set('q')}/><label className="f" htmlFor="gw">Who asked (role, not name)</label><input id="gw" value={f.who} onChange={set('who')}/><label className="f" htmlFor="ga">Area</label><select id="ga" value={f.area} onChange={set('area')}>{['bar','gaming','kitchen','tech','RSA','other'].map(a=><option key={a}>{a}</option>)}</select><label className="f" htmlFor="gf">Suggested fix (document to write or update)</label><input id="gf" value={f.fix} onChange={set('fix')}/><label className="f" htmlFor="go">Owner</label><input id="go" value={f.owner} onChange={set('owner')}/><label className="f" htmlFor="gs">Status</label><select id="gs" value={f.st} onChange={set('st')}>{ST.map(a=><option key={a}>{a}</option>)}</select><p><button type="button" className="full" disabled={!f.q} onClick={()=>{setG([f,...g]);setF({...f,q:'',fix:''})}}>Add to log</button></p></div>
  <label className="f" htmlFor="gl">Filter by status</label><select id="gl" value={fl} onChange={e=>setFl(e.target.value)}>{['All',...ST].map(a=><option key={a}>{a}</option>)}</select>
  {g.map((e,i)=>({e,i})).filter(x=>fl=='All'||x.e.st==fl).map(({e,i})=><div className="c" key={i}><small>{e.date} · {e.area}</small><br/>{e.q}<br/><small>Asked by: {e.who||'not provided'} · Owner: {e.owner||'not provided'} · Fix: {e.fix||'not provided'}</small><label className="f" htmlFor={'s'+i}>Status</label><select id={'s'+i} value={e.st} onChange={x=>setG(g.map((y,j)=>j==i?{...y,st:x.target.value}:y))}>{ST.map(a=><option key={a}>{a}</option>)}</select></div>)}
- <p><button disabled={!g.length} onClick={()=>csv('gap-log.csv',[['Date','Question','Who asked','Area','Suggested fix','Owner','Status'],...g.map(e=>[e.date,e.q,e.who||'not provided',e.area,e.fix,e.owner||'not provided',e.st])])}>Export CSV</button></p><Src t="Document 08"/></>}
-const PH=[["Bar","Draught lager keg","keg"],["Bar","House red wine","bottle"],["Bar","House vodka","700 ml"],["Bar","Mixers and juices","bottle"],["Bar","Garnishes and fresh citrus","each"],["Cellar","Draught pale ale keg","keg"],["Cellar","Packaged beer and cider","case"],["Cellar","Spare spirits","bottle"],["Cellar","Soft drink","case"],["Kitchen dry store","Cooking oil","bottle"],["Kitchen dry store","Paper napkins","pack"],["Kitchen dry store","Cleaning supplies","pack"]].map(([a,p,u])=>({a,p,u,par:'',on:''}));
-function Stock(){const[r,setR]=useLS('lk_stock_v2',PH);const list=Array.isArray(r)?r:PH;useEffect(()=>{if(!Array.isArray(r))setR(PH)},[r]);const up=(i,k,v)=>setR(list.map((x,j)=>j==i?{...x,[k]:v}:x));
- const rows=list.map(x=>{const hp=x.par!=='',ho=x.on!=='',sh=hp&&ho?Math.max(0,x.par-x.on):0;return{...x,sh,fl:!hp?'par not set':!ho?'not counted':''}}).filter(x=>x.par!==''||x.on!=='');
- return <><h1>Stock count</h1><div className="ban dm"><S k="dm">Manager</S> Manager checks and sends the order. Kitchen stock is counted by the Head Chef (ext. 202). Product names are examples only. Product and par to be set by the manager — no invented prices.</div>
- {list.map((x,i)=><div className="c" key={i}><small>{x.a}</small><label className="f" htmlFor={'p'+i}>Product</label><input id={'p'+i} value={x.p} onChange={e=>up(i,'p',e.target.value)}/><div className="grid"><div><label className="f" htmlFor={'u'+i}>Unit</label><input id={'u'+i} value={x.u} placeholder="e.g. keg" onChange={e=>up(i,'u',e.target.value)}/></div><div><label className="f" htmlFor={'r'+i}>Par</label><input id={'r'+i} type="number" min="0" value={x.par} placeholder="par not set" onChange={e=>up(i,'par',e.target.value)}/></div></div><label className="f" htmlFor={'o'+i}>On hand</label><input id={'o'+i} type="number" min="0" step="any" value={x.on} placeholder="not counted" onChange={e=>up(i,'on',e.target.value)}/></div>)}
- <button className="g full" onClick={()=>setR([...list,{a:'Bar',p:'',u:'',par:'',on:''}])}>Add a row</button>
- <h2>To order (draft)</h2><div className="c scroll"><table><thead><tr><th>Product</th><th>Unit</th><th>On hand</th><th>Par</th><th>Order</th><th>Flag</th></tr></thead><tbody>{rows.length?rows.map((x,i)=><tr key={i}><td>{x.p||'not set'}</td><td>{x.u||'not set'}</td><td>{x.on||'not counted'}</td><td>{x.par||'not set'}</td><td>{x.fl?'–':x.sh}</td><td>{x.fl&&<S k="dm">{x.fl}</S>}</td></tr>):<tr><td colSpan="6">Enter par and on-hand to draft an order. No prices added.</td></tr>}</tbody></table></div><p><small>No prices or suppliers added. Manager to check and send.</small></p>
- <button onClick={()=>csv('order-draft.csv',[['Area','Product','Unit','On hand','Par','Order qty','Flag'],...rows.map(x=>[x.a,x.p,x.u,x.on,x.par,x.fl?'':x.sh,x.fl])])}>Export CSV</button><Src t="Document 12"/></>}
+ <p><button type="button" disabled={!g.length} onClick={()=>csv('gap-log.csv',[['Date','Question','Who asked','Area','Suggested fix','Owner','Status'],...g.map(e=>[e.date,e.q,e.who||'not provided',e.area,e.fix,e.owner||'not provided',e.st])])}>Export CSV</button></p><Src t="Document 08"/></>}
 function Promos(){return <><h1>Screen promos</h1><div className="ban dm"><S k="dm">Manager</S> Manager approves every clip before it goes on a screen. Price not set. No "drink fast", quantity wording, or anything aimed at minors.</div>{CO.map(c=><details className="c" key={c[0]}><summary>{c[0]}</summary><p><b>Script (15 sec)</b><br/>0–3s Hook: {c[6]}.<br/>3–7s: {c[0]}, in a {c[8]}.<br/>7–12s: {c[7]}.<br/>12–15s: Price not set. Ask at the bar.</p><p><b>Captions (6 words max)</b><br/>1. {c[6]}<br/>2. {c[0]}<br/>3. {c[7]}<br/>4. Price not set · Ask at the bar<br/>Also one frame: responsible-service line not set</p><p><b>Image prompt</b><br/>A {c[8]} of {c[0]} with {c[2]} and {c[5]} on a bar top in warm evening light at a lakeside hotel. House colours not set. No people. No text. 15 seconds, slow camera move.</p></details>)}<p>Manager to approve before it goes on a screen.</p><Src t="Document 15, with specs from Document 03"/></>}
-const QR=[["opening-bar","Opening: bar","Bar"],["closing-bar","Closing: bar","Bar"],["cocktails","Cocktail specs","Back bar"],["eftpos","EFTPOS fault","Till area"],["pos","POS fault","Till area"],["printer","Printer fault","Till area"],["kitchen-printer","Kitchen printer fault","Kitchen pass"],["opening-kitchen","Kitchen open","Kitchen pass"],["closing-kitchen","Kitchen close","Kitchen pass"],["opening-gaming","Gaming open","Gaming station (staff side)"],["closing-gaming","Gaming close","Gaming station (staff side)"],["stock","Stock count","Cellar"],["incident","Incident draft","Office"],["handover","Handover","Office"],["gaps","Gap log","Office"],["quiz","Quiz and sign-off","Staff room"]];
-function QRs(){const b=location.href.split('#')[0];return <><h1>Quick access</h1><p>Print these links as QR codes. They open staff screens only: never put them where guests can reach them, and never put codes or passwords on them. Test monthly.</p>{QR.map(([h,l,w])=><div className="c" key={h}><b>{l}</b> <small>({w})</small><br/><code style={{wordBreak:'break-all'}}>{b+'#'+h}</code><br/><a href={'#'+h}>Open</a> <button className="g" onClick={()=>navigator.clipboard&&navigator.clipboard.writeText(b+'#'+h)}>Copy link</button></div>)}<div className="ban sos"><S k="sos">Call 000</S> Emergency: call 000 first. Do not scan or type first.</div><Src t="Document 16"/></>}
-const ASK_TIPS=[["EFTPOS won't connect","The EFTPOS terminal won't connect. What do I check?"],["Refusal process","Someone has been refused service and won't leave. What is the process?"],["Espresso Martini spec","What is the house spec for an Espresso Martini?"],["Close checklist for a new starter","Write tonight's close checklist for a new starter on the bar."]];
-const ASK_OFFLINE="The live assistant is offline. Try the Claude Project demo";
+const QR=[["home","Today","Office"],["waits","Waits","Office"],["stock","Stock count","Cellar"],["margins","Margins","Office"],["opening-bar","Opening: bar","Bar"],["closing-bar","Closing: bar","Bar"],["cocktails","Cocktail specs","Back bar"],["eftpos","EFTPOS fault","Till area"],["pos","POS fault","Till area"],["printer","Printer fault","Till area"],["kitchen-printer","Kitchen printer fault","Kitchen pass"],["opening-kitchen","Kitchen open","Kitchen pass"],["closing-kitchen","Kitchen close","Kitchen pass"],["opening-gaming","Gaming open","Gaming station (staff side)"],["closing-gaming","Gaming close","Gaming station (staff side)"],["incident","Incident draft","Office"],["handover","Handover","Office"],["gaps","Gap log","Office"],["quiz","Quiz and sign-off","Staff room"]];
+function QRs(){const b=location.href.split('#')[0];return <><h1>Quick access</h1><p>Print these links as QR codes. They open staff screens only: never put them where guests can reach them, and never put codes or passwords on them. Test monthly.</p>{QR.map(([h,l,w])=><div className="c" key={h}><b>{l}</b> <small>({w})</small><br/><code style={{wordBreak:'break-all'}}>{b+'#'+h}</code><br/><a className="tap" href={'#'+h}>Open</a> <button type="button" className="g" onClick={()=>navigator.clipboard&&navigator.clipboard.writeText(b+'#'+h)}>Copy link</button></div>)}<div className="ban sos"><S k="sos">Call 000</S> Emergency: call 000 first. Do not scan or type first.</div><Src t="Document 16"/></>}
+const ASK_TIPS=[["EFTPOS won't connect","The EFTPOS terminal won't connect. What do I check?"],["Refusal process","Someone has been refused service and won't leave. What is the process?"],["Espresso Martini spec","What is the house spec for an Espresso Martini?"],["Allergy question","A guest names an allergy. What do I do before the order is made?"],["Close checklist for a new starter","Write tonight's close checklist for a new starter on the bar."]];
 function Ask(){
  const[q,setQ]=useState(''),[msgs,setMsgs]=useState([]),[busy,setBusy]=useState(false),[note,setNote]=useState(ASK_URL?'':ASK_OFFLINE);
  const send=async(text)=>{
@@ -203,48 +1234,110 @@ function Ask(){
   const history=msgs.map(m=>({role:m.role,content:m.content}));
   const next=[...msgs,{role:'user',content:question}];
   setMsgs(next);setQ('');setBusy(true);setNote('');
-  try{
-   const r=await fetch(String(ASK_URL).replace(/\/$/,'')+'/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({question,history})});
-   const data=await r.json().catch(()=>({}));
-   if(!r.ok){
-    if(r.status>=500){setNote(ASK_OFFLINE);}
-    else setMsgs([...next,{role:'assistant',content:data.error||ASK_OFFLINE,sources:[]}]);
-   }else setMsgs([...next,{role:'assistant',content:data.answer||'',sources:data.sources||[]}]);
-  }catch(e){setNote(ASK_OFFLINE);}
+  const res=await askLive(question,history);
+  if(!res.ok)setNote(res.error||ASK_OFFLINE);
+  else setMsgs([...next,{role:'assistant',content:res.answer,sources:res.sources||[]}]);
   setBusy(false);
  };
  return <><h1>Ask the assistant</h1>
-  <p className="ask-note">Live AI demo: answers come only from the Lakeside documents. Fictional venue.</p>
-  {note&&<div className="ban dm" role="status">{note}</div>}
+  <p className="ask-note">Live AI demo. Answers come from the documents on the deployed assistant. The allergen sheet in this app may not be on that assistant yet.</p>
+  {note&&<div className="ban dm" role="status" data-testid="ask-offline">{note}</div>}
   <form className="c" aria-busy={busy?'true':'false'} onSubmit={e=>{e.preventDefault();send();}}>
    <label className="f" htmlFor="ask-q">Question</label>
    <textarea id="ask-q" name="question" rows="3" maxLength="500" autoComplete="off" value={q} onChange={e=>setQ(e.target.value)} disabled={busy} placeholder="Ask from the venue documents…" aria-describedby="ask-hint"/>
    <small id="ask-hint">{q.length}/500</small>
    <p><button className="full" type="submit" disabled={busy||!q.trim()}>{busy?'Asking…':'Ask'}</button></p>
   </form>
-  {msgs.length===0&&<div className="ask-sug">{ASK_TIPS.map(([l,v])=><button key={l} className="g full" style={{justifyContent:'flex-start',textAlign:'left'}} type="button" onClick={()=>send(v)} disabled={busy}>{l}</button>)}</div>}
+  {msgs.length===0&&<div className="ask-sug">{ASK_TIPS.map(([l,v])=><button key={l} type="button" onClick={()=>send(v)} disabled={busy}>{l}</button>)}</div>}
   <div className="ask-thread" id="ask-answer-live" aria-live="polite" aria-atomic="false">
-   {msgs.map((m,i)=><div key={i} className={'ask-bubble '+m.role}><div style={{whiteSpace:'pre-wrap'}}>{m.content}</div>{!!(m.sources&&m.sources.length)&&<div className="ask-srcs">{m.sources.map(s=><span className="chip" key={s}>{s}</span>)}</div>}</div>)}
-   {busy&&<p className="ask-wait">Asking the assistant…</p>}
+   {msgs.map((m,i)=><div key={i} className={'ask-bubble '+m.role}><div className="pre">{m.content}</div>{!!(m.sources&&m.sources.length)&&<div className="ask-srcs">{m.sources.map(s=><span className="chip" key={s}>{s}</span>)}</div>}</div>)}
+   {busy&&<Skel/>}
+   {busy&&<p className="sub">Asking the assistant…</p>}
   </div>
-  <Src t="Documents 00–16, via the Ask Worker when ASK_URL is set"/></>;
+  <Src t="Deployed assistant documents. The allergen sheet in this app is Document 17 and may not be deployed yet."/></>;
 }
-function Help({th,setTh}){return <><h1>Help and language</h1><div className="ban sos"><S k="sos">Call 000</S> Fire, medical emergency or violence: call 000, then get the Duty Manager.</div><div className="c"><b>Other languages</b><p>Staff can ask the Claude Project in their own language. It replies in that language with the English steps alongside. RSA, safety and legal wording stays in English as the official version. Always confirm with the Duty Manager (ext. 201).</p><small>Source: <a href="docs/14-Multilingual-Staff-Answers.md">Document 14</a></small></div><div className="c"><b>Contacts</b><p>Duty Manager ext. 201 · Kitchen ext. 202 · Gaming ext. 203</p></div><button className="full" onClick={()=>setTh(th=='dark'?'light':'dark')}>Switch to {th=='dark'?'light':'dark'} mode</button><p><small>This app supports the venue documents; it does not replace them. Not legal advice.</small></p></>}
-function More(){return <><h1>More</h1>{[['quiz','🎓','Quiz'],['handover','📋','Handover'],['stock','📦','Stock count'],['promos','📺','Screen promos'],['gaps','❓','Gap log'],['qr','🔗','Quick access'],['help','🌐','Help and language'],['home','🏠','Home']].map(([h,i,l])=><a key={h} href={'#'+h} className="b g full" style={{marginBottom:10,justifyContent:'flex-start'}}><span aria-hidden="true">{i}</span> {l}</a>)}</>}
-function Home(){const[c]=useLS('lk_c',{}),[il]=useLS('lk_inc_log',[]);const k=Object.values(c).reduce((a,x)=>a+Object.values(x).filter(Boolean).length,0),n=CL.reduce((a,x)=>a+x[2].length,0),h=hourSyd(),sh=h<11?'Open shift':h<17?'Mid shift':'Close shift',op=il.filter(e=>!e.ok).length;
- return <><div className="ban sos"><S k="sos">Call 000</S> Danger, injury or violence: call 000 first, then the Duty Manager (ext. 201).</div><div className="c"><b>{todayLong()}</b><br/><span className="chip">{sh}</span><p style={{margin:'8px 0 4px'}}>Checklists today</p><Bar k={k} n={n}/><p style={{marginBottom:0}}>Open incident drafts: {op>0?<S k="dm">{op} need review</S>:<S k="ok">None</S>}</p></div><div className="grid">{[['opening-bar','🍺','Open bar'],['closing-bar','🌙','Close bar'],['eftpos','💳','EFTPOS fix'],['incident','📝','New incident'],['cocktails','🍸','Cocktails'],['quiz','🎓','Quiz']].map(([h,i,l])=><a key={h} href={'#'+h} className="b t"><span aria-hidden="true">{i}</span>{l}</a>)}</div></>}
+function Help({th,setTh}){return <><h1>Help and language</h1><div className="ban sos"><S k="sos">Call 000</S> Fire, medical emergency or violence: call 000, then get the Duty Manager.</div><div className="c"><h2>This demo</h2><p>{DISC_FULL}</p></div><div className="c"><h2>Other languages</h2><p>Staff can ask the Claude Project in their own language. It replies in that language with the English steps alongside. RSA, safety and legal wording stays in English as the official version. Always confirm with the Duty Manager (ext. 201).</p><small>Source: <a className="tap" href="docs/14-Multilingual-Staff-Answers.md">Document 14</a></small></div><div className="c"><h2>Allergens</h2><p>Document 17 is a sample matrix in this app. The live assistant may not have that sheet yet. If a guest names an allergy, stop, tell the kitchen (ext. 202) and the Duty Manager, and do not guess.</p><small>Source: <a className="tap" href="docs/17-Allergen-List.md">Document 17</a></small></div><div className="c"><h2>Contacts</h2><p>Duty Manager ext. 201 · Kitchen ext. 202 · Gaming ext. 203</p></div><button type="button" className="full" onClick={()=>setTh(th=='dark'?'light':'dark')}>Switch to {th=='dark'?'light':'dark'} mode</button><p><small>This app supports the venue documents; it does not replace them. Not legal advice. Nothing in Waits, Stock or Margins is sent to a supplier, a guest or a bank.</small></p></>}
 
 const rt=()=>decodeURIComponent(location.hash.slice(1))||'home';
 function App(){
- const[r,setR]=useState(rt()),[th,setTh]=useLS('lk_theme','dark'),[qz,setQz]=useState(Q0),[tick,setTick]=useState(0);
- useEffect(()=>{const f=()=>{const n=rt();setQz(Q0);setTick(t=>t+1);setR(n);window.scrollTo(0,0)};addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);
+ const[r,setR]=useState(rt),[th,setTh]=useLS('lk_theme','dark'),[qz,setQz]=useState(Q0),[tick,setTick]=useState(0),[quizBack,setQuizBack]=useState('more'),[online,setOnline]=useState(typeof navigator==='undefined'?true:navigator.onLine),[em,setEm]=useState(false);
+ const[ops,setOps]=useOps();
+ const nWait=waitCount(ops);
+ useEffect(()=>{
+  const f=()=>{
+    const n=rt();
+    setR(prev=>{if(n==='quiz'&&prev!=='quiz')setQuizBack(prev||'more');return n});
+    setQz(q=>n==='quiz'?q:Q0);
+    setTick(t=>t+1);
+    window.scrollTo(0,0);
+  };
+  addEventListener('hashchange',f);
+  return()=>removeEventListener('hashchange',f);
+ },[]);
  useEffect(()=>{document.documentElement.dataset.theme=th},[th]);
+ useEffect(()=>{
+  if(!em)return;
+  const onKey=e=>{if(e.key==='Escape')setEm(false)};
+  window.addEventListener('keydown',onKey);
+  return()=>window.removeEventListener('keydown',onKey);
+ },[em]);
+ useEffect(()=>{
+  const on=()=>setOnline(true),off=()=>setOnline(false);
+  window.addEventListener('online',on);window.addEventListener('offline',off);
+  return()=>{window.removeEventListener('online',on);window.removeEventListener('offline',off)};
+ },[]);
+ useEffect(()=>{document.body.classList.toggle('has-dock',r==='stock'||r==='stock-order'||r==='stock-invoice')},[r]);
  const isC=CL.some(x=>x[0]==r),isF=!!FX[r];
- const V=isC?<CList id={r}/>:isF?<FixD id={r}/>:{home:<Home/>,checklists:<CLs/>,fixit:<Fixes/>,incident:<Doc key={'i'+tick} id="inc" title="Incident draft" groups={INC} sos sum={d=>(d.type||'not provided')+' · '+(d.loc||'not provided')}/>,cocktails:<Cocktails/>,ask:<Ask/>,quiz:<Quiz sess={qz} setSess={setQz}/>,more:<More/>,handover:<Doc key={'h'+tick} id="ho" title="Shift handover" groups={HO} sum={d=>(d.date||'not provided')+' · '+(d.shift||'not provided')}/>,stock:<Stock key={'s'+tick}/>,promos:<Promos/>,gaps:<Gaps/>,qr:<QRs/>,help:<Help th={th} setTh={setTh}/>}[r]||<Home/>;
- const tab=isC||r=='checklists'?'checklists':isF||r=='fixit'?'fixit':['incident','cocktails','ask'].includes(r)?r:r=='home'?'':'more';
- return <><a className="skip" href="#content" onClick={e=>{e.preventDefault();const m=document.getElementById('content');if(m)m.focus()}}>Skip to content</a><div className="top"><header><a className="w" href="#home"><svg width="28" height="20" viewBox="0 0 28 20" aria-hidden="true"><path d="M1 8q4-6 8 0t8 0t8 0M1 15q4-6 8 0t8 0t8 0" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/></svg>Lakeside <small>Hotel</small></a><button className="g" aria-label={'Switch to '+(th=='dark'?'light':'dark')+' mode'} onClick={()=>setTh(th=='dark'?'light':'dark')}>{th=='dark'?'☀️':'🌙'}</button></header><div className="disc">Demonstration app for a fictional venue. The Lakeside Hotel is not a real hotel.</div></div><main id="content" tabIndex="-1"><ScreenError resetKey={r}>{V}</ScreenError></main>
- <nav aria-label="Main">{[['checklists','☑️','Checklists'],['fixit','🛠️','Fix It'],['incident','📝','Incident'],['cocktails','🍸','Cocktails'],['ask','💬','Ask'],['more','⋯','More']].map(([h,i,l])=><a key={h} href={'#'+h} aria-current={tab==h?'page':undefined}><span aria-hidden="true">{i}</span>{l}</a>)}</nav></>}
+ const stockish=r==='stock'||r==='stock-order'||r==='stock-invoice';
+ const tab=r==='home'?'home':r==='waits'?'waits':stockish?'stock':r==='margins'?'margins':r==='ask'?'': 'more';
+ const V=isC?<CList id={r}/>:isF?<FixD id={r}/>:stockish?<StockFlow route={r} ops={ops} setOps={setOps}/>:{
+  home:<Morning ops={ops} nWait={nWait}/>,
+  waits:<Waits ops={ops} setOps={setOps}/>,
+  margins:<Margins ops={ops} setOps={setOps}/>,
+  more:<More ops={ops} setOps={setOps} th={th} setTh={setTh}/>,
+  ask:<Ask/>,
+  quiz:<Quiz sess={qz} setSess={setQz} back={quizBack}/>,
+  checklists:<CLs/>,
+  fixit:<Fixes/>,
+  incident:<Doc key={'i'+tick} id="inc" title="Incident draft" groups={INC} sos sum={d=>(d.type||'not provided')+' · '+(d.loc||'not provided')}/>,
+  cocktails:<Cocktails/>,
+  handover:<Doc key={'h'+tick} id="ho" title="Shift handover" groups={HO} sum={d=>(d.date||'not provided')+' · '+(d.shift||'not provided')}/>,
+  gaps:<Gaps/>,
+  promos:<Promos/>,
+  qr:<QRs/>,
+  help:<Help th={th} setTh={setTh}/>,
+  'example-events':<EventsEx/>,
+  'example-rota':<RotaEx/>,
+  'example-reviews':<ReviewsEx/>,
+  'example-bookings':<BookingsEx/>,
+  'example-deliveries':<DeliveriesEx/>,
+  'example-xero':<XeroEx/>,
+  'example-stripe':<StripeEx/>
+ }[r]||<Morning ops={ops} nWait={nWait}/>;
+ const tabs=[['home','i-sun','Today'],['waits','i-inbox','Waits'],['stock','i-clipboard','Stock'],['margins','i-percent','Margins'],['more','i-ellipsis','More']];
+ return <>
+  <a className="skip" href="#content" onClick={e=>{e.preventDefault();const m=document.getElementById('content');if(m)m.focus()}}>Skip to content</a>
+  <div className="top">
+    <header>
+      <div className="frame">
+      <a className="w" href="#home"><svg width="28" height="20" viewBox="0 0 28 20" aria-hidden="true"><path d="M1 8q4-6 8 0t8 0t8 0M1 15q4-6 8 0t8 0t8 0" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/></svg>Lakeside <small>Hotel</small></a>
+      <div className="hdr-acts">
+        <button type="button" className="emergency" aria-haspopup="dialog" aria-expanded={em?'true':'false'} onClick={()=>setEm(true)}><Icon n="i-alert" size={18}/><span>Emergency</span></button>
+        <a className="b g ib" href="#ask" aria-label="Ask the assistant" aria-current={r==='ask'?'page':undefined}><Icon n="i-message"/></a>
+        <button type="button" className="g ib" aria-label={'Switch to '+(th==='dark'?'light':'dark')+' mode'} onClick={()=>setTh(th==='dark'?'light':'dark')}><Icon n={th==='dark'?'i-sun':'i-moon'}/></button>
+      </div>
+      </div>
+    </header>
+    <div className="disc" title={DISC_FULL}><div className="frame"><span className="disc-short">{DISC_SHORT}</span><span className="disc-full">{DISC_FULL}</span></div></div>
+    {em&&<div className="emask" role="dialog" aria-modal="true" aria-labelledby="em-title" onClick={e=>{if(e.target===e.currentTarget)setEm(false)}}><div className="c"><h2 id="em-title">Emergency</h2><p>Danger, injury or violence: call 000 first, then the Duty Manager (ext. 201).</p><p className="sub">Do that before any report in this app.</p><button type="button" className="full" onClick={()=>setEm(false)}>Close</button></div></div>}
+    {!online&&<div className="offline" role="status" data-testid="offline-strip"><span className="dot" aria-hidden="true"/> Offline. Changes are saved on this device.</div>}
+  </div>
+  <main id="content" tabIndex="-1" data-screen={r}><ScreenError resetKey={r}>{V}</ScreenError></main>
+  <nav aria-label="Main">{tabs.map(([h,icon,l])=><a key={h} href={'#'+h} aria-current={tab===h?'page':undefined}><Icon n={icon} size={22}/>{l}{h==='waits'&&nWait>0&&<span className="nb" data-testid="nav-wait-count" data-count={nWait}>{nWait>9?'9+':nWait}</span>}</a>)}</nav>
+ </>;
+}
 ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
 </script>
 </body>
 </html>
+

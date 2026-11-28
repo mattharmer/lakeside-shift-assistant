@@ -30,7 +30,7 @@ A second, lighter pack for a fictional Newcastle trades business sits in [`examp
 In a new Claude Project (I used the name **Venue Ops Assistant**):
 
 1. Paste the boxed instructions from [`docs/00-Custom-Instructions.md`](docs/00-Custom-Instructions.md). Do not paste the test-questions section.
-2. Upload documents 01-16 in `docs/` (Word or Markdown).
+2. Upload documents 01-17 in `docs/` (Word or Markdown).
 3. Ask the test questions below and check that answers cite the document and do not invent steps.
 
 ## Custom instructions (summary)
@@ -68,10 +68,11 @@ The full text is in `docs/00-Custom-Instructions.md`.
 | 14 | [14-Multilingual-Staff-Answers.md](docs/14-Multilingual-Staff-Answers.md) | How the assistant answers staff in other languages |
 | 15 | [15-Screen-Promo-Content-Guide.md](docs/15-Screen-Promo-Content-Guide.md) | Short promo clips for venue TV screens |
 | 16 | [16-QR-Codes-and-Quick-Access.md](docs/16-QR-Codes-and-Quick-Access.md) | QR codes and hands-free access to procedures |
+| 17 | [17-Allergen-List.md](docs/17-Allergen-List.md) | Sample allergen matrix for the fictional menu |
 
 Word copies of documents 01–06 are in the same folder.
 
-Documents 07–16 (quiz and sign-off, unanswered-questions log, incident draft template, review replies, handover, stock and ordering, weekly sales summary, other-language answers, screen promos, and QR access) are in `docs/`. The v2 on-shift app already has screens for that material.
+Documents 07–17 (quiz and sign-off, unanswered-questions log, incident draft template, review replies, handover, stock and ordering, weekly sales summary, other-language answers, screen promos, QR access, and the allergen list) are in `docs/`. The on-shift app has screens for that material. Document 17 is included when `worker/build-docs.mjs` is run. The Worker already deployed was built from documents 01–16, so it will not cite the allergen list until that build is deployed.
 
 ## Test questions
 
@@ -87,25 +88,20 @@ If an answer invents a step that is not in the documents, tighten the custom ins
 
 ## The on-shift app
 
-[`index.html`](index.html) is a single-file **v2** app (React 18.3.1 and Babel Standalone 7.24.7 from [cdnjs](https://cdnjs.cloudflare.com/), no Google Fonts). It runs in a browser, defaults to dark mode (the toggle is saved in `localStorage`), and keeps checklist and draft state in `localStorage`. There is no API key in the page: live Ask answers go through an optional Cloudflare Worker. The previous single-file app is kept as [`index-v1.html`](index-v1.html).
+[`index.html`](index.html) is a single-file app (React 18.3.1 and Babel Standalone 7.24.7 from [cdnjs](https://cdnjs.cloudflare.com/), no Google Fonts). It runs in a browser, defaults to dark mode (the toggle is saved in `localStorage`), and keeps checklist, draft and decision state in `localStorage`. There is no API key in the page: live Ask answers go through the Cloudflare Worker. The previous single-file app is kept as [`index-v1.html`](index-v1.html).
 
-It includes:
+The bottom bar is Today, Waits, Stock, Margins and More. Ask is a header icon. Quiz stays under More, and finishing it returns to the screen you came from.
 
-- A mobile-first home dashboard with today's date, a shift chip, checklist progress and open incident drafts
-- Dark and light mode
-- Bottom navigation (Checklists, Fix It, Incident, Cocktails, Ask, More)
-- Nine opening and closing checklists with progress bars, strike-through ticks, and a confirmed reset for the next shift
-- Step-by-step POS / network / AV fixes, with a clear stop if a password, ladder or rack access is needed
-- An incident-report draft, with a "Draft – Duty Manager to sign" print watermark
-- House cocktail specs (the full ten from Document 03, wording as on the spec sheet)
-- An **Ask the assistant** screen (`#ask`) that can call a Cloudflare Worker for live, document-only answers
-- A training quiz (under More)
-- A gap log for questions the assistant could not answer
-- Shift handover drafts
-- A stock count
-- Screen promo scripts
-- Quick Access hash links, such as `#closing-bar` and `#eftpos`, listed so they can be printed as QR codes
-- A Help screen with a language note
+Shared sample state drives the four working flows. Approving, editing or dismissing an item only writes a decision on this device. Nothing is sent to a supplier, a guest or a bank.
+
+- **Today** shows last night's sample covers and takings, low stock, margin alerts, the rota gap, and how many items are waiting
+- **Waits** is the approval queue: supplier orders, a review reply, a rota gap and margin alerts. Orders over a configurable AUD threshold are flagged
+- **Stock** is a count against par, one draft order per supplier, then a check of a sample invoice that flags a short quantity, a price change, a substitution and a missing item
+- **Margins** prices each serve from sample supplier prices and the house specs, shows GP%, and raises an alert when an item is under its target. Espresso Martini starts at 61%
+
+More still holds the floor tools: checklists, Fix It, incident drafts, cocktail specs, the quiz, handover, the gap log, screen promos, quick-access links and help.
+
+Example screens (events, rota, review replies, bookings, deliveries, Xero and Stripe) are marked EXAMPLE. They use sample content and are not connected to those systems. Review replies show the example drafts until you press **Draft with assistant**. That calls the live Worker once per sample review, keeps the result for the browser session, and does not retry a failed call. If a draft does not come back, or it offers a comp, refund, voucher, complimentary item, free drink, something on the house, or a discount, that card stays on the example reply. The manager still approves every reply. Nothing is posted.
 
 **Known limits** (kept to stay inside a lean build):
 
@@ -133,7 +129,7 @@ GitHub Pages (index.html)
         { answer, sources[] }
 ```
 
-`ASK_URL` at the top of `index.html` is the Worker URL. It is deployed at [https://lakeside-ask-assistant.mattharmer.workers.dev](https://lakeside-ask-assistant.mattharmer.workers.dev) (no trailing slash; the app posts to `/ask`). If `ASK_URL` is empty, the Ask screen shows **The live assistant is offline. Try the Claude Project demo** and the rest of the app still works. The Worker only answers from the bundled Lakeside documents, cites the document, sends uncovered questions to the Duty Manager (ext. 201), and says to call 000 first if someone is in danger.
+`ASK_URL` at the top of `index.html` is the Worker URL. It is deployed at [https://lakeside-ask-assistant.mattharmer.workers.dev](https://lakeside-ask-assistant.mattharmer.workers.dev) (no trailing slash; the app posts to `/ask`). If `ASK_URL` is empty, or the Worker cannot be reached, the Ask screen shows **The live assistant is offline. Try the Claude Project demo** and the rest of the app still works. Review replies use the same endpoint and fall back to their example text when a draft does not come back. The Worker only answers from the bundled Lakeside documents, cites the document, sends uncovered questions to the Duty Manager (ext. 201), and says to call 000 first if someone is in danger.
 
 Worker details, limits, and local tests are in [`worker/README.md`](worker/README.md).
 
