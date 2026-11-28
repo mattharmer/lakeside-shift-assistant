@@ -1,6 +1,6 @@
 # Lakeside Shift Assistant
 
-A Claude Project and on-shift web app for a fictional hotel, built as a case study for how I would work with an owner-led business: sit beside the people doing the job, capture how the work actually runs, and leave them a tool they can use.
+A Claude/Cursor Project and on-shift web app for a fictional hotel, built as a case study for how I would work with an owner-led business: sit beside the people doing the job, capture how the work actually runs, and leave them a tool they can use.
 
 **Matt Harmer** · Lake Macquarie, NSW · [LinkedIn](https://www.linkedin.com/in/matt-harmer-me/) · [GitHub](https://github.com/mattharmer)
 
