@@ -32,7 +32,7 @@ Coconut in the Piña Colada is coconut, not a declared tree nut on this sheet. T
 | Item | Gluten | Crustacea | Egg | Fish | Milk | Peanut | Soy | Tree nuts | Sesame | Sulphites | Lupin | Mollusc |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Margarita | | | | | | | | | | Y | | |
-| Espresso Martini | | | | | Check | | | | | | | |
+| Espresso Martini | | | | | Check | | | | | Check | | |
 | Mojito | | | | | | | | | | Check | | |
 | Negroni | | | | | | | | | | Y | | |
 | Old Fashioned | | | | | | | | | | Y | | |
@@ -41,19 +41,19 @@ Coconut in the Piña Colada is coconut, not a declared tree nut on this sheet. T
 | Daiquiri | | | | | | | | | | Check | | |
 | Whisky Sour | | | Y | | | | | | | Y | | |
 | Piña Colada | | | | | | | | | | Check | | |
-| Fish and chips | Y | | | Y | | | Check | | | | | |
+| Fish and chips | Y | | Check | Y | | | Check | | | | | |
 | Beef burger | Y | | Check | | Y | | Check | | Y | | | |
-| Chicken parmi | Y | | Y | | Y | | | | | | | |
+| Chicken parmi | Y | | Y | | Y | | | | | Check | | |
 | Garden salad | | | Check | | | | | | | Check | | |
 
 ## 4. Notes on the sample recipes
 
-1. **Espresso Martini.** The sample build is vodka, coffee liqueur, espresso, and sugar syrup (Document 03). Coffee liqueur is **Check** for milk. Read the bottle. There is no peanut or tree nut in the sample build.
+1. **Espresso Martini.** The sample build is vodka, coffee liqueur, espresso, and sugar syrup (Document 03). Coffee liqueur is **Check** for milk and for sulphites. Read the bottle. There is no peanut or tree nut in the sample build.
 2. **Whisky Sour.** Egg white is optional. Ask the guest, tell them it contains egg, and note it on the ticket (Document 03). If they do not want egg, the drink is made without it and the egg cell does not apply. Sulphites can be in the bourbon and bitters.
 3. **Cocktails marked Y for sulphites.** The sample uses triple sec, sweet vermouth, Campari, Aperol, prosecco, or bitters. Treat those as containing sulphites unless the bottle in hand says otherwise.
-4. **Fish and chips.** Fish, and gluten in the batter. Soy in the batter is **Check**. Potato chips cooked in a shared fryer are not a separate allergen column; tell the kitchen about any allergy so they can decide on the fryer.
+4. **Fish and chips.** Fish, and gluten in the batter. Soy in the batter is **Check**. Tartare can contain egg, so egg is **Check**. Potato chips cooked in a shared fryer are not a separate allergen column; tell the kitchen about any allergy so they can decide on the fryer.
 5. **Beef burger.** Gluten and sesame on the sample bun, milk in the cheese. Egg and soy in the bun are **Check**.
-6. **Chicken parmi.** Gluten in the crumb, egg in the crumb, milk in the topping.
+6. **Chicken parmi.** Gluten in the crumb, egg in the crumb, milk in the topping. Ham and napoli are not a separate row: ham can add gluten, and both ham and napoli can add sulphites, so sulphites are **Check**. Ask the kitchen which ham and which napoli are on tonight.
 7. **Garden salad.** The sample leaves are not an allergen. Dressing is **Check** for egg and sulphites. Ask the kitchen which dressing is on tonight.
 
 ## 5. What the assistant must not do

@@ -25,11 +25,14 @@ body.has-dock{padding-bottom:calc(168px + env(safe-area-inset-bottom))}
 .skip{position:absolute;left:16px;top:8px;z-index:20;transform:translateY(-160%);background:var(--ac);color:var(--ax);padding:8px 16px;border-radius:12px;font-weight:700;text-decoration:none}
 .skip:focus{transform:none}
 .top{position:sticky;top:0;z-index:5}
-header{background:var(--cd);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px}
+header{background:var(--cd);border-bottom:1px solid var(--bd)}
+.frame{max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px;min-height:64px}
+.disc .frame{min-height:0;display:block;text-align:center}
 .w{font-size:20px;font-weight:700;color:var(--ac);text-decoration:none;display:flex;gap:8px;align-items:center;min-height:48px}
 .w small{font-weight:400;color:var(--mu);font-size:16px}
 .hdr-acts{display:flex;gap:4px;align-items:center}
-.disc,.offline{font-size:14px;line-height:1.45;padding:8px 16px;text-align:center}
+.disc,.offline{font-size:14px;line-height:1.45;text-align:center}
+.offline{padding:8px 16px}
 .disc{background:var(--sf2);color:var(--mu)}
 .offline{background:var(--dmb);color:var(--dm);display:flex;align-items:center;justify-content:center;gap:8px}
 .dot{width:8px;height:8px;border-radius:99px;background:currentColor;flex:none}
@@ -50,7 +53,7 @@ small,.sub{color:var(--mu);font-size:14px;line-height:1.45}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
 .kpi{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:96px;background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:16px;box-shadow:var(--sh);text-decoration:none;color:inherit}
 .kpi b{font-size:var(--t-kpi);line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}
-.chip{display:inline-flex;gap:4px;align-items:center;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:700;margin:0 4px 4px 0;border:1px solid var(--bd);background:var(--cd);color:var(--tx)}
+.chip{display:inline-flex;gap:4px;align-items:center;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:700;margin:0 4px 4px 0;border:1px solid var(--bd);background:var(--cd);color:var(--tx);white-space:nowrap}
 .chip.ok{background:var(--okb);color:var(--ok);border-color:transparent}
 .chip.dm{background:var(--dmb);color:var(--dm);border-color:transparent}
 .chip.sos{background:var(--sosb);color:var(--sos);border-color:transparent}
@@ -68,14 +71,18 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .ib{width:48px;min-width:48px;padding:0}
 a{color:var(--ac)}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-input,select,textarea{width:100%;min-height:48px;font:inherit;padding:8px 12px;border-radius:8px;border:2px solid var(--bd);background:var(--bg);color:var(--tx)}
+input,select,textarea{width:100%;min-height:48px;font:inherit;font-variant-numeric:tabular-nums;padding:8px 12px;border-radius:8px;border:2px solid var(--bd);background:var(--bg);color:var(--tx)}
 textarea{min-height:96px}
 label.f{display:block;margin:12px 0 4px;font-weight:600}
 .ban{border-radius:16px;padding:12px 16px;margin:0 0 16px;font-weight:600}
 .ban.sos{background:var(--sosb);color:var(--sos)}
 .ban.dm{background:var(--dmb);color:var(--dm)}
 .row{display:flex;gap:12px;align-items:center;min-height:56px;padding:8px 0;border-bottom:1px solid var(--bd);cursor:pointer}
-.row input{width:28px;min-height:28px;height:28px;flex:none;accent-color:var(--ac)}
+.row input{width:44px;min-height:44px;height:44px;flex:none;accent-color:var(--ac)}
+a.tap{display:inline-flex;align-items:center;min-height:44px}
+.cardtitle{font-size:16px;line-height:1.4;font-weight:600;margin:0}
+.disc-full{display:none}
+.disc .frame{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .done span{text-decoration:line-through;color:var(--mu)}
 .bar{height:12px;background:var(--bd);border-radius:9px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--ac);width:0}
@@ -103,13 +110,31 @@ nav a[aria-current=page]{color:var(--ac);box-shadow:inset 0 3px 0 var(--ac)}
 .flagline{font-size:14px;line-height:1.45;margin:8px 0}
 .li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--bd)}
 .li .grow{min-width:0}
-.mm{background:var(--dmb);border-radius:8px;padding:12px;margin:8px 0;border-bottom:0;align-items:flex-start}
+.diff{display:flex;gap:12px;align-items:flex-start;background:var(--cd);border:1px solid var(--bd);border-left:4px solid var(--dm);border-radius:12px;padding:12px;margin:8px 0}
+.diff.missing{border-left-color:var(--sos)}
+.diff .chip{margin:0;flex:none}
+.why summary{color:var(--ac);min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.why summary .chev{display:inline-flex}
+.note{background:var(--sf2);color:var(--mu);border-radius:12px;padding:12px 16px;font-size:14px;line-height:1.45;margin:0 0 16px}
+button.mrow{width:100%;min-height:56px;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;background:transparent;border:0;border-bottom:1px solid var(--bd);border-radius:0;color:var(--tx);font-weight:600;text-align:left;padding:8px 0;justify-content:stretch}
+button.mrow .chip{margin:0}
+button.mrow .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.medit{padding:4px 0 16px}
+button.chipbtn{width:auto;min-height:44px;border-radius:999px;background:var(--sf2);color:var(--tx);border:1px solid var(--bd);padding:0 14px;margin:0 0 16px}
+button.chipbtn.on{background:var(--sosb);color:var(--sos);border-color:transparent}
+button.emergency{background:transparent;color:var(--sos);border-color:var(--sos);padding:0 10px;white-space:nowrap}
+.emask{position:fixed;inset:0;z-index:30;background:rgba(4,16,18,.62);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.emask .c{width:min(480px,100%);margin:0}
+.ask-sug{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.ask-sug button{width:auto;background:var(--sf2);color:var(--tx);border-color:transparent;border-radius:999px;min-height:44px;padding:8px 12px;font-size:14px}
+.home-grid{display:grid;grid-template-columns:1fr}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
 .qty{flex:none;width:104px}
 .qty input{text-align:right;font-variant-numeric:tabular-nums}
-.stepper{display:flex;gap:8px;margin:0 0 16px}
-.stepper a{flex:1;min-height:48px;border-radius:999px;border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:700;line-height:1.2;text-decoration:none;color:var(--mu);padding:4px 8px;background:var(--cd)}
-.stepper a.on{background:var(--ac);color:var(--ax);border-color:var(--ac)}
-.stepper a.done{color:var(--ok);border-color:var(--ok)}
+nav.stepper{position:static;height:auto;background:transparent;border:0;padding:0;display:flex;gap:8px;margin:0 0 16px}
+nav.stepper a{flex:1;min-height:48px;border-radius:999px;border:1px solid transparent;display:flex;flex-direction:row;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:700;line-height:1.2;text-decoration:none;color:var(--mu);padding:4px 8px;background:var(--sf2);box-shadow:none;gap:4px}
+nav.stepper a.on{background:var(--ac);color:var(--ax);border-color:var(--ac)}
+nav.stepper a.done{background:transparent;color:var(--ac);border-color:var(--ac)}
 .dock{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:5;background:var(--cd);border-top:1px solid var(--bd);padding:8px 16px}
 .linkrow{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0;border-bottom:1px solid var(--bd);text-decoration:none;color:inherit;font-weight:600}
 .linkrow .ic{color:var(--mu)}
@@ -147,7 +172,7 @@ details summary{min-height:48px;display:flex;align-items:center;font-weight:600;
 .wm span{display:block;transform:rotate(-30deg);max-width:90%;padding:12px}
 .pv .wm{display:grid}
 .ask-note{font-size:14px;line-height:1.45;margin:0 0 12px;color:var(--mu)}
-.ask-sug{display:flex;flex-direction:column;gap:8px;margin:0 0 16px}
+.ask-sug{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .ask-thread{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
 .ask-bubble{border-radius:16px;padding:12px 16px;max-width:92%;overflow-wrap:anywhere}
 .ask-bubble.user{align-self:flex-end;background:var(--ac);color:var(--ax)}
@@ -158,23 +183,40 @@ details summary{min-height:48px;display:flex;align-items:center;font-weight:600;
   .kpis{grid-template-columns:repeat(4,1fr)}
 }
 @media(min-width:900px){
-  main{max-width:960px}
+  main,.frame{max-width:960px}
   .split{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+  .home-grid{grid-template-columns:1.15fr .85fr;column-gap:24px;align-items:start}
+  .slot-wait,.slot-kpi,.slot-today{grid-column:1}
+  .slot-last,.slot-stock{grid-column:2}
+  .slot-last{grid-row:1}
+  .slot-stock{grid-row:2}
+  .slot-wait{grid-row:1}
+  .slot-kpi{grid-row:2}
+  .slot-today{grid-row:3}
+  .emask{align-items:center}
+}
+@media(max-width:420px){
+  .w small{display:none}
+  button.emergency span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 }
 @media print{
   header,nav,.dock,.skip,.top,.np{display:none!important}
   html,body{background:#fff;color:#000;padding:0;margin:0}
   main{max-width:none;padding:10mm}
   .disc{background:#fff;color:#000}
+  .disc-short{display:none}
+  .disc-full{display:inline;white-space:normal}
   .pv .wm{color:rgba(160,0,0,.18)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 @media (prefers-reduced-motion: no-preference){
-  .bar i,button,a,.ap{transition:background .15s ease-out,color .15s ease-out,border-color .15s ease-out}
+  .bar i,button,a,.ap,.why summary .chev{transition:background .15s ease-out,color .15s ease-out,border-color .15s ease-out,transform .15s ease-out}
+  .why[open] summary .chev{transform:rotate(90deg)}
   .sk{background:linear-gradient(90deg,var(--sf2) 25%,var(--bd) 50%,var(--sf2) 75%);background-size:200% 100%;animation:shimmer 1.2s ease-out infinite}
 }
 @keyframes shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
 @media (prefers-reduced-motion: reduce){
   .sk{animation:none}
+  .why[open] summary .chev{transform:rotate(90deg)}
 }
 </style>
 </head>
@@ -233,7 +275,8 @@ function S({k,children}){return <span className={'chip '+k}><Icon n={k==='ok'?'i
 function Step({t}){const k=t[0]=='!'?'dm':t[0]=='#'?'sos':null;return <>{k&&<S k={k}>{k=='dm'?'Duty Manager':'Call 000'}</S>} {k?t.slice(1).trim():t}</>;}
 function Bar({k,n}){const p=n?Math.round(k/n*100):0;return <div><div className="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow={p}><i style={{width:p+'%'}}/></div><small>{k} of {n} done</small> {k==n&&n>0&&<S k="ok">Complete</S>}</div>;}
 function Src({t}){return <p><small>Source: {t}</small></p>;}
-function Empty({icon,title,text,href,action}){return <div className="c empty"><div className="empty-ico"><Icon n={icon}/></div><h3>{title}</h3><p className="sub">{text}</p>{href&&<p><a className="b g" href={href}>{action}</a></p>}</div>;}
+function Empty({icon,title,text,href,action}){return <div className="c empty"><div className="empty-ico"><Icon n={icon}/></div><p className="cardtitle">{title}</p><p className="sub">{text}</p>{href&&<p><a className="b g tap" href={href}>{action}</a></p>}</div>;}
+function SosBan(){return <div className="ban sos"><S k="sos">Call 000</S> Danger, injury or violence: call 000 first, then the Duty Manager (ext. 201).</div>}
 function Skel(){return <div className="sk-stack" aria-hidden="true"><div className="sk"/><div className="sk"/><div className="sk short"/></div>;}
 function ExPage({title,children}){return <><div className="ph"><h1>{title}</h1><span className="ex">Example</span></div><p className="ex-strip">Example screen. Sample data, not connected to real systems.</p>{children}</>;}
 class ScreenError extends React.Component{
@@ -254,7 +297,9 @@ function num(v){const n=Number(v);return Number.isFinite(n)?n:0}
 function validNum(v){return v===''||/^\d*\.?\d{0,2}$/.test(v)}
 function stamp(){return new Date().toLocaleString('en-AU',{timeZone:SYD,day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
 function logEntry(action,title,detail){return{id:'L'+Date.now()+'-'+Math.random().toString(16).slice(2,6),at:stamp(),action,title,detail}}
-const ASK_OFFLINE="The live assistant is offline. Try the Claude Project demo";
+const ASK_OFFLINE="The live assistant is offline. Try the Claude Project demo.";
+const DISC_SHORT="Demo app · fictional venue · no affiliation";
+const DISC_FULL="Fictional venue. Any resemblance to a real business of the same name is coincidental. No affiliation or endorsement.";
 
 const CL=[
 ["opening-dm","Open: Duty Manager",["! Disarm alarm. If it will not disarm or has triggered, stay outside and call the security contractor","Walk the whole venue: damage, leaks, unsecured doors","Fire exits clear, exit lights on","First-aid kit and spill kit in place","Open safe, set till floats from the float sheet","Power on POS, printers, EFTPOS; confirm online","Check bookings, function sheet, last close notes","Brief team: 86'd items, banned or caution patrons","Unlock public doors at advertised time, not before"]],
@@ -364,7 +409,7 @@ const MENU=[
 const REVIEW_TEXT='Food took about 40 minutes and the steak was overcooked. Drinks were great and the lake view is lovely. Not sure we will rush back.';
 const REVIEW_REPLY="Thanks for taking the time to tell us about your visit. We're glad the drinks and the lake view landed well, and we're sorry the meal wasn't up to the standard we want. We're passing your feedback to the team. If you'd like to talk it through, please contact the manager at manager@lakeside.example.\nThe Lakeside Hotel team";
 const ROTA_PLAN='Sam stays to close on the bar. Priya moves from the floor to the bar from 18:00. Jordan and Min stay on the floor. Alex still finishes at 18:00.';
-const SAMPLE_INVOICE={number:'INV-1842',supplier:'hunter',from:'Hunter Wholesale Liquor',date:'28 Nov 2026',lines:[
+const SAMPLE_INVOICE={number:'INV-1842',supplier:'hunter',from:'Hunter Wholesale Liquor',date:new Date().toLocaleDateString('en-AU',{timeZone:SYD,day:'numeric',month:'short',year:'numeric'}),lines:[
 {productId:'vodka',name:'House vodka 700 ml',qty:4,price:38},
 {productId:'coffee',name:'Coffee liqueur 700 ml',qty:3,price:62},
 {substitutes:'bitters',name:'House aromatic bitters 200 ml',qty:2,price:14}
@@ -443,15 +488,13 @@ function buildDraftItems(ops){
     });
     if(!lines.length)return;
     const tot=totals(lines);
-    const thr=num(ops.threshold);
-    const flagged=tot.inc>=thr;
     out.push({
       id:'draft-'+sid,type:'order',origin:'count',
       title:SUPPLIERS[sid]+' — from the count',
       source:SUPPLIERS[sid],
-      due:flagged?'Today 11:00':'Tomorrow 09:00',
-      urgency:flagged?'today':'later',
-      summary:lines.length+' line'+(lines.length===1?'':'s')+' from the stock count.'+(flagged?' Over the flag, so it stays in Waits until you decide.':' Under the flag. It still needs your OK.'),
+      due:'Today',
+      urgency:'today',
+      summary:lines.length+' line'+(lines.length===1?'':'s')+' from the stock count. It stays in Waits until you decide.',
       why:'On hand against par. Prices are the sample supplier list, ex GST. Nothing is sent to the supplier.',
       lines,...tot,status:'pending'
     });
@@ -496,7 +539,7 @@ function seedQueue(){
   ];
   const tot=totals(lines);
   return[
-    {id:'seed-cellars',type:'order',origin:'seed',title:'Lake Mac Cellars — weekend top-up',source:'Lake Mac Cellars',due:'Today 14:00',urgency:'today',summary:'A pale ale keg and a case of house shiraz for the weekend. It is over the usual flag, so it waits for you.',why:'Prepared from the weekend forecast, separate from the stock count. Sample prices, ex GST. Nothing has been sent to the supplier.',lines,...tot,status:'pending'},
+    {id:'seed-cellars',type:'order',origin:'seed',title:'Lake Mac Cellars — weekend top-up',source:'Lake Mac Cellars',due:'Today 14:00',urgency:'today',summary:'A pale ale keg and a case of house shiraz for the weekend. It waits for you.',why:'Prepared from the weekend forecast, separate from the stock count. Sample prices, ex GST. Nothing has been sent to the supplier.',lines,...tot,status:'pending'},
     {id:'seed-review',type:'review',origin:'seed',title:'Reply to a 2-star Google review',source:'Google review',due:'Today',urgency:'today',summary:'Sorry about the meal, glad the drinks and the view landed, no comp in public, and a way to reach the manager.',why:'Review, posted yesterday: "'+REVIEW_TEXT+'" — A. Guest. Document 10: the manager approves every reply before it is posted.',reply:REVIEW_REPLY,status:'pending'},
     {id:'seed-rota',type:'rota',origin:'seed',title:'Close bar has no supervisor',source:'Sample roster',due:'Today 18:00',urgency:'today',summary:'170 covers expected. From 18:00 the bar has two staff and no supervisor.',why:'Sample roster only, not a live roster system. Alex finishes at 18:00. Sam is on the bar until close. Priya is on the floor.',plan:ROTA_PLAN,status:'pending'}
   ];
@@ -526,7 +569,8 @@ function normalize(raw){
 function marginItems(ops){return marginRows(ops).filter(r=>r.below).map(marginQueueItem).filter(item=>!isMarginHidden(ops,item))}
 function pendingItems(ops){return[...ops.queue.filter(q=>q.status==='pending').map(presentRota),...marginItems(ops)]}
 function thingsLabel(n){if(n===0)return'Nothing is waiting';if(n===1)return'1 thing waits for you';return n+' things wait for you'}
-function flagged(item,threshold){return item.type==='order'&&num(item.inc)>=num(threshold)}
+function waitCount(ops){return pendingItems(ops).length}
+function flagged(item,threshold){return item.type==='order'&&num(item.inc)>num(threshold)}
 function removeLatest(log,action,title){const i=log.findIndex(e=>e.action===action&&e.title===title);if(i<0)return log;return log.filter((_,j)=>j!==i)}
 
 function useOps(){
@@ -549,7 +593,7 @@ function ApprovalCard({item,threshold,undoing,onApprove,onUndo,onDismiss,onSave}
     :(item.urgency==='now'?'Below target':'Within 5 points');
   const statusKind=item.type==='margin'&&item.urgency==='now'?'sos':item.type==='rota'&&item.urgency==='now'?'sos':'dm';
   useEffect(()=>{setEdit(false);setMenu(false)},[item.id]);
-  if(undoing)return <div className="ap undo" data-testid="undo-row"><Icon n="i-check" size={18}/> <span>Approved · </span><button type="button" className="q" onClick={onUndo}>Undo</button></div>;
+  if(undoing)return <div className="ap undo" data-testid="undo-row" role="status" aria-live="polite"><Icon n="i-check" size={18}/> <span>Approved · </span><button type="button" className="q" onClick={onUndo}>Undo</button></div>;
   function startEdit(){
     if(item.type==='order')setDraft({lines:item.lines.map(l=>({...l,qty:String(l.qty)}))});
     else if(item.type==='review')setDraft({reply:item.reply||''});
@@ -559,11 +603,11 @@ function ApprovalCard({item,threshold,undoing,onApprove,onUndo,onDismiss,onSave}
   }
   return <article className={'ap '+item.urgency} data-testid="ap-card" aria-label={item.title}>
     <p className="ap-meta"><span><Icon n={meta.icon} size={16}/> {meta.label}</span><span className="num">{item.due}</span></p>
-    <h3>{item.title}</h3>
+    <p className="cardtitle">{item.title}</p>
     <p className="ai-sum">{item.summary}</p>
-    <p>{item.origin!=='margin'&&<span className="chip ai">✦ Drafted</span>}{item.type==='margin'&&<span className="chip ai">✦ Drafted</span>}{statusChip&&<span className={'chip '+statusKind}>{statusChip}</span>}</p>
+    <p><span className="chip ai">Sample draft</span>{statusChip&&<span className={'chip '+statusKind}>{statusChip}</span>}</p>
     {over&&<p className="flagline">This order is {aud(item.inc)} incl. GST, over the {aud(num(threshold))} flag.</p>}
-    <details><summary>Why this?</summary><p className="sub">{item.why}</p>
+    <details className="why"><summary><span>Why this?</span><span className="chev"><Icon n="i-chevron" size={18}/></span></summary><p className="sub">{item.why}</p>
       {item.type==='order'&&item.lines&&item.lines.map(l=><div className="li" key={l.id}><div><div>{l.name}</div><div className="sub">{l.on!=null?('On hand '+l.on+' · par '+l.par+' · '):''}{l.qty} {l.unit} · {aud(l.price)} ex GST</div></div><b className="num">{aud(l.qty*l.price)}</b></div>)}
       {item.type==='order'&&<p className="sub">Total {aud(item.inc)} incl. GST ({aud(item.ex)} ex GST, GST {aud(item.gst)}).</p>}
       {item.type==='review'&&<p className="pre">{item.reply}</p>}
@@ -589,8 +633,7 @@ function ApprovalCard({item,threshold,undoing,onApprove,onUndo,onDismiss,onSave}
   </article>;
 }
 
-function Morning({ops}){
-  const n=pendingItems(ops).length;
+function Morning({ops,nWait}){
   const rows=countRows(ops);
   const low=rows.filter(r=>r.state==='low');
   const uncounted=rows.filter(r=>r.state==='missing');
@@ -599,77 +642,76 @@ function Morning({ops}){
   const rota=ops.queue.find(q=>q.id==='seed-rota');
   const rotaOpen=rota&&rota.status==='pending';
   const late=hourSyd()>=18;
+  const n=nWait;
   return <>
-    <div className="ban sos"><S k="sos">Call 000</S> Danger, injury or violence: call 000 first, then the Duty Manager (ext. 201).</div>
     <h1>{greet()}<span className="h1date">{todayLong()}</span></h1>
-    <a className="waitban" href="#waits" data-testid="morning-waits">
-      <span className="countpill">{n}</span>
-      <span className="txt">{thingsLabel(n)}</span>
-      <Icon n="i-chevron"/>
-    </a>
-    <div className="kpis">
-      <div className="kpi"><span className="eyebrow">Covers booked</span><b>{BRIEF.booked}</b><span className="chip dm">▼ {BRIEF.bookedPrev-BRIEF.booked} vs last Sat</span></div>
-      <div className="kpi"><span className="eyebrow">Forecast sales</span><b className="num">{aud(BRIEF.forecast)}</b><span className="chip ok">▲ {aud(BRIEF.forecast-BRIEF.forecastPrev)} vs last Sat</span></div>
-      <a className="kpi" href="#rota-gap"><span className="eyebrow">Staff on</span><b>{BRIEF.staff}</b>{rotaOpen?<span className="chip dm">▼ 1 gap</span>:<span className="chip ok">▲ Gap covered</span>}</a>
-      <a className="kpi" href="#stock" data-testid="kpi-stock"><span className="eyebrow">Stock alerts</span><b>{stockN}</b>{stockN?<span className="chip sos">▼ {stockN} short</span>:<span className="chip ok">▲ At par</span>}</a>
-    </div>
-    <p className="sub">Bookings, forecast and staff numbers are sample figures. Stock and margin counts follow what you change in this app.</p>
-    <div className="split">
-      <div>
+    <div className="home-grid">
+      <a className="waitban slot-wait" href="#waits" data-testid="morning-waits">
+        <span className="countpill" data-testid="wait-count" data-count={n}>{n}</span>
+        <span className="txt">{thingsLabel(n)}</span>
+        <Icon n="i-chevron"/>
+      </a>
+      <div className="kpis slot-kpi">
+        <div className="kpi"><span className="eyebrow">Covers booked</span><b>{BRIEF.booked}</b><span className="chip dm">▼ {BRIEF.bookedPrev-BRIEF.booked} vs Sat</span></div>
+        <div className="kpi"><span className="eyebrow">Forecast sales</span><b className="num">{aud(BRIEF.forecast)}</b><span className="chip ok">▲ ${Math.round(BRIEF.forecast-BRIEF.forecastPrev)} vs Sat</span></div>
+        <a className="kpi" href="#rota-gap"><span className="eyebrow">Staff on</span><b>{BRIEF.staff}</b>{rotaOpen?<span className="chip dm">▼ 1 gap</span>:<span className="chip ok">▲ Covered</span>}</a>
+        <a className="kpi" href="#stock" data-testid="kpi-stock"><span className="eyebrow">Stock alerts</span><b>{stockN}</b>{stockN?<span className="chip sos">▼ {stockN} short</span>:<span className="chip ok">▲ At par</span>}</a>
+      </div>
+      <div className="slot-last">
         <h2>Last night</h2>
-        <div className="c">
-          <div className="ch"><h3>Friday close</h3><span className="sub">Sample figures</span></div>
-          <div className="kpis">
-            <div className="kpi" data-testid="last-covers"><span className="eyebrow">Covers</span><b>{BRIEF.lastCovers}</b><span className="chip dm">▼ {BRIEF.prevCovers-BRIEF.lastCovers} vs the Friday before</span></div>
-            <div className="kpi" data-testid="last-takings"><span className="eyebrow">Takings</span><b className="num">{aud(BRIEF.lastTakings)}</b><span className="chip dm">▼ {aud(BRIEF.prevTakings-BRIEF.lastTakings)}</span></div>
-          </div>
-          <p className="sub">Not a live POS feed. Card and cash for this sample night are on the Stripe example.</p>
+        <div className="pair">
+          <div className="kpi" data-testid="last-covers"><span className="eyebrow">Covers</span><b>{BRIEF.lastCovers}</b><span className="chip dm">▼ {BRIEF.prevCovers-BRIEF.lastCovers} vs Fri</span></div>
+          <div className="kpi" data-testid="last-takings"><span className="eyebrow">Takings</span><b className="num">{aud(BRIEF.lastTakings)}</b><span className="chip dm">▼ ${Math.round(BRIEF.prevTakings-BRIEF.lastTakings)}</span></div>
         </div>
+        <p className="sub">Sample figures. Not a live POS feed. Card and cash are on the Stripe example.</p>
+      </div>
+      <div className="slot-today">
         <h2>Today</h2>
         <ol className="timeline">
           <li><time>08:30</time><div><b>Delivery window</b><div className="sub">Hunter Wholesale usually drops before lunch. The sample invoice is ready after you draft the count.</div></div></li>
           <li><time>10:00</time><div><b>Count sign-off</b><div className="sub">Duty Manager checks the stock count before any order is kept.</div></div></li>
           <li><time>11:30</time><div><b>Beer garden set</b><div className="sub">Mitchell birthday, 24 guests, from 18:30. Example run sheet only.</div></div></li>
-          <li><time>16:00</time><div><b>Pre-service brief</b><div className="sub">86 list, allergens (Document 17), and who is new.</div></div></li>
+          <li><time>16:00</time><div><b>Pre-service brief</b><div className="sub">86 list, the allergen sheet in this app, and who is new.</div></div></li>
           <li><time>18:00</time><div><b>Bar supervisor</b><div className="sub">{rotaOpen?(late?'The supervisor gap is due now.':'The sample roster still has no bar supervisor from 18:00.'):'The supervisor gap is marked done in Waits.'}</div></div></li>
           <li><time>21:30</time><div><b>Kitchen last orders</b><div className="sub">Pass confirms with the Duty Manager.</div></div></li>
         </ol>
       </div>
-      <div>
+      <div className="slot-stock">
         <h2 id="stock-list">Low stock</h2>
         <div className="c" data-testid="morning-stock">
           {stockN===0&&<p>Nothing is short on the latest count.</p>}
           {low.slice(0,6).map(r=><div className="li" key={r.id}><div><div>{r.name}</div><div className="sub">On hand {r.on} · par {r.par} · order {r.order} {r.unit}</div></div></div>)}
           {uncounted.slice(0,3).map(r=><div className="li" key={r.id}><div><div>{r.name}</div><div className="sub">Not counted</div></div><span className="chip dm">Not counted</span></div>)}
-          <p><a href="#stock">Open the count</a></p>
-        </div>
-        <h2>Margin alerts</h2>
-        <div className="c" data-testid="morning-margins">
-          {alerts.length===0&&<p><S k="ok">On target</S> Every listed item is on its target GP.</p>}
-          {alerts.map(a=><div className="li" key={a.id}><div><div>{a.title.replace(' is under its target GP','')}</div><div className="sub">{a.gp==null?'No sell price':a.gp+'% GP · target '+a.target+'%'}</div></div><span className={'chip '+(a.urgency==='now'?'sos':'dm')}>{a.urgency==='now'?'Below target':'Within 5 points'}</span></div>)}
-          <p><a href="#margins">Open margins</a></p>
-        </div>
-        <h2 id="rota-gap">Rota gap</h2>
-        <div className="c" data-testid="morning-rota">
-          {rotaOpen?<>
-            <p>Close bar has no supervisor from 18:00. Expected covers on the sample roster: 170.</p>
-            <p className="sub">{rota.plan}</p>
-            <p><a className="b g" href="#waits">Review the cover in Waits</a></p>
-          </>:<>
-            <p><S k="ok">Covered</S> The supervisor gap is no longer waiting.</p>
-          </>}
-        </div>
-        <h2>Examples</h2>
-        <a className="c" href="#example-events" style={{display:'block',textDecoration:'none',color:'inherit'}}>
-          <div className="ch"><h3>Mitchell birthday</h3><span className="ex">Example</span></div>
-          <p>24 guests · 18:30 · beer garden. Quote {aud(2160)} incl. GST.</p>
-        </a>
-        <div className="c">
-          <div className="ch"><h3>Lake weather</h3><span className="ex">Example</span></div>
-          <p>27°C, light north-easterly, a shower possible later. Beer garden still the plan.</p>
-          <p className="sub">Sample conditions for the demo, not a live forecast.</p>
+          <p><a className="tap" href="#stock">Open the count</a></p>
         </div>
       </div>
+    </div>
+    <p className="sub">Bookings, forecast and staff numbers are sample figures. Stock and margin counts follow what you change in this app.</p>
+    <h2>Margin alerts</h2>
+    <div className="c" data-testid="morning-margins">
+      {alerts.length===0&&<p><S k="ok">On target</S> Every listed item is on its target GP.</p>}
+      {alerts.map(a=><div className="li" key={a.id}><div><div>{a.title.replace(' is under its target GP','')}</div><div className="sub">{a.gp==null?'No sell price':a.gp+'% GP · target '+a.target+'%'}</div></div><span className={'chip '+(a.urgency==='now'?'sos':'dm')}>{a.urgency==='now'?'Below target':'Within 5 points'}</span></div>)}
+      <p><a className="tap" href="#margins">Open margins</a></p>
+    </div>
+    <h2 id="rota-gap">Rota gap</h2>
+    <div className="c" data-testid="morning-rota">
+      {rotaOpen?<>
+        <p>Close bar has no supervisor from 18:00. Expected covers on the sample roster: 170.</p>
+        <p className="sub">{rota.plan}</p>
+        <p><a className="b g" href="#waits">Review the cover in Waits</a></p>
+      </>:<>
+        <p><S k="ok">Covered</S> The supervisor gap is no longer waiting.</p>
+      </>}
+    </div>
+    <h2>Examples</h2>
+    <a className="c" href="#example-events" style={{display:'block',textDecoration:'none',color:'inherit'}}>
+      <div className="ch"><p className="cardtitle">Mitchell birthday</p><span className="ex">Example</span></div>
+      <p>24 guests · 18:30 · beer garden. Quote {aud(2160)} incl. GST.</p>
+    </a>
+    <div className="c">
+      <div className="ch"><p className="cardtitle">Lake weather</p><span className="ex">Example</span></div>
+      <p>27°C, light north-easterly, a shower possible later. Beer garden still the plan.</p>
+      <p className="sub">Sample conditions for the demo, not a live forecast.</p>
     </div>
   </>;
 }
@@ -744,19 +786,21 @@ function Waits({ops,setOps}){
   }
   return <>
     <h1>Waits</h1>
+    <p className="ex-strip">Sample figures for this demo. Nothing is sent from this screen.</p>
     <p className="sub">Assistant drafts for this demo. Approving only logs your decision on this device.</p>
-    <div className="c">
-      <label className="f" htmlFor="order-threshold">Flag orders over (AUD, incl. GST)</label>
-      <input id="order-threshold" inputMode="decimal" value={ops.threshold} onChange={e=>{if(!validNum(e.target.value))return;setOps(o=>({...o,threshold:e.target.value}))}}/>
-    </div>
     {items.length===0&&<Empty icon="i-inbox" title="Nothing waiting" text="New drafts appear here when the assistant finds something." href="#stock" action="Count stock"/>}
     {items.map(item=><ApprovalCard key={item.id} item={item} threshold={ops.threshold} undoing={undoId===item.id} onApprove={approve} onUndo={undo} onDismiss={dismiss} onSave={save}/>)}
-    <p className="sub">Nothing is sent until you approve.</p>
+    <p className="sub">Nothing is ever sent. Approving only logs a decision on this device.</p>
     <h2>Decision log</h2>
     <div data-testid="decision-log">
       {ops.log.length===0&&<p className="sub">No decisions yet. Approve, edit or dismiss a draft and it is recorded here.</p>}
       {ops.log.map(e=><div className="li" key={e.id}><div><div>{e.action[0].toUpperCase()+e.action.slice(1)} · {e.title}</div><div className="sub">{e.at} · {e.detail}</div></div></div>)}
     </div>
+    <details className="c">
+      <summary>Queue settings</summary>
+      <label className="f" htmlFor="order-threshold">Flag orders over (AUD, incl. GST)</label>
+      <input id="order-threshold" inputMode="decimal" value={ops.threshold} onChange={e=>{if(!validNum(e.target.value))return;setOps(o=>({...o,threshold:e.target.value}))}}/>
+    </details>
   </>;
 }
 
@@ -788,7 +832,8 @@ function StockFlow({route,ops,setOps}){
     <h1>Stock</h1>
     <Stepper step={step}/>
     {step===0&&<>
-      <p className="sub">Enter the count against par. One draft order is made per supplier. Sample pars and prices. The manager still sends any real order. Nothing leaves this device.</p>
+      <p className="ex-strip">Sample figures for this demo. Nothing is sent from this screen.</p>
+      <p className="sub">Enter what's on the shelf. We'll draft orders per supplier.</p>
       {AREAS.map(area=>{
         const list=rows.filter(r=>r.area===area);
         if(!list.length)return null;
@@ -801,11 +846,12 @@ function StockFlow({route,ops,setOps}){
       <Src t="Document 12"/>
     </>}
     {step===1&&<>
+      <p className="ex-strip">Sample figures for this demo. Nothing is sent from this screen.</p>
       <p className="sub">{fresh?'These drafts are in Waits. Nothing has been sent.':'Not in Waits yet. Draft the order to log it.'}{ops.draftSig&&!fresh?' Counts or prices changed since the last draft.':''}</p>
       {preview.length===0&&<Empty icon="i-clipboard" title="Nothing to order" text="Everything you counted is at or above par." href="#stock" action="Edit the count"/>}
       {preview.map(order=>{
         const over=flagged(order,ops.threshold);
-        return <article className="c" key={order.id}><div className="ch"><h3>{order.source}</h3>{over&&<span className="chip dm">Over {aud(num(ops.threshold))}</span>}</div>
+        return <article className="c" key={order.id}><div className="ch"><p className="cardtitle">{order.source}</p>{over&&<span className="chip dm">Over {aud(num(ops.threshold))}</span>}</div>
           {order.lines.map(l=><div className="li" key={l.id}><div><div>{l.name}</div><div className="sub">On hand {l.on} · par {l.par} · {l.qty} {l.unit} × {aud(l.price)}</div></div><b className="num">{aud(l.qty*l.price)}</b></div>)}
           <p>Total <b className="num">{aud(order.inc)}</b> incl. GST <span className="sub">({aud(order.ex)} ex GST)</span></p>
           {over&&<p className="flagline">Over the {aud(num(ops.threshold))} flag. It will sit in Waits until you decide.</p>}
@@ -814,6 +860,7 @@ function StockFlow({route,ops,setOps}){
       <Src t="Document 12"/>
     </>}
     {step===2&&<>
+      <p className="ex-strip">Sample figures for this demo. Nothing is sent from this screen.</p>
       <p className="sub">Sample invoice {SAMPLE_INVOICE.number} from {SAMPLE_INVOICE.from}, dated {SAMPLE_INVOICE.date}. It is not from a live supplier feed. Differences are against the Hunter Wholesale draft in Waits.</p>
       {!hunter&&<Empty icon="i-receipt" title="No drafted order yet" text="Count stock, then draft an order. The sample invoice checks against the Hunter Wholesale draft." href="#stock" action="Back to count"/>}
       {hunter&&<>
@@ -825,7 +872,7 @@ function StockFlow({route,ops,setOps}){
         <h2>Differences</h2>
         <div data-testid="invoice-diffs">
           {diffs.length===0&&<p><S k="ok">No differences</S> The invoice matches the drafted lines.</p>}
-          {diffs.map((d,i)=><div className="li mm" key={i} data-diff={d.kind}><div><b>{DIFF_LABEL[d.kind]}</b><div>{d.name}</div><div className="sub">{d.note}</div></div></div>)}
+          {diffs.map((d,i)=><div className={'diff'+(d.kind==='missing'?' missing':'')} key={i} data-diff={d.kind}><span className={'chip '+(d.kind==='missing'?'sos':'dm')}>{{short:'Short',price:'Price',substitution:'Substitution',missing:'Missing'}[d.kind]}</span><div><div>{d.name}</div><div className="sub">{d.note}</div></div></div>)}
         </div>
       </>}
     </>}
@@ -836,30 +883,49 @@ function StockFlow({route,ops,setOps}){
 function Margins({ops,setOps}){
   const rows=marginRows(ops);
   const groups=['hunter','cellars','coast','dry','kitchen'];
+  const belowN=rows.filter(r=>r.below).length;
+  const[only,setOnly]=useState(false);
+  const[open,setOpen]=useState(null);
   function setPrice(id,value){setOps(o=>({...o,prices:{...o.prices,[id]:value}}))}
   function setSell(id,value){setOps(o=>({...o,sells:{...o.sells,[id]:value}}))}
   function setTarget(id,value){setOps(o=>({...o,targets:{...o.targets,[id]:value}}))}
+  const sorted=rows.slice().sort((a,b)=>(a.below===b.below?0:(a.below?-1:1))||a.menu.name.localeCompare(b.menu.name));
+  const shown=only?sorted.filter(r=>r.below):sorted;
   return <>
     <h1>Margins</h1>
+    <p className="ex-strip">Sample figures for this demo. Nothing is sent from this screen.</p>
     <p className="sub">Sample supplier prices, ex GST, plus house specs. Not a live invoice feed. Change a price and every GP recalculates. Anything under its target also waits in Waits and on Today.</p>
-    {rows.map(r=>{
+    <button type="button" className={'chipbtn'+(only?' on':'')} aria-pressed={only?'true':'false'} onClick={()=>setOnly(v=>!v)}>Below target ({belowN})</button>
+    <div className="c">
+    {shown.map(r=>{
       const pct=r.gp==null?0:Math.max(0,Math.min(100,r.gp));
       const tick=Math.max(0,Math.min(100,r.target));
-      return <article className="c" key={r.menu.id} id={'item-'+r.menu.id}>
-        <div className="ch"><h3>{r.menu.name}</h3><span className="sub">{r.menu.kind}</span></div>
-        <div className="grid">
-          <div><span className="eyebrow">Cost per serve</span><p className="num"><b>{aud(r.cost)}</b> <span className="sub">ex GST</span></p></div>
-          <div><label className="f" htmlFor={'sell-'+r.menu.id}>Sell price incl. GST</label><input id={'sell-'+r.menu.id} inputMode="decimal" value={ops.sells[r.menu.id]} onChange={e=>{if(validNum(e.target.value))setSell(r.menu.id,e.target.value)}}/></div>
-        </div>
-        <label className="f" htmlFor={'tgt-'+r.menu.id}>Target GP%</label>
-        <input id={'tgt-'+r.menu.id} inputMode="decimal" value={ops.targets[r.menu.id]} onChange={e=>{if(validNum(e.target.value))setTarget(r.menu.id,e.target.value)}}/>
-        <p className={'gpnum '+r.band} data-testid={'gp-'+r.menu.id}>{r.gp==null?'—':Math.round(r.gp)+'%'}</p>
-        <div className="gpbar" role="img" aria-label={'GP '+(r.gp==null?'unknown':Math.round(r.gp)+' percent')+', target '+r.target+' percent'}><i className={r.band} style={{width:pct+'%'}}/><b style={{left:tick+'%'}}/></div>
-        <p className="formula">(Sell ex GST − cost) ÷ sell ex GST · ({aud(r.ex)} − {aud(r.cost)}) ÷ {aud(r.ex)}</p>
-        {r.suggest!=null&&<p><span className="chip ai">✦ {aud(r.suggest)} hits {r.target}%</span>{r.below&&<span className={'chip '+(r.band==='sos'?'sos':'dm')}>{r.band==='sos'?'Below target':'Within 5 points'}</span>}</p>}
-        <details><summary>Cost build</summary>{r.lines.map(l=><div className="li" key={l.id}><div><div>{l.name}</div><div className="sub">{l.qty}{l.measure==='ml'?' ml':' ×'}</div></div><span className="num">{aud(l.line)}</span></div>)}</details>
-      </article>;
+      const on=open===r.menu.id;
+      const band=r.band==='ok'?'ok':r.band==='dm'?'dm':'sos';
+      return <div key={r.menu.id} id={'item-'+r.menu.id}>
+        <button type="button" className="mrow" aria-expanded={on?'true':'false'} onClick={()=>setOpen(on?null:r.menu.id)}>
+          <span className="lab">{r.menu.name}</span>
+          <span className={'chip '+band} data-testid={'gp-'+r.menu.id}>{r.gp==null?'—':Math.round(r.gp)+'%'}</span>
+          <span className="num sub">{aud(r.cost)}</span>
+          <span className="num">{aud(r.sell)}</span>
+        </button>
+        {on&&<div className="medit">
+          <div className="grid">
+            <div><span className="eyebrow">Cost per serve</span><p className="num"><b>{aud(r.cost)}</b> <span className="sub">ex GST</span></p></div>
+            <div><label className="f" htmlFor={'sell-'+r.menu.id}>Sell price incl. GST</label><input id={'sell-'+r.menu.id} inputMode="decimal" value={ops.sells[r.menu.id]} onChange={e=>{if(validNum(e.target.value))setSell(r.menu.id,e.target.value)}}/></div>
+          </div>
+          <label className="f" htmlFor={'tgt-'+r.menu.id}>Target GP%</label>
+          <input id={'tgt-'+r.menu.id} inputMode="decimal" value={ops.targets[r.menu.id]} onChange={e=>{if(validNum(e.target.value))setTarget(r.menu.id,e.target.value)}}/>
+          <p className={'gpnum '+r.band}>{r.gp==null?'—':Math.round(r.gp)+'%'}</p>
+          <div className="gpbar" role="img" aria-label={'GP '+(r.gp==null?'unknown':Math.round(r.gp)+' percent')+', target '+r.target+' percent'}><i className={r.band} style={{width:pct+'%'}}/><b style={{left:tick+'%'}}/></div>
+          <p className="formula">(Sell ex GST − cost) ÷ sell ex GST · ({aud(r.ex)} − {aud(r.cost)}) ÷ {aud(r.ex)}</p>
+          {r.suggest!=null&&<p><span className="chip ai">✦ {aud(r.suggest)} hits {r.target}%</span>{r.below&&<span className={'chip '+band}>{r.band==='sos'?'Below target':'Within 5 points'}</span>}</p>}
+          <h2>Cost build</h2>
+          {r.lines.map(l=><div className="li" key={l.id}><div><div>{l.name}</div><div className="sub">{l.qty}{l.measure==='ml'?' ml':' ×'}</div></div><span className="num">{aud(l.line)}</span></div>)}
+        </div>}
+      </div>;
     })}
+    </div>
     <h2>Supplier prices</h2>
     <p className="sub">Ex GST per pack or each. Editing these changes cost per serve straight away.</p>
     {groups.map(sid=><section key={sid}><h2>{SUPPLIERS[sid]}</h2><div className="c">{PRODUCTS.filter(p=>p.supplier===sid).map(p=><div className="li" key={p.id}><div className="grow"><div>{p.name}</div><div className="sub">{p.unit} · ex GST</div></div><div className="qty"><label className="sr" htmlFor={'price-'+p.id}>{p.name} price ex GST</label><input id={'price-'+p.id} inputMode="decimal" value={ops.prices[p.id]} onChange={e=>{if(validNum(e.target.value))setPrice(p.id,e.target.value)}}/></div></div>)}</div></section>)}
@@ -890,7 +956,7 @@ function More({ops,setOps,th,setTh}){
 function EventsEx(){
   return <ExPage title="Events quote">
     <div className="c">
-      <div className="ch"><h3>Mitchell 40th</h3><span className="sub">Beer garden</span></div>
+      <div className="ch"><p className="cardtitle">Mitchell 40th</p><span className="sub">Beer garden</span></div>
       <p>24 guests · Saturday from 18:30 · they bring the cake. No confetti. Music stays under the house cap. RSA still applies.</p>
       <div className="li"><div><div>Set menu</div><div className="sub">$62.00 incl. GST × 24</div></div><b className="num">{aud(62*24)}</b></div>
       <div className="li"><div><div>Drinks package</div><div className="sub">Beer, wine and soft drink. $28.00 incl. GST × 24. No spirits.</div></div><b className="num">{aud(28*24)}</b></div>
@@ -900,7 +966,7 @@ function EventsEx(){
     <ol className="timeline">
       <li><time>16:00</time><div><b>Set the garden</b><div className="sub">Tables for 24, cake table, one spare for coats. Duty Manager walks it.</div></div></li>
       <li><time>17:30</time><div><b>Arrival drinks</b><div className="sub">Package pours only. Jigger still used.</div></div></li>
-      <li><time>18:30</time><div><b>Seated</b><div className="sub">Allergies to the pass before the first plate. Document 17 if they ask.</div></div></li>
+      <li><time>18:30</time><div><b>Seated</b><div className="sub">Allergies to the pass before the first plate. The allergen sheet is in this app.</div></div></li>
       <li><time>19:00</time><div><b>Mains away</b><div className="sub">Kitchen ext. 202 confirms the pass is clear.</div></div></li>
       <li><time>20:30</time><div><b>Cake</b><div className="sub">Their cake. We plate. No sparkler unless the Duty Manager has already said yes.</div></div></li>
       <li><time>21:30</time><div><b>Bar tab</b><div className="sub">Package ends. Anything extra is a normal tab.</div></div></li>
@@ -988,60 +1054,73 @@ function plainAnswer(text){
 }
 async function askLive(question,history){
   if(!ASK_URL)return{ok:false,offline:true,error:ASK_OFFLINE};
+  const ctrl=typeof AbortController==='function'?new AbortController():null;
+  const timer=ctrl?setTimeout(()=>ctrl.abort(),22000):0;
   try{
-    const r=await fetch(String(ASK_URL).replace(/\/$/,'')+'/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({question:String(question).slice(0,500),history:history||[]})});
+    const r=await fetch(String(ASK_URL).replace(/\/$/,'')+'/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({question:String(question).slice(0,500),history:history||[]}),signal:ctrl?ctrl.signal:undefined});
     const data=await r.json().catch(()=>({}));
     if(!r.ok){
       const error=data.error||ASK_OFFLINE;
       return{ok:false,offline:r.status>=500||!data.error,error,status:r.status};
     }
     const cleaned=plainAnswer(data.answer);
-    if(!cleaned.answer)return{ok:false,offline:true,error:ASK_OFFLINE};
+    if(!cleaned.answer)return{ok:false,offline:true,error:ASK_OFFLINE,status:502};
     const sources=(data.sources&&data.sources.length)?data.sources:(cleaned.sources||[]);
     return{ok:true,answer:cleaned.answer,sources};
   }catch(e){return{ok:false,offline:true,error:ASK_OFFLINE}}
+  finally{if(timer)clearTimeout(timer)}
 }
 function reviewQuestion(text){
   return 'Write only the public Google review reply, as the answer text. Follow Document 10. No comp, refund or voucher. No staff names. No template notes. Sign off as The Lakeside Hotel team. Review: "'+text+'"';
 }
+const REVIEW_KEY='lk_review_session';
+function loadReviewCache(){try{const x=JSON.parse(sessionStorage.getItem(REVIEW_KEY)||'null');if(x&&Array.isArray(x.live)&&x.live.length===REVIEW_SAMPLES.length)return x}catch(e){}return null}
+function saveReviewCache(live){try{sessionStorage.setItem(REVIEW_KEY,JSON.stringify({live}))}catch(e){}}
+function usableReply(text){
+  const t=String(text||'').trim();
+  if(!t||t.startsWith('{'))return'';
+  if(!/The Lakeside Hotel team/.test(t))return'';
+  if(/\b(comp|comps|refund|refunds|voucher|vouchers|discount)\b/i.test(t))return'';
+  return t;
+}
 function ReviewsEx(){
-  const[live,setLive]=useState(()=>REVIEW_SAMPLES.map(()=>null));
-  const[phase,setPhase]=useState(ASK_URL?'loading':'example');
-  const[note,setNote]=useState(ASK_URL?'':'Example output. '+ASK_OFFLINE);
-  useEffect(()=>{
-    if(!ASK_URL){setPhase('example');setNote('Example output. '+ASK_OFFLINE);return}
-    let cancel=false;
-    (async()=>{
-      const next=REVIEW_SAMPLES.map(()=>null);
-      let any=false, all=true, offline=false, err='';
+  const cached=loadReviewCache();
+  const[live,setLive]=useState(()=>cached?cached.live:REVIEW_SAMPLES.map(()=>null));
+  const[tried,setTried]=useState(!!cached);
+  const[busy,setBusy]=useState(false);
+  const any=live.some(Boolean);
+  const all=live.every(Boolean);
+  const phase=busy?'loading':any?'live':'example';
+  const note=!tried?'Showing example replies.':all?'':any?'The assistant could not draft every reply just now.':'The assistant could not draft a reply just now.';
+  const tone=!tried||all?'neutral':'err';
+  async function draft(){
+    if(busy||tried)return;
+    setBusy(true);
+    const next=REVIEW_SAMPLES.map(()=>null);
+    if(ASK_URL){
       for(let i=0;i<REVIEW_SAMPLES.length;i++){
-        let res=await askLive(reviewQuestion(REVIEW_SAMPLES[i].text));
-        if(!res.ok&&(res.offline||res.status>=500))res=await askLive(reviewQuestion(REVIEW_SAMPLES[i].text));
-        if(cancel)return;
-        const text=res.ok?String(res.answer||'').trim():'';
-        if(text&&!text.startsWith('{')&&/The Lakeside Hotel team/.test(text)){next[i]=text;any=true}
-        else{all=false;if(res.offline)offline=true;err=res.error||err}
+        const res=await askLive(reviewQuestion(REVIEW_SAMPLES[i].text));
+        next[i]=res.ok?usableReply(res.answer):'';
         setLive(next.slice());
       }
-      if(cancel)return;
-      if(all){setPhase('live');setNote('')}
-      else if(any){setPhase('live');setNote('Example output for the reviews the assistant could not draft. '+((offline&&err===ASK_OFFLINE)?ASK_OFFLINE:(err||ASK_OFFLINE)))}
-      else{setPhase('example');setNote('Example output. '+(offline?ASK_OFFLINE:(err||ASK_OFFLINE)))}
-    })();
-    return()=>{cancel=true};
-  },[]);
+    }
+    saveReviewCache(next);
+    setLive(next.slice());
+    setTried(true);
+    setBusy(false);
+  }
   return <ExPage title="Review replies">
-    {phase!=='loading'&&<div data-testid="review-ready" data-mode={phase}/>}
+    <div data-testid="review-ready" data-mode={phase}/>
     <p className="sub">Sample reviews, not a live Google feed. Replies use the venue voice in Document 10. The manager still approves every reply. Nothing here is posted.</p>
-    {note&&<div className="ban dm" role="status" data-testid="review-note">{note}</div>}
+    {note&&<div className={tone==='err'?'ban dm':'note'} role="status" data-testid="review-note">{note}</div>}
     {REVIEW_SAMPLES.map((rv,i)=><article className="c" key={rv.name}>
-      <div className="ch"><h3>{rv.name}</h3>{rv.flag&&<span className="chip dm">Flag for the manager</span>}</div>
+      <div className="ch"><p className="cardtitle">{rv.name}</p>{rv.flag&&<span className="chip dm">Flag for the manager</span>}</div>
       <p>{rv.text}</p>
       <p className="sub">Draft reply</p>
-      {phase==='loading'&&!live[i]?<Skel/>:<p className="pre" data-testid="review-reply" data-source={live[i]?'live':'example'}>{live[i]||rv.reply}</p>}
-      {live[i]?<p><span className="chip ai">✦ Drafted</span></p>:phase!=='loading'&&<p className="sub">Example reply</p>}
+      {busy&&!live[i]?<Skel/>:<p className="pre" data-testid="review-reply" data-source={live[i]?'live':'example'}>{live[i]||rv.reply}</p>}
+      {live[i]?<p><span className="chip ai">✦ Drafted</span></p>:<p className="sub">Example reply</p>}
     </article>)}
-    {phase==='loading'&&<p className="sub">Drafting replies with the assistant…</p>}
+    <button type="button" className="full" onClick={draft} disabled={busy||tried}>{busy?'Drafting…':tried?'Drafted this session':'Draft with assistant'}</button>
   </ExPage>;
 }
 function BookingsEx(){
@@ -1057,7 +1136,7 @@ function BookingsEx(){
   ];
   const total=rows.reduce((s,r)=>s+Number(r[2]),0);
   return <ExPage title="Bookings">
-    <div className="c"><div className="ch"><h3>Sample book</h3><span className="num">{total} covers</span></div>
+    <div className="c"><div className="ch"><p className="cardtitle">Sample book</p><span className="num">{total} covers</span></div>
       <p className="sub">Same 92 covers as Today. Not connected to a booking system.</p>
       {rows.map(r=><div className="li" key={r[0]+r[1]}><div><div>{r[1]}</div><div className="sub">{r[0]} · {r[3]}</div></div><b className="num">{r[2]}</b></div>)}
     </div>
@@ -1079,7 +1158,7 @@ function XeroEx(){
   const rows=[['Food sales',18940],['Beverage sales',27110],['Other',2210],['Takings',48260],['Wages',14390],['Supplier bills due',6420],['GST in the takings (sample)',4387]];
   return <ExPage title="Xero">
     <div className="c">
-      <div className="ch"><h3>Week snapshot</h3><span className="sub">Sample export</span></div>
+      <div className="ch"><p className="cardtitle">Week snapshot</p><span className="sub">Sample export</span></div>
       {rows.map(([n,v])=><div className="li" key={n}><div>{n}</div><b className="num">{aud(v)}</b></div>)}
       <p className="sub">Wages are about 29.8% of takings in this sample. Not connected to Xero. Do not treat the figures as filed accounts.</p>
     </div>
@@ -1088,7 +1167,7 @@ function XeroEx(){
 function StripeEx(){
   return <ExPage title="Stripe">
     <div className="c">
-      <div className="ch"><h3>Friday tenders</h3><span className="sub">Matches last night</span></div>
+      <div className="ch"><p className="cardtitle">Friday tenders</p><span className="sub">Matches last night</span></div>
       <div className="li"><div>Card</div><b className="num">{aud(6140)}</b></div>
       <div className="li"><div>Cash</div><b className="num">{aud(980)}</b></div>
       <div className="li"><div>Other</div><b className="num">{aud(300)}</b></div>
@@ -1098,8 +1177,8 @@ function StripeEx(){
   </ExPage>;
 }
 
-function CLs(){const[c,setC]=useLS('lk_c',{});return <><h1>Checklists</h1>{CL.map(([id,t,s])=>{const k=Object.values(c[id]||{}).filter(Boolean).length;return <a key={id} href={'#'+id} className="c" style={{display:'block',color:'inherit',textDecoration:'none'}}><div className="ch"><h3>{t}</h3><Icon n="i-chevron" size={18}/></div><Bar k={k} n={s.length}/></a>})}<button type="button" className="g full" onClick={()=>confirm('Reset all checklists for the next shift?')&&setC({})}>Reset for next shift</button><Src t="Document 01, sections 5 to 14"/></>}
-function CList({id}){const[c,setC]=useLS('lk_c',{});const l=CL.find(x=>x[0]==id);if(!l)return <h1>Checklist</h1>;const d=c[id]||{},k=Object.values(d).filter(Boolean).length;return <><p className="back"><a href="#checklists"><Icon n="i-chevron-left" size={18}/> All checklists</a></p><h1>{l[1]}</h1><Bar k={k} n={l[2].length}/><div className="c">{l[2].map((t,i)=><label key={i} className={'row'+(d[i]?' done':'')}><input type="checkbox" checked={!!d[i]} onChange={()=>setC({...c,[id]:{...d,[i]:!d[i]}})}/><span><Step t={t}/></span></label>)}</div><button type="button" className="g full" onClick={()=>confirm('Reset this checklist?')&&setC({...c,[id]:{}})}>Reset this list</button><Src t="Document 01"/></>}
+function CLs(){const[c,setC]=useLS('lk_c',{});return <><h1>Checklists</h1><SosBan/>{CL.map(([id,t,s])=>{const k=Object.values(c[id]||{}).filter(Boolean).length;return <a key={id} href={'#'+id} className="c" style={{display:'block',color:'inherit',textDecoration:'none'}}><div className="ch"><p className="cardtitle">{t}</p><Icon n="i-chevron" size={18}/></div><Bar k={k} n={s.length}/></a>})}<button type="button" className="g full" onClick={()=>confirm('Reset all checklists for the next shift?')&&setC({})}>Reset for next shift</button><Src t="Document 01, sections 5 to 14"/></>}
+function CList({id}){const[c,setC]=useLS('lk_c',{});const l=CL.find(x=>x[0]==id);if(!l)return <h1>Checklist</h1>;const d=c[id]||{},k=Object.values(d).filter(Boolean).length;return <><p className="back"><a className="tap" href="#checklists"><Icon n="i-chevron-left" size={18}/> All checklists</a></p><h1>{l[1]}</h1><SosBan/><Bar k={k} n={l[2].length}/><div className="c">{l[2].map((t,i)=><label key={i} className={'row'+(d[i]?' done':'')}><input type="checkbox" checked={!!d[i]} onChange={()=>setC({...c,[id]:{...d,[i]:!d[i]}})}/><span><Step t={t}/></span></label>)}</div><button type="button" className="g full" onClick={()=>confirm('Reset this checklist?')&&setC({...c,[id]:{}})}>Reset this list</button><Src t="Document 01"/></>}
 function Fixes(){return <><h1>Fix It</h1>{Object.entries(FX).map(([id,f])=><a key={id} href={'#'+id} className="linkrow"><Icon n="i-wrench"/><span className="lab">{f[0]}</span><Icon n="i-chevron" size={18}/></a>)}<Src t="Document 04"/></>}
 function FixD({id}){const f=FX[id];if(!f)return <h1>Fix It</h1>;return <><p className="back"><a href="#fixit"><Icon n="i-chevron-left" size={18}/> Fix It</a></p><h1>{f[0]}</h1><div className="c"><ol style={{paddingLeft:22,margin:0}}>{f[1].map((t,i)=><li key={i} style={{margin:'8px 0'}}><Step t={t}/></li>)}</ol></div><div className="ban dm"><S k="dm">Duty Manager</S> Get the Duty Manager (ext. 201) now if: {f[2]}.</div><Src t="Document 04"/></>}
 function Cocktails(){return <><h1>Cocktails</h1><div className="ban dm"><S k="dm">RSA</S> Measure every pour with a jigger. Do not serve anyone you believe is intoxicated or without acceptable ID. Get the Duty Manager (Document 02).</div>{CO.map(c=><details className="c" key={c[0]}><summary>{c[0]}</summary><p><b>Glass:</b> {c[1]}<br/><b>Ice:</b> {c[2]}</p><p><b>Method:</b></p><ol style={{paddingLeft:22,margin:'0 0 8px'}}>{c[3].map((s,i)=><li key={i}>{s}</li>)}</ol><p><b>Specs:</b> {c[4]}<br/><b>Garnish:</b> {c[5]}</p></details>)}<Src t="Document 03"/></>}
@@ -1110,7 +1189,7 @@ function Doc({id,title,groups,sos,sum}){
  const save=()=>{setLg([{at:new Date().toLocaleString('en-AU'),s:sum(d),ok:false},...lg]);setD({});setSt(0);setPv(false)};
  const restart=()=>{setSt(0);setPv(false)};
  if(!g)return <><h1>{title}</h1><div className="c"><p>Something went wrong. Go home</p><p><a className="b full" href="#home">Go home</a></p></div></>;
- if(pv)return <div className="pv"><div className="wm" aria-hidden="true"><span>Draft – Duty Manager to sign</span></div><p className="disc">Demonstration app for a fictional venue. The Lakeside Hotel is not a real hotel.</p><h1>{title}</h1><p><b>Draft – Duty Manager to review and sign before this is filed.</b></p><table><tbody>{F.map(f=><tr key={f[0]}><th>{f[1]}</th><td>{f[2]=='y'&&d[f[0]]?d[f[0]]:v(f[0])}</td></tr>)}</tbody></table><p>Duty Manager: ______________ Signature: ______________ Date/time: ________</p><div className="np"><button type="button" onClick={()=>window.print()}>Print</button> <button type="button" className="g" onClick={()=>setPv(false)}>Edit</button> <button type="button" className="g" onClick={save}>Save to log</button></div></div>;
+ if(pv)return <div className="pv"><div className="wm" aria-hidden="true"><span>Draft – Duty Manager to sign</span></div><p className="disc">{DISC_FULL}</p><h1>{title}</h1><p><b>Draft – Duty Manager to review and sign before this is filed.</b></p><table><tbody>{F.map(f=><tr key={f[0]}><th>{f[1]}</th><td>{f[2]=='y'&&d[f[0]]?d[f[0]]:v(f[0])}</td></tr>)}</tbody></table><p>Duty Manager: ______________ Signature: ______________ Date/time: ________</p><div className="np"><button type="button" onClick={()=>window.print()}>Print</button> <button type="button" className="g" onClick={()=>setPv(false)}>Edit</button> <button type="button" className="g" onClick={save}>Save to log</button></div></div>;
  return <><h1>{title}</h1>{sos&&<div className="ban sos"><S k="sos">Call 000</S> If anyone is hurt or in danger, call 000 first, then get the Duty Manager (ext. 201). Do the report later.</div>}
  {groups.length>1&&<p>Step {stSafe+1} of {n}: <b>{g[0]}</b></p>}
  <div className="c">{g[1].map(([k,l,t])=><div key={k}><label className="f" htmlFor={id+k}>{l}</label>{t=='a'?<textarea id={id+k} placeholder="not provided" value={d[k]||''} onChange={e=>setD({...d,[k]:e.target.value})}/>:t=='y'?<select id={id+k} value={d[k]||''} onChange={e=>setD({...d,[k]:e.target.value})}><option value="">not provided</option><option>Yes</option><option>No</option></select>:<input id={id+k} placeholder="not provided" value={d[k]||''} onChange={e=>setD({...d,[k]:e.target.value})}/>}</div>)}</div>
@@ -1143,8 +1222,8 @@ function Gaps(){const[g,setG]=useLS('lk_gap',[]),[f,setF]=useState({date:today()
  <p><button type="button" disabled={!g.length} onClick={()=>csv('gap-log.csv',[['Date','Question','Who asked','Area','Suggested fix','Owner','Status'],...g.map(e=>[e.date,e.q,e.who||'not provided',e.area,e.fix,e.owner||'not provided',e.st])])}>Export CSV</button></p><Src t="Document 08"/></>}
 function Promos(){return <><h1>Screen promos</h1><div className="ban dm"><S k="dm">Manager</S> Manager approves every clip before it goes on a screen. Price not set. No "drink fast", quantity wording, or anything aimed at minors.</div>{CO.map(c=><details className="c" key={c[0]}><summary>{c[0]}</summary><p><b>Script (15 sec)</b><br/>0–3s Hook: {c[6]}.<br/>3–7s: {c[0]}, in a {c[8]}.<br/>7–12s: {c[7]}.<br/>12–15s: Price not set. Ask at the bar.</p><p><b>Captions (6 words max)</b><br/>1. {c[6]}<br/>2. {c[0]}<br/>3. {c[7]}<br/>4. Price not set · Ask at the bar<br/>Also one frame: responsible-service line not set</p><p><b>Image prompt</b><br/>A {c[8]} of {c[0]} with {c[2]} and {c[5]} on a bar top in warm evening light at a lakeside hotel. House colours not set. No people. No text. 15 seconds, slow camera move.</p></details>)}<p>Manager to approve before it goes on a screen.</p><Src t="Document 15, with specs from Document 03"/></>}
 const QR=[["home","Today","Office"],["waits","Waits","Office"],["stock","Stock count","Cellar"],["margins","Margins","Office"],["opening-bar","Opening: bar","Bar"],["closing-bar","Closing: bar","Bar"],["cocktails","Cocktail specs","Back bar"],["eftpos","EFTPOS fault","Till area"],["pos","POS fault","Till area"],["printer","Printer fault","Till area"],["kitchen-printer","Kitchen printer fault","Kitchen pass"],["opening-kitchen","Kitchen open","Kitchen pass"],["closing-kitchen","Kitchen close","Kitchen pass"],["opening-gaming","Gaming open","Gaming station (staff side)"],["closing-gaming","Gaming close","Gaming station (staff side)"],["incident","Incident draft","Office"],["handover","Handover","Office"],["gaps","Gap log","Office"],["quiz","Quiz and sign-off","Staff room"]];
-function QRs(){const b=location.href.split('#')[0];return <><h1>Quick access</h1><p>Print these links as QR codes. They open staff screens only: never put them where guests can reach them, and never put codes or passwords on them. Test monthly.</p>{QR.map(([h,l,w])=><div className="c" key={h}><b>{l}</b> <small>({w})</small><br/><code style={{wordBreak:'break-all'}}>{b+'#'+h}</code><br/><a href={'#'+h}>Open</a> <button type="button" className="g" onClick={()=>navigator.clipboard&&navigator.clipboard.writeText(b+'#'+h)}>Copy link</button></div>)}<div className="ban sos"><S k="sos">Call 000</S> Emergency: call 000 first. Do not scan or type first.</div><Src t="Document 16"/></>}
-const ASK_TIPS=[["EFTPOS won't connect","The EFTPOS terminal won't connect. What do I check?"],["Refusal process","Someone has been refused service and won't leave. What is the process?"],["Espresso Martini spec","What is the house spec for an Espresso Martini?"],["Allergens on fish and chips","A guest asks what allergens are in the fish and chips. What do I do?"],["Close checklist for a new starter","Write tonight's close checklist for a new starter on the bar."]];
+function QRs(){const b=location.href.split('#')[0];return <><h1>Quick access</h1><p>Print these links as QR codes. They open staff screens only: never put them where guests can reach them, and never put codes or passwords on them. Test monthly.</p>{QR.map(([h,l,w])=><div className="c" key={h}><b>{l}</b> <small>({w})</small><br/><code style={{wordBreak:'break-all'}}>{b+'#'+h}</code><br/><a className="tap" href={'#'+h}>Open</a> <button type="button" className="g" onClick={()=>navigator.clipboard&&navigator.clipboard.writeText(b+'#'+h)}>Copy link</button></div>)}<div className="ban sos"><S k="sos">Call 000</S> Emergency: call 000 first. Do not scan or type first.</div><Src t="Document 16"/></>}
+const ASK_TIPS=[["EFTPOS won't connect","The EFTPOS terminal won't connect. What do I check?"],["Refusal process","Someone has been refused service and won't leave. What is the process?"],["Espresso Martini spec","What is the house spec for an Espresso Martini?"],["Allergy question","A guest names an allergy. What do I do before the order is made?"],["Close checklist for a new starter","Write tonight's close checklist for a new starter on the bar."]];
 function Ask(){
  const[q,setQ]=useState(''),[msgs,setMsgs]=useState([]),[busy,setBusy]=useState(false),[note,setNote]=useState(ASK_URL?'':ASK_OFFLINE);
  const send=async(text)=>{
@@ -1155,14 +1234,12 @@ function Ask(){
   const next=[...msgs,{role:'user',content:question}];
   setMsgs(next);setQ('');setBusy(true);setNote('');
   const res=await askLive(question,history);
-  if(!res.ok){
-    if(res.offline)setNote(res.error||ASK_OFFLINE);
-    else setMsgs([...next,{role:'assistant',content:res.error||ASK_OFFLINE,sources:[]}]);
-  }else setMsgs([...next,{role:'assistant',content:res.answer,sources:res.sources||[]}]);
+  if(!res.ok)setNote(res.error||ASK_OFFLINE);
+  else setMsgs([...next,{role:'assistant',content:res.answer,sources:res.sources||[]}]);
   setBusy(false);
  };
  return <><h1>Ask the assistant</h1>
-  <p className="ask-note">Live AI demo: answers come only from the Lakeside documents, including the allergen list. Fictional venue.</p>
+  <p className="ask-note">Live AI demo. Answers come from the documents on the deployed assistant. The allergen sheet in this app may not be on that assistant yet.</p>
   {note&&<div className="ban dm" role="status" data-testid="ask-offline">{note}</div>}
   <form className="c" aria-busy={busy?'true':'false'} onSubmit={e=>{e.preventDefault();send();}}>
    <label className="f" htmlFor="ask-q">Question</label>
@@ -1170,21 +1247,21 @@ function Ask(){
    <small id="ask-hint">{q.length}/500</small>
    <p><button className="full" type="submit" disabled={busy||!q.trim()}>{busy?'Asking…':'Ask'}</button></p>
   </form>
-  {msgs.length===0&&<div className="ask-sug">{ASK_TIPS.map(([l,v])=><button key={l} className="g full" style={{justifyContent:'flex-start',textAlign:'left'}} type="button" onClick={()=>send(v)} disabled={busy}>{l}</button>)}</div>}
+  {msgs.length===0&&<div className="ask-sug">{ASK_TIPS.map(([l,v])=><button key={l} type="button" onClick={()=>send(v)} disabled={busy}>{l}</button>)}</div>}
   <div className="ask-thread" id="ask-answer-live" aria-live="polite" aria-atomic="false">
    {msgs.map((m,i)=><div key={i} className={'ask-bubble '+m.role}><div className="pre">{m.content}</div>{!!(m.sources&&m.sources.length)&&<div className="ask-srcs">{m.sources.map(s=><span className="chip" key={s}>{s}</span>)}</div>}</div>)}
    {busy&&<Skel/>}
    {busy&&<p className="sub">Asking the assistant…</p>}
   </div>
-  <Src t="Documents 00–17, via the Ask Worker when ASK_URL is set"/></>;
+  <Src t="Deployed assistant documents. The allergen sheet in this app is Document 17 and may not be deployed yet."/></>;
 }
-function Help({th,setTh}){return <><h1>Help and language</h1><div className="ban sos"><S k="sos">Call 000</S> Fire, medical emergency or violence: call 000, then get the Duty Manager.</div><div className="c"><h3>Other languages</h3><p>Staff can ask the Claude Project in their own language. It replies in that language with the English steps alongside. RSA, safety and legal wording stays in English as the official version. Always confirm with the Duty Manager (ext. 201).</p><small>Source: <a href="docs/14-Multilingual-Staff-Answers.md">Document 14</a></small></div><div className="c"><h3>Allergens</h3><p>Document 17 is a sample matrix for the fictional menu. If a guest names an allergy, stop, tell the kitchen (ext. 202) and the Duty Manager, and do not guess.</p><small>Source: <a href="docs/17-Allergen-List.md">Document 17</a></small></div><div className="c"><h3>Contacts</h3><p>Duty Manager ext. 201 · Kitchen ext. 202 · Gaming ext. 203</p></div><button type="button" className="full" onClick={()=>setTh(th=='dark'?'light':'dark')}>Switch to {th=='dark'?'light':'dark'} mode</button><p><small>This app supports the venue documents; it does not replace them. Not legal advice. Nothing in Waits, Stock or Margins is sent to a supplier, a guest or a bank.</small></p></>}
+function Help({th,setTh}){return <><h1>Help and language</h1><div className="ban sos"><S k="sos">Call 000</S> Fire, medical emergency or violence: call 000, then get the Duty Manager.</div><div className="c"><h2>This demo</h2><p>{DISC_FULL}</p></div><div className="c"><h2>Other languages</h2><p>Staff can ask the Claude Project in their own language. It replies in that language with the English steps alongside. RSA, safety and legal wording stays in English as the official version. Always confirm with the Duty Manager (ext. 201).</p><small>Source: <a className="tap" href="docs/14-Multilingual-Staff-Answers.md">Document 14</a></small></div><div className="c"><h2>Allergens</h2><p>Document 17 is a sample matrix in this app. The live assistant may not have that sheet yet. If a guest names an allergy, stop, tell the kitchen (ext. 202) and the Duty Manager, and do not guess.</p><small>Source: <a className="tap" href="docs/17-Allergen-List.md">Document 17</a></small></div><div className="c"><h2>Contacts</h2><p>Duty Manager ext. 201 · Kitchen ext. 202 · Gaming ext. 203</p></div><button type="button" className="full" onClick={()=>setTh(th=='dark'?'light':'dark')}>Switch to {th=='dark'?'light':'dark'} mode</button><p><small>This app supports the venue documents; it does not replace them. Not legal advice. Nothing in Waits, Stock or Margins is sent to a supplier, a guest or a bank.</small></p></>}
 
 const rt=()=>decodeURIComponent(location.hash.slice(1))||'home';
 function App(){
- const[r,setR]=useState(rt),[th,setTh]=useLS('lk_theme','dark'),[qz,setQz]=useState(Q0),[tick,setTick]=useState(0),[quizBack,setQuizBack]=useState('more'),[online,setOnline]=useState(typeof navigator==='undefined'?true:navigator.onLine);
+ const[r,setR]=useState(rt),[th,setTh]=useLS('lk_theme','dark'),[qz,setQz]=useState(Q0),[tick,setTick]=useState(0),[quizBack,setQuizBack]=useState('more'),[online,setOnline]=useState(typeof navigator==='undefined'?true:navigator.onLine),[em,setEm]=useState(false);
  const[ops,setOps]=useOps();
- const nWait=pendingItems(ops).length;
+ const nWait=waitCount(ops);
  useEffect(()=>{
   const f=()=>{
     const n=rt();
@@ -1198,6 +1275,12 @@ function App(){
  },[]);
  useEffect(()=>{document.documentElement.dataset.theme=th},[th]);
  useEffect(()=>{
+  if(!em)return;
+  const onKey=e=>{if(e.key==='Escape')setEm(false)};
+  window.addEventListener('keydown',onKey);
+  return()=>window.removeEventListener('keydown',onKey);
+ },[em]);
+ useEffect(()=>{
   const on=()=>setOnline(true),off=()=>setOnline(false);
   window.addEventListener('online',on);window.addEventListener('offline',off);
   return()=>{window.removeEventListener('online',on);window.removeEventListener('offline',off)};
@@ -1207,7 +1290,7 @@ function App(){
  const stockish=r==='stock'||r==='stock-order'||r==='stock-invoice';
  const tab=r==='home'?'home':r==='waits'?'waits':stockish?'stock':r==='margins'?'margins':r==='ask'?'': 'more';
  const V=isC?<CList id={r}/>:isF?<FixD id={r}/>:stockish?<StockFlow route={r} ops={ops} setOps={setOps}/>:{
-  home:<Morning ops={ops}/>,
+  home:<Morning ops={ops} nWait={nWait}/>,
   waits:<Waits ops={ops} setOps={setOps}/>,
   margins:<Margins ops={ops} setOps={setOps}/>,
   more:<More ops={ops} setOps={setOps} th={th} setTh={setTh}/>,
@@ -1229,23 +1312,27 @@ function App(){
   'example-deliveries':<DeliveriesEx/>,
   'example-xero':<XeroEx/>,
   'example-stripe':<StripeEx/>
- }[r]||<Morning ops={ops}/>;
+ }[r]||<Morning ops={ops} nWait={nWait}/>;
  const tabs=[['home','i-sun','Today'],['waits','i-inbox','Waits'],['stock','i-clipboard','Stock'],['margins','i-percent','Margins'],['more','i-ellipsis','More']];
  return <>
   <a className="skip" href="#content" onClick={e=>{e.preventDefault();const m=document.getElementById('content');if(m)m.focus()}}>Skip to content</a>
   <div className="top">
     <header>
+      <div className="frame">
       <a className="w" href="#home"><svg width="28" height="20" viewBox="0 0 28 20" aria-hidden="true"><path d="M1 8q4-6 8 0t8 0t8 0M1 15q4-6 8 0t8 0t8 0" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/></svg>Lakeside <small>Hotel</small></a>
       <div className="hdr-acts">
+        <button type="button" className="emergency" aria-haspopup="dialog" aria-expanded={em?'true':'false'} onClick={()=>setEm(true)}><Icon n="i-alert" size={18}/><span>Emergency</span></button>
         <a className="b g ib" href="#ask" aria-label="Ask the assistant" aria-current={r==='ask'?'page':undefined}><Icon n="i-message"/></a>
         <button type="button" className="g ib" aria-label={'Switch to '+(th==='dark'?'light':'dark')+' mode'} onClick={()=>setTh(th==='dark'?'light':'dark')}><Icon n={th==='dark'?'i-sun':'i-moon'}/></button>
       </div>
+      </div>
     </header>
-    <div className="disc">Demonstration app for a fictional venue. The Lakeside Hotel is not a real hotel.</div>
+    <div className="disc" title={DISC_FULL}><div className="frame"><span className="disc-short">{DISC_SHORT}</span><span className="disc-full">{DISC_FULL}</span></div></div>
+    {em&&<div className="emask" role="dialog" aria-modal="true" aria-labelledby="em-title" onClick={e=>{if(e.target===e.currentTarget)setEm(false)}}><div className="c"><h2 id="em-title">Emergency</h2><p>Danger, injury or violence: call 000 first, then the Duty Manager (ext. 201).</p><p className="sub">Do that before any report in this app.</p><button type="button" className="full" onClick={()=>setEm(false)}>Close</button></div></div>}
     {!online&&<div className="offline" role="status" data-testid="offline-strip"><span className="dot" aria-hidden="true"/> Offline. Changes are saved on this device.</div>}
   </div>
   <main id="content" tabIndex="-1" data-screen={r}><ScreenError resetKey={r}>{V}</ScreenError></main>
-  <nav aria-label="Main">{tabs.map(([h,icon,l])=><a key={h} href={'#'+h} aria-current={tab===h?'page':undefined}><Icon n={icon} size={22}/>{l}{h==='waits'&&nWait>0&&<span className="nb">{nWait>9?'9+':nWait}</span>}</a>)}</nav>
+  <nav aria-label="Main">{tabs.map(([h,icon,l])=><a key={h} href={'#'+h} aria-current={tab===h?'page':undefined}><Icon n={icon} size={22}/>{l}{h==='waits'&&nWait>0&&<span className="nb" data-testid="nav-wait-count" data-count={nWait}>{nWait>9?'9+':nWait}</span>}</a>)}</nav>
  </>;
 }
 ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
