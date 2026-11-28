@@ -75,7 +75,7 @@ main{max-width:none;margin:0;padding:10mm;overflow:visible}
 <script type="text/babel">
 const {useState,useEffect}=React;
 /* Paste the workers.dev URL here (no trailing slash). Leave empty if the Worker is not deployed. */
-const ASK_URL="";
+const ASK_URL="https://lakeside-ask-assistant.mattharmer.workers.dev";
 const useLS=(k,d)=>{const[v,s]=useState(()=>{try{const x=localStorage.getItem(k);return x?JSON.parse(x):d}catch(e){return d}});useEffect(()=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},[v]);return[v,s]};
 const csv=(n,rows)=>{const t=rows.map(r=>r.map(c=>'"'+String(c==null?'':c).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download=n;a.click()};
 const ICON={ok:'✔',dm:'⚠️',sos:'🚨'};

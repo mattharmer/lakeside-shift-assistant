@@ -133,7 +133,7 @@ GitHub Pages (index.html)
         { answer, sources[] }
 ```
 
-`ASK_URL` at the top of `index.html` is the Worker URL. Leave it empty until the Worker is deployed: the Ask screen then shows **The live assistant is offline. Try the Claude Project demo** and the rest of the app still works. The Worker only answers from the bundled Lakeside documents, cites the document, sends uncovered questions to the Duty Manager (ext. 201), and says to call 000 first if someone is in danger.
+`ASK_URL` at the top of `index.html` is the Worker URL. It is deployed at [https://lakeside-ask-assistant.mattharmer.workers.dev](https://lakeside-ask-assistant.mattharmer.workers.dev) (no trailing slash; the app posts to `/ask`). If `ASK_URL` is empty, the Ask screen shows **The live assistant is offline. Try the Claude Project demo** and the rest of the app still works. The Worker only answers from the bundled Lakeside documents, cites the document, sends uncovered questions to the Duty Manager (ext. 201), and says to call 000 first if someone is in danger.
 
 Worker details, limits, and local tests are in [`worker/README.md`](worker/README.md).
 
