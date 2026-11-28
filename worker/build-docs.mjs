@@ -33,13 +33,13 @@ const files = (await readdir(docsDir))
 const venueParts = [];
 for (const name of files) {
   const num = Number(name.slice(0, 2));
-  if (num < 1 || num > 16) continue;
+  if (num < 1 || num > 17) continue;
   const body = (await readFile(join(docsDir, name), "utf8")).trim();
   venueParts.push(`===== ${name} =====\n\n${body}`);
 }
 
-if (venueParts.length < 16) {
-  throw new Error(`Expected documents 01–16; found ${venueParts.length}`);
+if (venueParts.length < 17) {
+  throw new Error(`Expected documents 01–17; found ${venueParts.length}`);
 }
 
 const banner =

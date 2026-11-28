@@ -16,7 +16,7 @@ Browser (GitHub Pages / localhost:8080)
 ## What it does
 
 - `POST /ask` accepts `{ "question": "...", "history": [{ "role": "user"|"assistant", "content": "..." }] }`.
-- It answers **only from the bundled Lakeside documents** (the boxed rules in `docs/00-Custom-Instructions.md`, plus documents 01–16).
+- It answers **only from the bundled Lakeside documents** (the boxed rules in `docs/00-Custom-Instructions.md`, plus documents 01–17, including the allergen list).
 - It cites the document it used. If the docs do not cover the question, it tells staff to ask the Duty Manager (ext. 201). For danger, it says to call **000** first.
 - CORS is allowed only from `https://mattharmer.github.io` and `http://localhost:8080`.
 - Abuse limits:
