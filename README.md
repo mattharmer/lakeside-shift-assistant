@@ -101,7 +101,7 @@ Shared sample state drives the four working flows. Approving, editing or dismiss
 
 More still holds the floor tools: checklists, Fix It, incident drafts, cocktail specs, the quiz, handover, the gap log, screen promos, quick-access links and help.
 
-Example screens (events, rota, review replies, bookings, deliveries, Xero and Stripe) are marked EXAMPLE. They use sample content and are not connected to those systems. Review replies show the example drafts until you press **Draft with assistant**. That calls the live Worker once per sample review, keeps the result for the browser session, and does not retry a failed call. If a draft does not come back, or it offers a comp, refund or voucher, that card stays on the example reply. The manager still approves every reply. Nothing is posted.
+Example screens (events, rota, review replies, bookings, deliveries, Xero and Stripe) are marked EXAMPLE. They use sample content and are not connected to those systems. Review replies show the example drafts until you press **Draft with assistant**. That calls the live Worker once per sample review, keeps the result for the browser session, and does not retry a failed call. If a draft does not come back, or it offers a comp, refund, voucher, complimentary item, free drink, something on the house, or a discount, that card stays on the example reply. The manager still approves every reply. Nothing is posted.
 
 **Known limits** (kept to stay inside a lean build):
 
