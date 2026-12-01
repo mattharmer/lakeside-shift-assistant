@@ -23,8 +23,6 @@ The job is the same one a client manager does with any small business: learn how
 3. Test it with questions staff would actually ask, including ones it should refuse to guess.
 4. Build a simple on-shift app from the same material so a Duty Manager can walk the opening or closing list, step through a POS or AV fault, start an incident summary, or look up a cocktail spec, without leaving the floor.
 
-A second, lighter pack for a fictional Newcastle trades business sits in [`examples/piper-and-watt/`](examples/piper-and-watt/) to show the same method in another industry Helm-style consultancies often have on their books.
-
 ## Claude Project setup
 
 In a new Claude Project (I used the name **Venue Ops Assistant**):
